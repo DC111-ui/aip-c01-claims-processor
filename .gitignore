@@ -5,3 +5,6 @@ __pycache__/
 *.log
 .idea/
 .vscode/
+
+v2/build/
+results/v2/*.raw.json

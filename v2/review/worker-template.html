@@ -1,0 +1,93 @@
+<script src="https://assets.crowd.aws/crowd-html-elements.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; color: #1b1f23; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 15px; margin: 0 0 8px; text-transform: none; }
+  pre { white-space: pre-wrap; background: #f6f8fa; padding: 12px; border-radius: 4px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .verdict { font-size: 18px; font-weight: 600; }
+  .ok { color: #1a7f37; } .bad { color: #cf222e; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  select, textarea { width: 100%; font-size: 14px; padding: 6px; }
+</style>
+
+<crowd-form>
+  <h1 style="font-size:18px">Claim {{ task.input.claim_id | escape }}</h1>
+  <p>Policy {{ task.input.facts.policy_number | escape }} · loss date {{ task.input.facts.incident_date | escape }} ·
+     claimed {{ task.input.facts.claim_amount | escape }} {{ task.input.facts.currency | escape }}
+     {% if task.input.wording %}· wording {{ task.input.wording.wording_id | escape }}
+     ({{ task.input.wording.effective_from | escape }} to {{ task.input.wording.effective_to | escape }}){% endif %}</p>
+
+  <section>
+    <h2>Why this claim is with you</h2>
+    <ul>
+      {% for r in task.input.reasons %}<li><b>{{ r.code | escape }}</b>: {{ r.detail | escape }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <div class="wrap">
+    <div>
+      <section>
+        <h2>Agent's proposed verdict ({{ task.input.specialist | escape }} specialist)</h2>
+        <p class="verdict">{{ task.input.verdict | escape }}</p>
+        <p>{{ task.input.incident | escape }}</p>
+        <p>{{ task.input.assessment | escape }}</p>
+        {% if task.input.payable_amount %}<p>Estimated payable: {{ task.input.payable_amount | escape }}</p>{% endif %}
+        {% if task.input.items_excluded.size > 0 %}<p>Items the agent excludes:</p>
+          <ul>{% for i in task.input.items_excluded %}<li>{{ i | escape }}</li>{% endfor %}</ul>{% endif %}
+        {% if task.input.missing_facts.size > 0 %}<p>Facts the agent says are missing:</p>
+          <ul>{% for f in task.input.missing_facts %}<li>{{ f | escape }}</li>{% endfor %}</ul>{% endif %}
+      </section>
+
+      <section>
+        <h2>Cited clauses</h2>
+        <table>
+          <tr><th>Section</th><th>Quote</th><th>Found in the wording</th></tr>
+          {% for c in task.input.citations %}
+          <tr><td>{{ c.section | escape }}</td><td>{{ c.quote | escape }}</td>
+              <td>{% if c.verified %}<span class="ok">yes</span>{% else %}<span class="bad">no</span>{% endif %}</td></tr>
+          {% endfor %}
+        </table>
+      </section>
+
+      <section>
+        <h2>Decisive facts found by extraction</h2>
+        <table>
+          <tr><th>Fact</th><th>Value</th><th>Source</th><th>Confidence</th></tr>
+          {% for s in task.input.slots %}
+          <tr><td>{{ s.name | escape }}</td><td>{{ s.value | escape }}<br><small>"{{ s.quote | escape }}"</small></td>
+              <td>{{ s.source | escape }}</td><td>{{ s.confidence | escape }}</td></tr>
+          {% endfor %}
+        </table>
+      </section>
+    </div>
+
+    <div>
+      <section>
+        <h2>The claimant's own words (personal information masked)</h2>
+        <pre>{{ task.input.claim_text | escape }}</pre>
+      </section>
+      {% for a in task.input.attachments %}
+      <section>
+        <h2>Attachment: {{ a.name | escape }}</h2>
+        <pre>{{ a.text | escape }}</pre>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+
+  <section>
+    <h2>Your decision</h2>
+    <label for="decision">Decision</label>
+    <select id="decision" name="decision" required>
+      <option value="">Choose one</option>
+      <option value="approve">Approve the claim</option>
+      <option value="decline">Decline the claim</option>
+      <option value="request_info">Request more information</option>
+    </select>
+    <label for="reason">Reason (recorded in the decision ledger)</label>
+    <textarea id="reason" name="reason" rows="4" minlength="10" required></textarea>
+  </section>
+</crowd-form>

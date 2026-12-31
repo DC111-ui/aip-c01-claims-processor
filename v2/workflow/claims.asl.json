@@ -1,0 +1,286 @@
+{
+  "Comment": "Insurance claims v2: PII masking, extraction agent, rules, specialist agents, citation and grounding checks, routing, human review with Amazon A2I, decision ledger. States pass S3 keys, not documents.",
+  "StartAt": "ReadEvent",
+  "States": {
+    "ReadEvent": {
+      "Type": "Pass",
+      "Comment": "S3 Object Created event from EventBridge",
+      "Parameters": {
+        "key.$": "$.detail.object.key"
+      },
+      "ResultPath": "$",
+      "Next": "Prepare"
+    },
+    "Prepare": {
+      "Type": "Task",
+      "Resource": "${PrepareFunctionArn}",
+      "ResultPath": "$.claim",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 3,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "Screen",
+      "Comment": "Reads run options, lists attachments, records the raw hashes"
+    },
+    "Screen": {
+      "Type": "Task",
+      "Resource": "${ScreenFunctionArn}",
+      "ResultPath": "$.screen",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 3,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "Extract",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "Route"
+        }
+      ],
+      "Comment": "ApplyGuardrail: PII masking with SA regexes, prompt-attack filter in detect mode"
+    },
+    "Extract": {
+      "Type": "Task",
+      "Resource": "${ExtractFunctionArn}",
+      "ResultPath": "$.extract",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ModelThrottled",
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 5,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 4,
+          "MaxDelaySeconds": 60,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "Rules",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "Route"
+        }
+      ],
+      "Comment": "Extraction agent on AgentCore: fields and decisive-fact slots, quotes verified in code"
+    },
+    "Rules": {
+      "Type": "Task",
+      "Resource": "${RulesFunctionArn}",
+      "ResultPath": "$.rules",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 3,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "Assess",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "Route"
+        }
+      ],
+      "Comment": "Deterministic checks against the wording in force on the date of loss (v1.1 rules)"
+    },
+    "Assess": {
+      "Type": "Task",
+      "Resource": "${AssessFunctionArn}",
+      "ResultPath": "$.assess",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ModelThrottled",
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 5,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 4,
+          "MaxDelaySeconds": 60,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "Check",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "Route"
+        }
+      ],
+      "Comment": "Supervisor agent routes to a motor, household or general specialist with read-only tools"
+    },
+    "Check": {
+      "Type": "Task",
+      "Resource": "${CheckFunctionArn}",
+      "ResultPath": "$.check",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 3,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "Route",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "Route"
+        }
+      ],
+      "Comment": "Citation check (v1.1), verdict guard, contextual grounding check in detect mode"
+    },
+    "Route": {
+      "Type": "Task",
+      "Resource": "${RouteFunctionArn}",
+      "ResultPath": "$.route",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 3,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "NeedsReview",
+      "Comment": "Computes the reasons a human must decide; empty means the claim can be decided without review"
+    },
+    "NeedsReview": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.route.needs_review",
+          "BooleanEquals": false,
+          "Next": "Finalize"
+        },
+        {
+          "Variable": "$.claim.mode",
+          "StringEquals": "gate",
+          "Next": "Finalize"
+        }
+      ],
+      "Default": "HumanReview"
+    },
+    "HumanReview": {
+      "Type": "Task",
+      "Comment": "Starts an A2I human loop and waits for the reviewer (task token, up to 7 days)",
+      "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+      "Parameters": {
+        "FunctionName": "${ReviewStartFunctionArn}",
+        "Payload": {
+          "token.$": "$$.Task.Token",
+          "state.$": "$"
+        }
+      },
+      "TimeoutSeconds": 604800,
+      "ResultPath": "$.review",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 3,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.review",
+          "Next": "Finalize"
+        }
+      ],
+      "Next": "Finalize"
+    },
+    "Finalize": {
+      "Type": "Task",
+      "Resource": "${FinalizeFunctionArn}",
+      "ResultPath": "$.decision",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.AWSLambdaException"
+          ],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2.0,
+          "MaxAttempts": 3,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Comment": "Decision item in the ledger, audit export with Object Lock, masked notification",
+      "End": true
+    }
+  }
+}

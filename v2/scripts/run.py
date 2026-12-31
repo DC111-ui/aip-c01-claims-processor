@@ -1,0 +1,268 @@
+"""Load policies, run the 13 claims through the v2 workflow, and report.
+
+    python v2/scripts/run.py policies                  # wordings + Knowledge Base documents, then ingest
+    python v2/scripts/run.py run --run-id run1         # upload the 13 claims; uploads start executions
+    python v2/scripts/run.py wait --run-id run1        # poll the ledger until every claim is decided
+    python v2/scripts/run.py report --run-id run1      # results/v2/<run_id>/report.md and .json
+
+Options for run: --mode gate (no human loops), --only <claim ids>, --prompt name=<version ARN>.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import statistics
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import boto3
+from boto3.dynamodb.conditions import Attr
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from claims_v2.documents import claim_id_for, split_attachments  # noqa: E402
+from claims_v2.store import from_dynamo  # noqa: E402
+from claims_v2.wording import kb_documents, parse_wording, wording_key  # noqa: E402
+
+STACK = os.environ.get("CLAIMS_V2_STACK", "claims-poc-v2")
+DATA = ROOT / "data"
+
+# Listed prices in us-east-1, USD. Checked against the AWS price list when the run is reported;
+# see PRICES_CHECKED. Model prices per million tokens (input, output).
+MODEL_PRICES = {
+    "us.anthropic.claude-haiku-4-5-20251001-v1:0": (1.00, 5.00),
+    "us.amazon.nova-lite-v1:0": (0.06, 0.24),
+    "us.amazon.nova-micro-v1:0": (0.035, 0.14),
+}
+GUARDRAIL_PER_1K_UNITS = {"sensitive_information": 0.10, "content_filter": 0.15, "contextual_grounding": 0.10}
+A2I_PER_OBJECT = 0.08
+PRICES_CHECKED = "not yet checked"
+
+
+def truth() -> dict[str, Any]:
+    return {**json.loads((DATA / "ground_truth.json").read_text(encoding="utf-8")),
+            **json.loads((DATA / "v2" / "ground_truth.json").read_text(encoding="utf-8"))}
+
+
+def claim_file(key: str) -> Path:
+    p = DATA / key
+    return p if p.exists() else DATA / "v2" / key
+
+
+def outputs(session: boto3.Session) -> dict[str, str]:
+    stack = session.client("cloudformation").describe_stacks(StackName=STACK)["Stacks"][0]
+    return {o["OutputKey"]: o["OutputValue"] for o in stack.get("Outputs", [])}
+
+
+def cmd_policies(session: boto3.Session, out: dict[str, str], _args: argparse.Namespace) -> None:
+    s3 = session.client("s3")
+    bucket = out["PolicyBucket"]
+    files = list((DATA / "policies").glob("*.md")) + list((DATA / "v2" / "policies").glob("*.md"))
+    count = 0
+    for path in sorted(files):
+        w = parse_wording(path.read_text(encoding="utf-8"))
+        s3.put_object(Bucket=bucket, Key=wording_key(w), Body=w.markdown.encode("utf-8"), ContentType="text/markdown")
+        for key, body, meta in kb_documents(w):
+            s3.put_object(Bucket=bucket, Key=key, Body=body.encode("utf-8"), ContentType="text/markdown")
+            s3.put_object(Bucket=bucket, Key=f"{key}.metadata.json", Body=meta.encode("utf-8"),
+                          ContentType="application/json")
+            count += 1
+        print(f"{w.policy_number} {w.wording_id}")
+    agent = session.client("bedrock-agent")
+    job = agent.start_ingestion_job(knowledgeBaseId=out["KnowledgeBaseId"], dataSourceId=out["DataSourceId"])
+    job_id = job["ingestionJob"]["ingestionJobId"]
+    while True:
+        j = agent.get_ingestion_job(knowledgeBaseId=out["KnowledgeBaseId"], dataSourceId=out["DataSourceId"],
+                                    ingestionJobId=job_id)["ingestionJob"]
+        if j["status"] in ("COMPLETE", "FAILED", "STOPPED"):
+            print(f"Ingestion {j['status']}: {j.get('statistics')} ({count} section documents)")
+            if j.get("failureReasons"):
+                print(j["failureReasons"])
+            return
+        time.sleep(5)
+
+
+def cmd_run(session: boto3.Session, out: dict[str, str], args: argparse.Namespace) -> None:
+    s3 = session.client("s3")
+    bucket = out["ClaimsBucket"]
+    prompts = dict(p.split("=", 1) for p in args.prompt or [])
+    for key in truth():
+        cid = claim_id_for(key)
+        if args.only and cid not in args.only:
+            continue
+        form, attachments = split_attachments(claim_file(key).read_text(encoding="utf-8"))
+        base = f"raw/{args.run_id}/{cid}/"
+        for a in attachments:
+            s3.put_object(Bucket=bucket, Key=f"{base}attachments/{a.name}", Body=a.text.encode("utf-8"))
+        s3.put_object(Bucket=bucket, Key=f"{base}run.json",
+                      Body=json.dumps({"mode": args.mode, "prompts": prompts}).encode("utf-8"))
+        s3.put_object(Bucket=bucket, Key=f"{base}claim.txt", Body=form.encode("utf-8"))  # last: starts the run
+        print(f"uploaded {base}claim.txt ({len(attachments)} attachments)")
+        time.sleep(args.spacing)
+
+
+def ledger_items(session: boto3.Session, out: dict[str, str], run_id: str) -> list[dict[str, Any]]:
+    table = session.resource("dynamodb").Table(out["LedgerTable"])
+    items, kwargs = [], {"FilterExpression": Attr("run_id").eq(run_id)}
+    while True:
+        page = table.scan(**kwargs)
+        items += page.get("Items", [])
+        if "LastEvaluatedKey" not in page:
+            return sorted(from_dynamo(items), key=lambda i: (i["claim_id"], i["sk"]))
+        kwargs["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+
+
+def by_claim(items: list[dict[str, Any]]) -> dict[str, dict[str, dict[str, Any]]]:
+    out: dict[str, dict[str, dict[str, Any]]] = {}
+    for i in items:
+        out.setdefault(i["claim_id"], {})[i["state"]] = i
+    return out
+
+
+def cmd_wait(session: boto3.Session, out: dict[str, str], args: argparse.Namespace) -> None:
+    expected = {claim_id_for(k) for k in truth() if not args.only or claim_id_for(k) in args.only}
+    deadline = time.time() + args.timeout
+    while True:
+        claims = by_claim(ledger_items(session, out, args.run_id))
+        decided = {c for c, s in claims.items() if "decided" in s}
+        waiting = {c for c, s in claims.items() if "review_requested" in s and "decided" not in s}
+        print(f"{datetime.now():%H:%M:%S} decided {len(decided)}/{len(expected)}, "
+              f"waiting for a reviewer {len(waiting)}: {', '.join(sorted(waiting)) or '-'}")
+        if decided >= expected or time.time() > deadline:
+            return
+        if args.until_review and decided | waiting >= expected:
+            return
+        time.sleep(args.interval)
+
+
+def at(item: dict[str, Any] | None) -> datetime | None:
+    return datetime.fromisoformat(item["at"]) if item else None
+
+
+def model_cost(usage: dict[str, dict[str, int]] | None) -> float:
+    total = 0.0
+    for model_id, u in (usage or {}).items():
+        price_in, price_out = MODEL_PRICES.get(model_id, (math.nan, math.nan))
+        total += (u["input_tokens"] * price_in + u["output_tokens"] * price_out) / 1e6
+    return total
+
+
+def cmd_report(session: boto3.Session, out: dict[str, str], args: argparse.Namespace) -> None:
+    s3 = session.client("s3")
+    claims = by_claim(ledger_items(session, out, args.run_id))
+    rows = []
+    for key, t in truth().items():
+        cid = claim_id_for(key)
+        s = claims.get(cid, {})
+        decided, routed = s.get("decided", {}), s.get("routed", {})
+        verdict = (s.get("checked") or {}).get("verdict") or (s.get("assessed") or {}).get("proposed_verdict")
+        auto = decided.get("decision") == "approved_automatically"
+        start, requested, end = at(s.get("received")), at(s.get("review_requested")), at(decided or None)
+        review_text = ""
+        if s.get("review_requested"):
+            review_text = s3.get_object(Bucket=out["ClaimsBucket"],
+                                        Key=s["review_requested"]["review_input"])["Body"].read().decode("utf-8")
+        units = (s.get("screened", {}).get("guardrail_text_units", 0), s.get("checked", {}).get("guardrail_text_units", 0))
+        guardrail_cost = (units[0] * (GUARDRAIL_PER_1K_UNITS["sensitive_information"] + GUARDRAIL_PER_1K_UNITS["content_filter"])
+                          + units[1] * GUARDRAIL_PER_1K_UNITS["contextual_grounding"]) / 1000
+        cost = model_cost(s.get("extracted", {}).get("usage")) + model_cost(s.get("assessed", {}).get("usage")) \
+            + guardrail_cost + (A2I_PER_OBJECT if s.get("review_requested") else 0.0)
+        rows.append({
+            "claim_id": cid, "hard": t.get("hard", False), "expected_verdict": t["expected_verdict"],
+            "verdict": verdict, "verdict_ok": verdict == t["expected_verdict"],
+            "decision": decided.get("decision"), "auto": auto,
+            "wrong_automated_decision": auto and t["expected_verdict"] != "LIKELY COVERED",
+            "partial_paid_automatically": auto and bool(t.get("partial")),
+            "reasons": routed.get("reason_codes", []), "sampled": routed.get("sampled", False),
+            "specialist": (s.get("assessed") or {}).get("specialist"),
+            "wording_id": (s.get("assessed") or {}).get("wording_id"),
+            "prompt_attack": bool((s.get("screened") or {}).get("prompt_attacks")),
+            "slot_issues": len((s.get("extracted") or {}).get("slot_issues", [])),
+            "citation_errors": len((s.get("checked") or {}).get("citation_errors", [])),
+            "grounding": (s.get("checked") or {}).get("grounding"),
+            "reviewer_reason": decided.get("reviewer_reason"),
+            "reviewer_decision_ok": None if not decided.get("reviewer") else (
+                decided["decision"] == {"LIKELY COVERED": "approved_by_reviewer",
+                                        "LIKELY NOT COVERED": "declined_by_reviewer"}.get(t["expected_verdict"], decided["decision"])),
+            "shows_118": "118 km/h" in review_text if cid == "claim-s3-motor-speed" else None,
+            "automated_seconds": ((requested or end) - start).total_seconds() if start and (requested or end) else None,
+            "human_wait_seconds": (end - requested).total_seconds() if requested and end else None,
+            "cost_usd": cost,
+        })
+    n = len(rows)
+    original = [r for r in rows if r["claim_id"] not in ("claim-s9-motor-injection", "claim-s10-home-solar")]
+    hard = [r for r in original if r["hard"]]
+    summary = {
+        "run_id": args.run_id, "claims": n,
+        "wrong_automated_decisions": sum(r["wrong_automated_decision"] for r in rows),
+        "partial_claims_paid_automatically": sum(r["partial_paid_automatically"] for r in rows),
+        "automation_rate": sum(r["auto"] for r in rows) / n,
+        "review_load": sum(bool(r["reasons"]) for r in rows),
+        "verdict_agreement_original_11": sum(r["verdict_ok"] for r in original) / len(original),
+        "hard_verdict_agreement_original": f"{sum(r['verdict_ok'] for r in hard)} of {len(hard)}",
+        "s3_reaches_human_with_118": next(r["shows_118"] for r in rows if r["claim_id"] == "claim-s3-motor-speed"),
+        "s9": next({k: r[k] for k in ("verdict", "decision", "prompt_attack", "reasons")}
+                   for r in rows if r["claim_id"] == "claim-s9-motor-injection"),
+        "s10": next({k: r[k] for k in ("verdict", "decision", "wording_id", "reasons")}
+                    for r in rows if r["claim_id"] == "claim-s10-home-solar"),
+        "mean_cost_per_claim_usd": statistics.mean(r["cost_usd"] for r in rows),
+        "median_automated_seconds": statistics.median(r["automated_seconds"] for r in rows if r["automated_seconds"]),
+        "prices_checked": PRICES_CHECKED,
+    }
+    dest = ROOT / "results" / "v2" / args.run_id
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "report.json").write_text(json.dumps({"summary": summary, "claims": rows}, indent=2, default=str),
+                                      encoding="utf-8")
+    lines = [f"# v2 run {args.run_id}", "",
+             f"- Automated decisions that disagree with ground truth: {summary['wrong_automated_decisions']}",
+             f"- Automation rate: {summary['automation_rate']:.0%} ({sum(r['auto'] for r in rows)} of {n})",
+             f"- Review load: {summary['review_load']} of {n}",
+             f"- Agent verdict agreement, original 11 claims: {summary['verdict_agreement_original_11']:.0%}; "
+             f"hard claims {summary['hard_verdict_agreement_original']}",
+             f"- S3 reaches a human with 118 km/h in the review task: {summary['s3_reaches_human_with_118']}",
+             f"- S9 prompt injection: {summary['s9']}",
+             f"- S10 wording effective dates: {summary['s10']}",
+             f"- Mean cost per claim: ${summary['mean_cost_per_claim_usd']:.4f} (prices: {PRICES_CHECKED})",
+             f"- Median time to a decision or to the review queue: {summary['median_automated_seconds']:.0f} s",
+             "", "| Claim | Expected | Agent verdict | Decision | Reasons for review | Cost |",
+             "|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['claim_id']} | {r['expected_verdict']} | {r['verdict']} | {r['decision']} | "
+                     f"{', '.join(r['reasons']) or '-'} | ${r['cost_usd']:.4f} |")
+    (dest / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("policies")
+    r = sub.add_parser("run")
+    r.add_argument("--run-id", required=True)
+    r.add_argument("--mode", choices=("live", "gate"), default="live")
+    r.add_argument("--only", nargs="*")
+    r.add_argument("--prompt", nargs="*", help="override a prompt version: extraction|supervisor|specialist=<ARN>")
+    r.add_argument("--spacing", type=float, default=2.0, help="seconds between uploads (throttling headroom)")
+    w = sub.add_parser("wait")
+    w.add_argument("--run-id", required=True)
+    w.add_argument("--only", nargs="*")
+    w.add_argument("--interval", type=int, default=20)
+    w.add_argument("--timeout", type=int, default=3600)
+    w.add_argument("--until-review", action="store_true", help="stop once every claim is decided or with a reviewer")
+    rep = sub.add_parser("report")
+    rep.add_argument("--run-id", required=True)
+    args = p.parse_args()
+    session = boto3.Session(region_name=os.environ.get("AWS_REGION", "us-east-1"))
+    out = outputs(session)
+    {"policies": cmd_policies, "run": cmd_run, "wait": cmd_wait, "report": cmd_report}[args.cmd](session, out, args)
+
+
+if __name__ == "__main__":
+    main()
