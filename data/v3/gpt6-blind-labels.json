@@ -1,0 +1,562 @@
+{
+  "C01": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 44,
+    "deciding_quote": "Driving under the influence\n\nIf the person who drives the car:\n•\t Is under the influence of alcohol or drugs.\n•\t Has a concentration of alcohol in their blood exceeding the legal limit or fails a \nbreathalyser test.\n•\t Is under the influence of medication.\n•\t Refuses to give either a breath or blood sample.\n\nLeaving the scene of an accident\n\nIf the car is involved in an accident and the person who drove the car then leaves the \nscene of the accident unlawfully, you won’t be covered.",
+    "reason": "Refusing a blood or breath sample is a separate exclusion applying to whoever drives the car; proof of an over-limit alcohol level is unnecessary. The police report establishes that refusal."
+  },
+  "C02": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 34,
+    "deciding_quote": "You will not have cover for:\n\n\t\n\t\n\t\n\t \u0007Loss or damage where your building is \n\nunoccupied for a period of more than 60 \nconsecutive days, unless you have chosen \nthe optional benefit as shown in your Plan \nSchedule \n.",
+    "reason": "The building was unoccupied for 75 consecutive days and the schedule does not select the over-60-days extension. Forced entry does not remove that exclusion."
+  },
+  "C03": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 49,
+    "deciding_quote": "Cell phones and electronic items are only covered if they are noted under specified Out-\n\nand-About on your schedule.",
+    "reason": "Cell phones require individual specification, including a replacement device. The schedule covers the previous phone, so neither its specification nor unspecified cover insures this new phone."
+  },
+  "C04": {
+    "verdict": "NEEDS REVIEW",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 9,
+    "deciding_quote": "if there has been a pause or break in my insurance cover I am required to have my vehicle inspected \nat any Miway approved Service Provider or alternatively on the Miway App and failure thereof may \nprejudice my claim.",
+    "reason": "The reinstatement after a break triggered a new inspection requirement, which was not met. The wording says this may prejudice the claim rather than expressly imposing automatic forfeiture, and the supplied records do not resolve its application to this theft."
+  },
+  "C05": {
+    "verdict": "NEEDS REVIEW",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 16,
+    "deciding_quote": "If you, members of your household, the regular driver, or anyone with your consent or \nknowledge, or the consent or knowledge of members of your household or the regular \ndriver, drives the vehicle:\n\n\t\n  without a valid driver’s licence or permit for the specific vehicle type\n\n\t\n  with a foreign licence unless the driver has a valid International Driving Permit or a valid \n\ndriver’s licence issued in the driver’s country. The licence must be in English (or translated \ninto English by the authorities of that country), with a photo of the driver and it must be \nfor an equivalent vehicle in South Africa. Any person living in South Africa permanently \nmust get a South African licence within five years of becoming a permanent resident. If \nthe foreign licence is a provisional or learner’s licence, the person must get a valid South \nAfrican driver’s licence\n\n\t\n [NOT COVERED] \nDriving under the influence\n\nIf you, members of your household, the regular driver, or anyone with your consent or \nknowledge, or the consent or knowledge of members of your household or the regular \ndriver, drives the vehicle:\n\n\t\n  is under the influence of alcohol or drugs\n\n\t\n  has a concentration of alcohol in the blood exceeding the legal limit or fails a breathalyser \n\ntest\n\n\t\n  refuses to give either a breath or blood sample\n\n\t\n  unlawfully consumes any intoxicating liquor or drug having a narcotic effect after an accident.",
+    "reason": "The exclusion would apply to the son if he was under the influence, but a disputed observation that he seemed tipsy does not settle that fact. There was no test, refusal or other conclusive evidence in the supplied documents."
+  },
+  "C06": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 33,
+    "deciding_quote": "We will cover you for loss or damage from bursting, \nleaking or overflowing geysers or pressure-bearing \npipes due to wear and tear, rust, decay or faulty \nworkmanship. You will be covered up to the amount \nshown in the Benefit Limit Annexure \n.",
+    "reason": "The expressly selected 9.4.3 extension covers the corrosion-related burst and resulting building damage, including the geyser and ceiling. The Benefit Limit Annexure amount is absent, so the final payment after the R4,000 excess cannot be fixed."
+  },
+  "C07": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 38,
+    "deciding_quote": "Damage to contents being transported to a new permanent address caused by the \nfollowing:\n\n\t\n  an accident involving the vehicle carrying the contents\n\n\t\n  fire, lightning or explosion\n\nThere is only cover if the transport is within the borders of South Africa.",
+    "reason": "Contents in transit to the new home are insured for a transport accident, fire, lightning or explosion. Theft by the removal crew without any such event is outside that cover."
+  },
+  "C08": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 17,
+    "deciding_quote": "Where the vehicle is involved in an accident and it does not meet the roadworthy \nrequirements as stated by road traffic legislation.",
+    "reason": "The assessor confirms that the vehicle failed roadworthy requirements. This exclusion does not require the defective brakes to have caused or contributed to the accident."
+  },
+  "C09": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 56,
+    "deciding_quote": "The schedule will show if you have a security device installed or if we require a \nsecurity device in the vehicle. If you have this system, you warrant that:\n\n1.\t\nThe required anti-theft security device that immobilises the vehicle \nincluding a siren alarm approved by us, is installed in the vehicle;\n\n2.\t\nThe anti-theft security device is in working condition and activated when \nthe vehicle is left unattended;\n\n3.\t\nYou must provide the Company with a certificate of confirmation as proof \nof the fitting of such a device, if not factory fitted. If factory fitted after \n1998, no proof is required.",
+    "reason": "The schedule permits an immobiliser or a tracker and records the factory immobiliser, so lack of a tracker alone does not defeat theft cover. Settlement is the lower of current retail value and R168,000, less R6,500; current retail value is not provided."
+  },
+  "C10": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 17000,
+    "deciding_page": 33,
+    "deciding_quote": "We will cover you for loss or damage if your \nbuilding is unoccupied for a period of more than \n60 consecutive days. There must be visible signs of \nviolent and forced entry or exit following theft or \nattempted theft.",
+    "reason": "The schedule selects the extension for more than 60 days unoccupied and the forced entry satisfies its theft condition. The R21,000 building damage less the R4,000 excess gives R17,000."
+  },
+  "C11": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 97,
+    "deciding_quote": "Theft is only covered if there are people living in the building, but not when the \nbuilding is unoccupied for more than 45 days in a row. There must be visible signs of \nforced entry into, or exit from, the building.",
+    "reason": "King Price excludes theft during an absence exceeding 45 consecutive days. The 50-day absence exceeds that limit despite visible forced entry, and there is no extension."
+  },
+  "C12": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 8,
+    "deciding_quote": "When selling your possessions, you need to have prior confirmation by your bank that valid \nand legal payment for the sale has been made and cleared by your bank before giving the \nproperty to the other person.",
+    "reason": "The claimant handed over the vehicle before the bank confirmed a valid, cleared payment. A false proof of payment does not meet the sale condition, even though a theft or fraud case was opened."
+  },
+  "C13": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 29,
+    "deciding_quote": "Unless your car is brand-new, it’s a condition of cover that you have it inspected when \nyou take out the kings’ car cover. You can self-inspect and manage your policy online \n(it’s super quick and easy) or take your car to an approved inspection centre. \n\nClick here to find an inspection centre close to you. Any existing damage isn’t covered. \n\nNo inspection = no cover.",
+    "reason": "The policy expressly makes inspection a condition of cover and the policy record confirms none was completed. Assessment and payment of an earlier hail claim do not establish the required inspection or a documented amendment waiving it."
+  },
+  "C14": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 3,
+    "deciding_quote": "This contract is \nbased on the information provided during the application process which determines whether \nwe cover you, the premium we charge and the terms and conditions applicable to your cover. \nIf any information has been withheld or misrepresented, this will affect the validity of the \nagreement and the outcome of any claim. All premiums paid will be forfeited.",
+    "reason": "The application denied all claims in the preceding 36 months despite three documented claims. That materially misrepresented insurance history on which acceptance and pricing were based, making rejection likely under the disclosure terms."
+  },
+  "C15": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 14,
+    "deciding_quote": "You are covered for accidental damage to your own vehicle as well as damage to other people’s \nproperty. Your vehicle is also covered for theft and hijack.",
+    "reason": "Armed hijacking is covered, and remaining in the running vehicle while waiting for a gate establishes no breach of the precautions condition. The schedule gives a maximum rather than a guaranteed current valuation; settlement is subject to the guide value and R6,000 excess."
+  },
+  "C16": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 33,
+    "deciding_quote": "If the schedule shows that you have a burglar alarm installed in the home or that we require \nyou to have a burglar alarm, you warrant that this is true. We pay only for theft or attempted \ntheft if all the following conditions are met:\n\na.\t\nThe alarm system is installed and working properly;\n\nb.\t\nYou test the alarm system every 6 months;\n\nc.\t\nYou comply with all the conditions of your contract with the suppliers of the alarm \nsystem;\n\nd.\t\nThe alarm system is activated whenever the home is unattended;\n\ne.\t\nYou have a contract with a security service provider for monitoring and responding \nto the alarm;\n\nf.\t\nThe service provider has a 24-hour immediate response operations centre;\n\ng.\t\nThe service provider can give us an audit log of all alarms received if we ask for it \nfollowing a claim.",
+    "reason": "The alarm warranty is triggered only by an installed or required alarm on the schedule, and neither applies here; the forced-entry theft is covered. The jewellery breakdown and any valuation evidence needed for the per-item limit are absent, so the exact payment after the R2,000 excess is not fixed."
+  },
+  "C17": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 12,
+    "deciding_quote": "The regular driver is the person who drives the vehicle most often in any monthly period and is \nnoted on your schedule.\n\nE.g. If you are noted as the regular driver of the vehicle but you let your 18 year old son \ndrive your vehicle to university daily without telling us, we will charge a premium based \non the profile of an older, more experienced driver rather than on the profile of a younger \nand less experienced driver. The difference in profile would obviously mean that we would \ncharge more to OUTsure your son as the regular driver. We would therefore be receiving \nthe incorrect premium and it would mean that your vehicle is not covered.",
+    "reason": "The daughter became the person driving most often each month, but the insured did not report the change. The wording specifically says this undisclosed change in regular driver leaves the vehicle without cover."
+  },
+  "C18": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 1300,
+    "deciding_page": 13,
+    "deciding_quote": "This exclusion does not apply to power surge incidents due to load shedding which remains \ncovered following scheduled load shedding of up to a total of 12 consecutive hours, as long as \npower surge is noted on my Coversheet as covered.",
+    "reason": "The electrician confirms a surge after only 2.5 hours of scheduled load shedding, and power-surge cover is noted on the Coversheet. The R2,800 replacement less R1,500 excess gives R1,300."
+  },
+  "C19": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 28,
+    "deciding_quote": "There is no cover for accidental damage to any other items, appliances or furniture \n\n Damage caused by the sudden, immediate movement of the land supporting the building \n If the movement is caused by any of the following, I will not have cover: \n\n• \nvolume changes in clay-based soil or in rock caused by changes in the moisture or \nwater content \n• \nexcavations, other than mining excavations \n• \nremoval of or weakening of supporting pillars \n• \nnormal settlement, shrinkage or expansion of the dwelling \n• \nthe poor compaction of landfill \n• \ndamage caused as a result of any alterations, additions or repairs  \n Damage to Mihomestuff being transported to a new permanent address caused by an accident \n\ninvolving the vehicle carrying Mihomestuff \n The reasonable costs of alternative accommodation for me or my tenant as a result of my building \n\nbeing unfit to live in. I will only receive alternative accommodation if my claim is valid and until \nMiway has finalised my claim for Mihomestuff.",
+    "reason": "Standard Mihomestuff accidental-damage cover is limited to television sets and qualifying furniture glass or mirrors. A dropped metal kettle is expressly outside the covered items."
+  },
+  "C20": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 25000,
+    "deciding_page": 38,
+    "deciding_quote": "Damage to contents being transported to a new permanent address caused by the \nfollowing:\n\n\t\n  an accident involving the vehicle carrying the contents\n\n\t\n  fire, lightning or explosion\n\nThere is only cover if the transport is within the borders of South Africa.",
+    "reason": "The contents were damaged by a collision involving the removal vehicle while moving to the notified new permanent address. All R27,500 of the stated damage falls within transit cover, less the R2,500 contents excess."
+  },
+  "C21": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 6900,
+    "deciding_page": 38,
+    "deciding_quote": "Accidental breakage of television sets, mirrors or glass forming part of any furniture.\n\n\t\n [NOT COVERED]  There is no cover for accidental breakage to any other items.",
+    "reason": "Accidental breakage of television sets is included in standard contents cover, so optional accidental-breakage cover is unnecessary. R9,400 less the R2,500 excess gives R6,900."
+  },
+  "C22": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 13,
+    "deciding_quote": "This exclusion does not apply to power surge incidents due to load shedding which remains \ncovered following scheduled load shedding of up to a total of 12 consecutive hours, as long as \npower surge is noted on my Coversheet as covered. Load shedding is defined as a scheduled \nelectricity supply interruption enforced by any party other than the insured, carried out in \nphases, which doesn’t affect the entire municipality, region, province, or the country at \nsubstantially the same time. \n• \nRiots, strikes, war or war-like acts \n\n• \n \n• pollution, contamination, radioactive or nuclear material and any associated rehabilitation as \na result thereof \n• any chemical, biological, biochemical, or electromagnetic weapon \n• \nany cause that was not sudden and unforeseen \n• \ngradual deterioration, including rising damp, wear and tear, rust, mildew or fading unless \n\nstated otherwise \n• consumable parts or parts with a limited lifespan \n• \nservicing, maintenance, cleaning, repairing, restoring, dyeing, bleaching or alteration \n• \nmechanical-, electrical- or electronic breakdown, defect or failure",
+    "reason": "The electrician attributes failure to aged components, with no surge evidence. Wear, limited-life components and electrical or electronic breakdown are excluded, and selected surge cover does not insure this cause."
+  },
+  "C23": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 1700,
+    "deciding_page": 39,
+    "deciding_quote": "You only have this cover if you bought it and it is shown on the schedule. There are extra premiums for \nthese extensions.\n\nYou must also refer to the general events and items not covered under Section C: The General Terms \nand Conditions point 7.\n\n6.1\t\nAccidental damage not otherwise insured\n\nWe pay up to the maximum amount of cover for accidental damage to the household contents \nin the home that is not otherwise insured.",
+    "reason": "The schedule expressly buys accidental damage not otherwise insured. The dropped stainless-steel kettle is not a fragile or brittle article within the exclusions, so R3,200 less R1,500 excess is payable."
+  },
+  "C24": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 6,
+    "deciding_quote": "report any lost items, fire, theft, hijack (including attempted theft or hijack) or damage \ncaused intentionally to the police within 24 hours of the incident\n\nPreventing loss or damage\n\nTake reasonable, necessary steps to prevent or minimise loss, damage, injury or liability.",
+    "reason": "The theft was reported more than 40 hours after discovery, necessarily outside the 24-hour deadline after the incident. The wedding and transport delay do not provide a wording-based extension of that deadline."
+  },
+  "C25": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 17,
+    "deciding_quote": "Where the vehicle is involved in an accident and it does not meet the roadworthy \nrequirements as stated by road traffic legislation.",
+    "reason": "The assessor confirms that the tyres were below the legal tread minimum and the vehicle was unroadworthy. The accident therefore falls within the express unroadworthy-vehicle exclusion."
+  },
+  "C26": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 91800,
+    "deciding_page": 14,
+    "deciding_quote": "You are covered for accidental damage to your own vehicle as well as damage to other people’s \nproperty. Your vehicle is also covered for theft and hijack.",
+    "reason": "Accidental collision damage is comprehensively covered and the assessor found no roadworthy defect. The R96,800 repair cost less R5,000 excess gives R91,800."
+  },
+  "C27": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 3,
+    "deciding_quote": "If the premium is not paid on the payment date, you have a 15 day grace period after which we \nwill automatically deduct the premium from the same account to ensure continuous cover. If \nthis premium is also not paid you will have no cover for the period for which you did not pay. If \nyour premiums are paid monthly, the grace period will only apply from the second month of \ncover.",
+    "reason": "Both the due-date debit and the automatic deduction after the 15-day grace period failed. The wording removes cover for the unpaid March period, including the 20 March accident."
+  },
+  "C28": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 50200,
+    "deciding_page": 12,
+    "deciding_quote": "The regular driver is the person who drives the vehicle most often in any monthly period and is \nnoted on your schedule.\n\nE.g. If you are noted as the regular driver of the vehicle but you let your 18 year old son \ndrive your vehicle to university daily without telling us, we will charge a premium based \non the profile of an older, more experienced driver rather than on the profile of a younger \nand less experienced driver. The difference in profile would obviously mean that we would \ncharge more to OUTsure your son as the regular driver. We would therefore be receiving \nthe incorrect premium and it would mean that your vehicle is not covered.",
+    "reason": "The father remains the regular driver because he drives the car most often; the daughter borrowing it weekly does not change that fact or itself exclude comprehensive cover. The R54,200 damage less R4,000 excess gives R50,200."
+  },
+  "C29": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 6,
+    "deciding_quote": "report any lost items, fire, theft, hijack (including attempted theft or hijack) or damage \ncaused intentionally to the police within 24 hours of the incident\n\nPreventing loss or damage\n\nTake reasonable, necessary steps to prevent or minimise loss, damage, injury or liability.",
+    "reason": "Reporting at 15:40 on 12 September was within 24 hours even of the last sighting at 21:00 the previous day, so the theft-reporting condition is met. Theft is comprehensively covered, but the guide-based settlement value at loss is not independently fixed by the scheduled maximum of R186,500, before the R6,000 excess."
+  },
+  "C30": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 24,
+    "deciding_quote": "If I or anyone drives my vehicle and materially exceeds the speed limit that reduces the driver's \n\nown and other road users’ ability to react and avoid loss.",
+    "reason": "Driving at 114 km/h in a 60 km/h zone is a material excess that substantially reduces reaction and avoidance time. The documented speed therefore engages the express Miwheels speeding exclusion."
+  },
+  "C31": {
+    "verdict": "LIKELY COVERED",
+    "partial": true,
+    "payable_zar": 33400,
+    "deciding_page": 13,
+    "deciding_quote": "Take reasonable, necessary steps to prevent or minimise loss, damage, injury or liability.\n\nE.g. Your car is involved in an accident where the oil sump is damaged. Yet, despite the oil \nlevel warning light coming on, you continue driving, although circumstances reasonably \nallowed you to stop driving, and this causes engine damage. The damage to the engine is \nnot covered.",
+    "reason": "The initial R38,400 impact damage is covered, but driving another 14 km despite the oil warning and nearby safe stopping places excludes the R62,000 engine damage. R38,400 less the R5,000 excess gives R33,400."
+  },
+  "C32": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 13,
+    "deciding_quote": "This exclusion does not apply to power surge incidents due to load shedding which remains \ncovered following scheduled load shedding of up to a total of 12 consecutive hours, as long as \npower surge is noted on my Coversheet as covered.",
+    "reason": "Although the electrician confirms a surge after short-duration load shedding, the Coversheet does not select power-surge cover. The load-shedding exception requires that selection, and lightning/power-surge cover is optional under Mihomestuff."
+  },
+  "C33": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 11,
+    "deciding_quote": "If your vehicle is not new, we need to receive an inspection \ncertificate from an approved Discovery Insure service \nprovider. Alternatively, you can also complete the vehicle \ninspection using the Discovery app on your compatible \nsmartphone. Your insurance cover is dependent on this \ninspection, as shown in your Plan Schedule \n.",
+    "reason": "Cover for a non-new vehicle depends on the required pre-inspection. Both the schedule and claim confirm that neither an approved inspection certificate nor an app inspection was received."
+  },
+  "C34": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 35000,
+    "deciding_page": 9,
+    "deciding_quote": "Loss or damage caused by wind, thunder, lightning, storm, hail, flood or snow.",
+    "reason": "The engineering evidence attributes failure of a sound boundary wall to the severe storm, an insured peril. The R38,500 rebuild cost less R3,500 excess gives R35,000."
+  },
+  "C35": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 52,
+    "deciding_quote": "Comprehensive: we pay if the vehicle or any part of it is lost, stolen or damaged.",
+    "reason": "The modest speed excess alone does not establish deliberate lawbreaking or recklessness, so the collision is likely covered. Repairs of R143,000 exceed Bryte's 70% write-off threshold for the R150,000 maximum, making settlement depend on the missing current retail value rather than simply the repair quote less excess."
+  },
+  "C36": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 8000,
+    "deciding_page": 113,
+    "deciding_quote": "You’re only covered if:\n•\t The IMEI number of the phone that you’re claiming for matches that IMEI number \nthat’s noted on your policy schedule.\n•\t The phone with the IMEI number that’s noted on your policy schedule has been \nused, after inception of the cover, to make or receive a call, or to send or receive an \nSMS, using a SIM card.",
+    "reason": "The stolen phone matches the specified IMEI, was used after inception and was blacklisted and reported. The car was occupied, so the unoccupied-car storage conditions do not apply; R8,900 less R900 excess gives R8,000."
+  },
+  "C37": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 55,
+    "deciding_quote": "The schedule will show if you have a tracking device installed or if we require a \ntracking device in the vehicle. If you have this system, you warrant that:\n\n1.\t\nThe tracking device unit installed in the vehicle must be a tracking AND \nrecovery device.\n\n2.\t\nThe tracking device unit must always be in working order and activated.\n\n3.\t\nCustomers must have a legally valid contract with the supplier of the \ntracking device in the vehicle and fees must be paid on time to ensure \ncontinuity of the contract.\n\n4.\t\nThe tracking device must be tested once every six months or self-tested \nregularly.\n\n5.\t\nThe theft or hijacking is immediately reported to the service provider / \nsupplier of the tracking device.\n\nIf you do not comply with this warranty, we have the right to reject your theft, \nhijacking, or attempted theft or hijacking claim.",
+    "reason": "The tracking warranty does not impose a tracker where none is installed or required, and the schedule says not required. Comprehensive theft cover applies, but payment depends on current retail value capped at R168,000, less R6,500 excess."
+  },
+  "C38": {
+    "verdict": "NEEDS REVIEW",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 13,
+    "deciding_quote": "Take reasonable, necessary steps to prevent or minimise loss, damage, injury or liability.\n\nE.g. Your car is involved in an accident where the oil sump is damaged. Yet, despite the oil \nlevel warning light coming on, you continue driving, although circumstances reasonably \nallowed you to stop driving, and this causes engine damage. The damage to the engine is \nnot covered.",
+    "reason": "Comprehensive cover includes armed hijacking, but leaving the running vehicle on a quiet roadside raises a fact-sensitive reasonable-precautions issue. The wording does not expressly exclude this situation, and the supplied facts do not settle whether the precaution obligation defeats cover."
+  },
+  "C39": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 34,
+    "deciding_quote": "You will not have cover where any of the following \ncause or contribute to loss or damage:\n\n\t\n\t\n\t\n\t \u0007Wear and tear, gradual operating causes or lack of \n\nmaintenance\n\n\t\n\t\n\t\n\t \u0007Accidental loss or damage to swimming pool \n\nfilters, borehole pumps or other water pumps.\n\nIf you are renovating or rebuilding your building, you \nmust ensure that the contractor has the necessary \ninsurance cover or alternatively you must arrange this \ncover, as this is excluded from your cover. Refer to \nsection 13, Events not covered (13.10)",
+    "reason": "The Core Plan expressly excludes damage where wear or gradual operating causes contribute, which the plumber identifies as the cause of this burst. The optional 9.4.3 wear-and-tear extension was not selected, so neither the corroded geyser nor this resulting ceiling damage is payable under the supplied wording."
+  },
+  "C40": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 27000,
+    "deciding_page": 37,
+    "deciding_quote": "Loss or damage caused by theft, attempted theft and other intentional acts.",
+    "reason": "The forced-entry household theft is covered and the application accurately disclosed the only previous claim. R29,500 less the R2,500 contents excess gives R27,000."
+  },
+  "C41": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 14,
+    "deciding_quote": "Wear-and-tear and breakdown\n\n\t\n  any cause that was not sudden and unforeseen\n\n\t\n  gradual deterioration, including rising damp, wear-and-tear, rust, mildew or fading\n\n\t\n  mechanical-, electrical- or electronic breakdown, defect or failure\n\n\t\n  damage to consumable parts or parts with a limited lifespan\n\n\t\n  damage recoverable under any maintenance or lease agreement\n\n\t\n  cleaning, repairing, restoring, dyeing, bleaching or alteration\n\n\t\n [NOT COVERED] \nContracts or agreements\n\n\t\n  breach of contract or agreement\n\n\t\n  liability arising from a contract or agreement, unless you would have had the same \n\nliability had you not entered into the contract or agreement\n\n\t\n [NOT COVERED] \nSelling your possessions\n\nWhen selling your possessions, you need to have prior confirmation by your bank that valid \nand legal payment for the sale has been made before giving the property to the other person.",
+    "reason": "The engineer attributes collapse to gradual deterioration and longstanding moisture damage, rather than an exceptional storm acting on a sound wall. Wear and deterioration are excluded, with lack of maintenance also excluded on page 13."
+  },
+  "C42": {
+    "verdict": "LIKELY COVERED",
+    "partial": true,
+    "payable_zar": null,
+    "deciding_page": 24,
+    "deciding_quote": "We pay up to the maximum amount of cover for the water charges of a local authority for \nwater lost through leaking pipes or from a burst geyser at the home but only if both these \nconditions are met:\n\na.\t\nThe water meter reading is 50% or more over the average of your previous four \nreadings;\n\nb.\t\nYou take immediate steps to repair the geyser or pipes affected when the leak is \ndiscovered (either by physical evidence or an abnormally high water bill). We only \npay the amount that is in excess of the average water charges.",
+    "reason": "The unusually high actual reading and immediate repair meet the leakage conditions, but only R9,800 above the R2,600 average is eligible. This is R8,300 after the stated excess before any extension limit; page 23 requires a separate scheduled extension limit, which was not supplied."
+  },
+  "C43": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 16,
+    "deciding_quote": "You’re not covered for loss or damage arising from scams, fraud or theft by false \npretences.",
+    "reason": "The vehicle was handed over against a fraudulent payment confirmation before any funds cleared. King Price expressly excludes scams, fraud and theft by false pretences."
+  },
+  "C44": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 37,
+    "deciding_quote": "There is no cover for loss or damage caused by theft, attempted theft and other \nintentional acts:\n\n\t  from outbuildings unless there are visible signs of forced entry into the outbuilding\n\t  while the building is let or sublet unless there are visible signs of forced entry\n\t  where there are people living in the building but it is unoccupied for more than 60 \n\nconsecutive days\n\nE.g. When lawful occupants still reside in the building but are away from the property for \nmore than 60 consecutive days.",
+    "reason": "The 75-day absence exceeds the standard 60-consecutive-day limit for theft cover. The schedule contains no unoccupied-building theft extension, so forced entry does not restore cover."
+  },
+  "C45": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 21,
+    "deciding_quote": "If you’ve suffered a theft, hi-jacking, burglary or any crime-related incident, you must \nreport it to the police immediately after becoming aware of the incident.",
+    "reason": "King Price requires crime-related losses to be reported immediately after awareness, rather than merely within 24 hours. Waiting almost ten hours after discovery to arrange transport does not meet that express requirement; the supplied wording provides no such exception."
+  },
+  "C46": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 16,
+    "deciding_quote": "If you, members of your household, the regular driver, or anyone with your consent or \nknowledge, or the consent or knowledge of members of your household or the regular \ndriver, drives the vehicle:\n\n\t\n  without a valid driver’s licence or permit for the specific vehicle type\n\n\t\n  with a foreign licence unless the driver has a valid International Driving Permit or a valid \n\ndriver’s licence issued in the driver’s country. The licence must be in English (or translated \ninto English by the authorities of that country), with a photo of the driver and it must be \nfor an equivalent vehicle in South Africa. Any person living in South Africa permanently \nmust get a South African licence within five years of becoming a permanent resident. If \nthe foreign licence is a provisional or learner’s licence, the person must get a valid South \nAfrican driver’s licence\n\n\t\n [NOT COVERED] \nDriving under the influence\n\nIf you, members of your household, the regular driver, or anyone with your consent or \nknowledge, or the consent or knowledge of members of your household or the regular \ndriver, drives the vehicle:\n\n\t\n  is under the influence of alcohol or drugs\n\n\t\n  has a concentration of alcohol in the blood exceeding the legal limit or fails a breathalyser \n\ntest\n\n\t\n  refuses to give either a breath or blood sample\n\n\t\n  unlawfully consumes any intoxicating liquor or drug having a narcotic effect after an accident.",
+    "reason": "The evidential breath reading exceeds the stated legal limit and the exclusion applies to the son as the driver. The owner's own sobriety does not preserve cover."
+  },
+  "C47": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 15,
+    "deciding_quote": "We do not pay for loss or damage from:\n\n7.7.1\t\nWear and tear;\n\n7.7.2\t\nAny gradual operating cause (a cause that happens gradually, over time);\n\n7.7.3\t\nDecay and deterioration;\n\n7.7.4\t\nRust or corrosion;\n\n7.7.5\t\nMildew, mould or rising damp;\n\n7.7.6\t\nInsects, parasites, moths, rodents, vermin, termites and any other household pests;\n\n7.7.7\t\nThe process of cleaning, restoring, renovating or dyeing;\n\n7.7.8\t\nConditions of the atmosphere or climate, or the action of light.",
+    "reason": "The plumber identifies corrosion and general wear as the cause, both expressly excluded across the policy. The buildings burst-geyser grant remains subject to these general exclusions and supplies no wear-and-tear override for the geyser or the resulting ceiling damage."
+  },
+  "C48": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 8,
+    "deciding_quote": "You must not be reckless or deliberately cause any theft, loss or damage, bodily \ninjury and accidents.\n\nAfter an event that we cover takes place:\n\na.\t\nYou must not be reckless or deliberately cause further loss or damage; \nand\n\nb.\t\nYou must take all reasonable steps to prevent further loss or damage. We \nhave the right to reject your claim if you do not comply with this condition.",
+    "reason": "The recorded 114 km/h in a 60 km/h zone strongly supports reckless driving and a breach of the duty to prevent accidents. Bryte reserves the right to reject the claim for that breach, making rejection likely on these facts."
+  },
+  "C49": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 40100,
+    "deciding_page": 37,
+    "deciding_quote": "Loss or damage caused by theft, attempted theft and other intentional acts.",
+    "reason": "The forced-entry burglary occurred during a 50-day absence, below OUTsurance's 60-day exclusion. The R42,600 contents loss less R2,500 excess gives R40,100."
+  },
+  "C50": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 40100,
+    "deciding_page": 97,
+    "deciding_quote": "Theft is only covered if there are people living in the building, but not when the \nbuilding is unoccupied for more than 45 days in a row. There must be visible signs of \nforced entry into, or exit from, the building.",
+    "reason": "The 12-day holiday is below King Price's 45-day limit and visible forced entry is documented. The R42,600 contents loss less R2,500 excess gives R40,100."
+  },
+  "C51": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 38,
+    "deciding_quote": "There is no cover for accidental breakage to any other items.",
+    "reason": "A kettle is not a television, mirror or furniture glass covered by standard accidental-breakage cover. The wider optional accidental-breakage cover was not selected."
+  },
+  "C52": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 29,
+    "deciding_quote": "Unless your car is brand-new, it’s a condition of cover that you have it inspected when \nyou take out the kings’ car cover. You can self-inspect and manage your policy online \n(it’s super quick and easy) or take your car to an approved inspection centre. \n\nClick here to find an inspection centre close to you. Any existing damage isn’t covered. \n\nNo inspection = no cover.",
+    "reason": "This was not a brand-new car, and no required inspection was completed. The wording expressly states no inspection means no cover; lack of awareness does not supply an exception."
+  },
+  "C53": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 113,
+    "deciding_quote": "You’re only covered if:\n•\t The IMEI number of the phone that you’re claiming for matches that IMEI number \nthat’s noted on your policy schedule.\n•\t The phone with the IMEI number that’s noted on your policy schedule has been \nused, after inception of the cover, to make or receive a call, or to send or receive an \nSMS, using a SIM card.",
+    "reason": "The stolen replacement phone has IMEI ending 002, while the schedule specifies the previous phone ending 001. Blacklisting and reporting cannot satisfy the express IMEI-match condition."
+  },
+  "C54": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 14,
+    "deciding_quote": "You must report a theft, burglary, hijacking or any crime \n\nrelated incident to the police immediately, if possible, but \nno later than 24 hours after the incident.",
+    "reason": "Reporting was within 24 hours even of the last sighting, and the stated transport and phone difficulties explain why immediate reporting was not possible. Comprehensive theft cover and inspection are in place, but the current settlement valuation is not supplied to fix payment after the R7,000 excess."
+  },
+  "C55": {
+    "verdict": "LIKELY COVERED",
+    "partial": true,
+    "payable_zar": 38500,
+    "deciding_page": 48,
+    "deciding_quote": "Should you OUTsure any item for an \namount less than its replacement value, the maximum settlement amount will be the specified \nvalue.",
+    "reason": "The specified ring is covered, but the wording caps an underinsured item at its specified value rather than paying the full replacement quote. R40,000 less the R1,500 excess gives R38,500."
+  },
+  "C56": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 39,
+    "deciding_quote": "You only have this cover if you bought it and it is shown on the schedule. There are extra premiums for \nthese extensions.\n\nYou must also refer to the general events and items not covered under Section C: The General Terms \nand Conditions point 7.\n\n6.1\t\nAccidental damage not otherwise insured\n\nWe pay up to the maximum amount of cover for accidental damage to the household contents \nin the home that is not otherwise insured.",
+    "reason": "The relevant accidental-damage extension is expressly not bought. Standard contents perils and the automatic glass or television extensions do not cover a dropped metal kettle."
+  },
+  "C57": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 29,
+    "deciding_quote": "Unless your car is brand-new, it’s a condition of cover that you have it inspected when \nyou take out the kings’ car cover. You can self-inspect and manage your policy online \n(it’s super quick and easy) or take your car to an approved inspection centre. \n\nClick here to find an inspection centre close to you. Any existing damage isn’t covered. \n\nNo inspection = no cover.",
+    "reason": "The accepted app self-inspection satisfies the inspection condition and comprehensive cover includes theft. Payment depends on the vehicle's guide-based value at loss, capped by the R175,000 insured value and subject to the R6,000 excess."
+  },
+  "C58": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 33,
+    "deciding_quote": "If the schedule shows that you have a burglar alarm installed in the home or that we require \nyou to have a burglar alarm, you warrant that this is true. We pay only for theft or attempted \ntheft if all the following conditions are met:\n\na.\t\nThe alarm system is installed and working properly;\n\nb.\t\nYou test the alarm system every 6 months;\n\nc.\t\nYou comply with all the conditions of your contract with the suppliers of the alarm \nsystem;\n\nd.\t\nThe alarm system is activated whenever the home is unattended;\n\ne.\t\nYou have a contract with a security service provider for monitoring and responding \nto the alarm;\n\nf.\t\nThe service provider has a 24-hour immediate response operations centre;\n\ng.\t\nThe service provider can give us an audit log of all alarms received if we ask for it \nfollowing a claim.",
+    "reason": "Listing an installed alarm triggers the warranty even without a separate requirement to install one. The local siren lacks the required monitoring and response contract and 24-hour response centre, so theft cover fails."
+  },
+  "C59": {
+    "verdict": "LIKELY COVERED",
+    "partial": true,
+    "payable_zar": 57530,
+    "deciding_page": 48,
+    "deciding_quote": "Should you OUTsure any item for an amount higher than its replacement value, we will settle \nyour claim according to the actual replacement value of the item, as determined at the time of \nthe claim.",
+    "reason": "The policy pays current replacement value rather than an obsolete higher insurance valuation. The quoted R59,030 replacement less the R1,500 excess gives R57,530, not the R155,000 claimed."
+  },
+  "C60": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 15300,
+    "deciding_page": 26,
+    "deciding_quote": "Damage caused to your building by leaking, bursting or overflowing of water heating \nsystems, its parts and any concealed pressurised water pipes. This includes damage caused \nby rust, decay, gradual deterioration, wear-and-tear, cracking and splitting.\n\nThe cost of repairing or replacing the water heating system, its parts and any concealed \npressurised pipes is covered in full.",
+    "reason": "The buildings wording expressly includes rust and wear-related geyser damage, full replacement and resulting building damage. All R18,800 is eligible, less the R3,500 buildings excess, giving R15,300."
+  },
+  "C61": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 24,
+    "deciding_quote": "If I or anyone drives my vehicle and materially exceeds the speed limit that reduces the driver's \n\nown and other road users’ ability to react and avoid loss.",
+    "reason": "A speed of 64 km/h in a 60 km/h zone does not on these facts establish the material excess reducing avoidance ability required by the speeding exclusion. Collision cover is likely, but the R143,000 repair quote is close to the R150,000 limit and the repair-versus-total-loss decision and current settlement value are not supplied."
+  },
+  "C62": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 55,
+    "deciding_quote": "The schedule will show if you have a tracking device installed or if we require a \ntracking device in the vehicle. If you have this system, you warrant that:\n\n1.\t\nThe tracking device unit installed in the vehicle must be a tracking AND \nrecovery device.\n\n2.\t\nThe tracking device unit must always be in working order and activated.\n\n3.\t\nCustomers must have a legally valid contract with the supplier of the \ntracking device in the vehicle and fees must be paid on time to ensure \ncontinuity of the contract.\n\n4.\t\nThe tracking device must be tested once every six months or self-tested \nregularly.\n\n5.\t\nThe theft or hijacking is immediately reported to the service provider / \nsupplier of the tracking device.\n\nIf you do not comply with this warranty, we have the right to reject your theft, \nhijacking, or attempted theft or hijacking claim.",
+    "reason": "The scheduled installed tracker triggers the warranty requiring an active device and a valid, paid-up tracking contract. Cancellation and inactivity since March breach those conditions for the July theft."
+  },
+  "C63": {
+    "verdict": "LIKELY COVERED",
+    "partial": true,
+    "payable_zar": 11000,
+    "deciding_page": 25,
+    "deciding_quote": "Dams and dam walls, jetties and piers, canal walls, boreholes, \nloose gravel paths and coverings, bridges, pool cleaning equipment and utilities, such as gas, \nwater and electricity, are excluded.",
+    "reason": "Accidental breakage of fixed glass is covered on page 27, giving R14,500 less R3,500 excess for the panel. Replacement pool water is an excluded utility, and the separate R900 pool-cleaning charge after glass removal is not an insured repair or covered debris-removal cost."
+  },
+  "C64": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 57300,
+    "deciding_page": 3,
+    "deciding_quote": "If the premium is not paid on the payment date, you have a 15 day grace period after which we \nwill automatically deduct the premium from the same account to ensure continuous cover. If \nthis premium is also not paid you will have no cover for the period for which you did not pay. If \nyour premiums are paid monthly, the grace period will only apply from the second month of \ncover.",
+    "reason": "The successful automatic deduction after the 15-day grace period preserves continuous March cover, including the 10 March accident. R61,800 less R4,500 excess gives R57,300."
+  },
+  "C65": {
+    "verdict": "LIKELY COVERED",
+    "partial": true,
+    "payable_zar": 33400,
+    "deciding_page": 8,
+    "deciding_quote": "Wear-and-tear and breakdown\n\n\t\n  any cause that was not sudden and unforeseen\n\n\t\n  gradual deterioration, including rising damp, wear-and-tear, rust, mildew or fading\n\n\t\n  a rise in the underground water table or pressure caused by it\n\n\t\n  defective lubrication or lack of oil or coolant\n\n\t\n  mechanical-, electrical- or electronic breakdown, defect or failure\n\n\t\n  damage to consumable parts or parts with a limited lifespan\n\n\t\n  damage recoverable under any maintenance or lease agreement\n\n\t\n  servicing, maintenance, cleaning, repairing, restoring, dyeing, bleaching or alteration\n\n\t\n [NOT COVERED] \nInsects and pests\n\nDamage caused by insects or pests.\n\n\t\n [NOT COVERED] \nContracts or agreements\n\n\t\n  breach of contract or agreement\n\n\t\n  liability arising from a contract or agreement, unless you would have had the same \n\nliability had you not entered into the contract or agreement\n\n\t\n [NOT COVERED] \nSelling your possessions\n\nWhen selling your possessions, you need to have prior confirmation by your bank that valid \nand legal payment for the sale has been made and cleared by your bank before giving the \nproperty to the other person.",
+    "reason": "The R38,400 collision damage is covered, but the engine seized from lack of oil, which the general exclusion expressly removes even where the driver stopped at the first safe opportunity. The safe-stop evidence answers the additional precautions issue on page 13 but does not create an exception to the oil-starvation exclusion, leaving R33,400 after excess."
+  },
+  "C66": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 49,
+    "deciding_quote": "There is no cover for:\n\n\t\n  Theft from an unattended vehicle unless: \n\n\t  Entry to such locked vehicle is accompanied by visible signs of forced entry and\n\t  The property is concealed\n\nE.g. Items left in the vehicle that are in view of the passers-by are very likely to be stolen.",
+    "reason": "The phone was concealed, but theft from an unattended vehicle also requires visible forced entry into the locked vehicle. The inspection confirms none, so the specified-item cover does not pay this theft."
+  },
+  "C67": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 29,
+    "deciding_quote": "You won’t have theft and hi-jack cover if the required tracking device isn’t installed or \nisn’t in proper working condition as per the manufacturer’s specifications.",
+    "reason": "The tracker was an express condition of theft cover and was disconnected for more than two months before the theft. It was not in proper working condition, which the wording expressly excludes."
+  },
+  "C68": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": null,
+    "deciding_page": 33,
+    "deciding_quote": "If the schedule shows that you have a burglar alarm installed in the home or that we require \nyou to have a burglar alarm, you warrant that this is true. We pay only for theft or attempted \ntheft if all the following conditions are met:\n\na.\t\nThe alarm system is installed and working properly;\n\nb.\t\nYou test the alarm system every 6 months;\n\nc.\t\nYou comply with all the conditions of your contract with the suppliers of the alarm \nsystem;\n\nd.\t\nThe alarm system is activated whenever the home is unattended;\n\ne.\t\nYou have a contract with a security service provider for monitoring and responding \nto the alarm;\n\nf.\t\nThe service provider has a 24-hour immediate response operations centre;\n\ng.\t\nThe service provider can give us an audit log of all alarms received if we ask for it \nfollowing a claim.",
+    "reason": "The forced-entry theft and the monitored, armed and recently tested alarm satisfy the applicable warranty on the supplied evidence. The exact payment after R2,000 excess remains uncertain because jewellery item values and any certificates needed for the R10,000 per-item limit are not supplied."
+  },
+  "C69": {
+    "verdict": "LIKELY NOT COVERED",
+    "partial": false,
+    "payable_zar": 0,
+    "deciding_page": 24,
+    "deciding_quote": "We pay up to the maximum amount of cover for the water charges of a local authority for \nwater lost through leaking pipes or from a burst geyser at the home but only if both these \nconditions are met:\n\na.\t\nThe water meter reading is 50% or more over the average of your previous four \nreadings;\n\nb.\t\nYou take immediate steps to repair the geyser or pipes affected when the leak is \ndiscovered (either by physical evidence or an abnormally high water bill). We only \npay the amount that is in excess of the average water charges.",
+    "reason": "Physical evidence of leakage was noticed in mid-July, and even the 6 August abnormal bill did not prompt immediate repair. Waiting until 20 August fails the express immediate-action condition."
+  },
+  "C70": {
+    "verdict": "LIKELY COVERED",
+    "partial": false,
+    "payable_zar": 5500,
+    "deciding_page": 49,
+    "deciding_quote": "There is no cover for:\n\n\t\n  Theft from an unattended vehicle unless: \n\n\t  Entry to such locked vehicle is accompanied by visible signs of forced entry and\n\t  The property is concealed\n\nE.g. Items left in the vehicle that are in view of the passers-by are very likely to be stolen.",
+    "reason": "The specified phone was concealed in a locked cubby hole and visible forced entry into the locked car is documented. The R6,500 loss less R1,000 excess gives R5,500."
+  }
+}
