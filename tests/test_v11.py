@@ -46,6 +46,13 @@ class CitationTests(unittest.TestCase):
         report = check_citations([Citation("Emergency Medical", quote)], retrieved, SECTIONS)
         self.assertEqual([i.severity for i in report.issues], ["warning"])
 
+    def test_heading_with_policy_suffix_as_shown_in_excerpts(self):
+        # v1.1 first run: Haiku cited "Exclusions (POL-300552)", copying the excerpt label.
+        report = check_citations([Citation("Exclusions (POL-300552)", "unattended baggage")], SECTIONS, SECTIONS)
+        self.assertEqual(report.issues, [])
+        report = check_citations([Citation("Coverage (POL-300552)", "x")], SECTIONS, SECTIONS)
+        self.assertIn("not a section", report.errors[0].message)
+
     def test_missing_citations_and_quotes_are_errors(self):
         self.assertEqual(len(check_citations([], SECTIONS, SECTIONS).errors), 1)
         self.assertEqual(len(check_citations([Citation("Exclusions", "")], SECTIONS, SECTIONS).errors), 1)

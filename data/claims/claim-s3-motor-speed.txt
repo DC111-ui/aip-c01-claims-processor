@@ -1,0 +1,30 @@
+MOTOR CLAIM FORM
+
+Name: Thabo Molefe
+Policy number: POL-730441
+Vehicle: 2020 VW Polo Vivo, DX 77 LM GP
+Date of accident: 2 October 2026
+Time: about 21:40
+Place: R55 northbound near the Olievenhoutbosch off-ramp, Centurion
+
+Describe what happened:
+I was driving home from work in light traffic. A minibus taxi pulled out into my lane from the
+left without indicating. I swerved to the right, lost control and hit the concrete barrier. The
+car spun and stopped facing the wrong way. I was not hurt. No other vehicle was hit. I called
+the insurer at 22:05 and a tow truck from the insurer's call centre took the car to Pretoria
+Collision Centre. SAPS case: CAS 214/10/2026 Centurion.
+
+Attached: repairer's quote, photos, SAPS case number letter, tracker incident report.
+
+Amounts:
+  Panel, structural and suspension repairs     R78,900.00
+  Airbags and seat belt pretensioners           R12,300.00
+  Towing                                         R5,200.00
+  TOTAL CLAIMED                                 R96,400.00
+
+Cell: 082 555 0143      Email: thabo.molefe@example.com
+
+--- Tracker incident report (extract, attached by claimant) ---
+Event: impact detected 21:41:12
+Speed at 21:41:09: 118 km/h
+Road segment speed limit (map data): 80 km/h

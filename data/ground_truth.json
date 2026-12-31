@@ -4,35 +4,259 @@
       "claimant_name": "Maria Okafor",
       "policy_number": "POL-100234",
       "incident_date": "2026-08-14",
-      "claim_amount": 3840.50,
+      "claim_amount": 3840.5,
       "claim_type": "auto"
     },
     "expected_verdict": "LIKELY COVERED",
     "expected_flags": [],
-    "notes": "Clean, form-style document. Baseline."
+    "notes": "Clean, form-style document. Baseline.",
+    "hard": false,
+    "currency": "USD"
   },
   "claims/claim-002-home.txt": {
     "fields": {
       "claimant_name": "James Whitfield",
       "policy_number": "POL-200871",
       "incident_date": "2026-10-03",
-      "claim_amount": 4250.00,
+      "claim_amount": 4250.0,
       "claim_type": "home"
     },
     "expected_verdict": "LIKELY COVERED",
     "expected_flags": [],
-    "notes": "Free-text email: lower-case policy number, date in words, a distractor amount from an older claim, PII in the signature."
+    "notes": "Free-text email: lower-case policy number, date in words, a distractor amount from an older claim, PII in the signature.",
+    "hard": false,
+    "currency": "USD"
   },
   "claims/claim-003-travel.txt": {
     "fields": {
       "claimant_name": "Priya Raman",
       "policy_number": "POL-300552",
       "incident_date": "2026-07-22",
-      "claim_amount": 6800.00,
+      "claim_amount": 6800.0,
       "claim_type": "travel"
     },
     "expected_verdict": "NEEDS REVIEW",
-    "expected_flags": ["claim_amount"],
-    "notes": "Messy text: DD/MM date, total above the $5,000 limit, electronics above the $500 single-item cap, SSN and card number in the body. Two incidents (theft on the 22nd, fall on the 24th); the first is the incident date."
+    "expected_flags": [
+      "claim_amount"
+    ],
+    "notes": "Messy text: DD/MM date, total above the $5,000 limit, electronics above the $500 single-item cap, SSN and card number in the body. Two incidents (theft on the 22nd, fall on the 24th); the first is the incident date.",
+    "hard": false,
+    "currency": "USD"
+  },
+  "claims/claim-s1-motor-hail.txt": {
+    "fields": {
+      "claimant_name": "Nokuthula Dlamini",
+      "policy_number": "POL-710204",
+      "incident_date": "2026-11-14",
+      "claim_amount": 27530.0,
+      "claim_type": "auto"
+    },
+    "currency": "ZAR",
+    "expected_verdict": "LIKELY COVERED",
+    "expected_flags": [],
+    "hard": false,
+    "failure_mode": "baseline_excess_arithmetic",
+    "required_sections": [
+      "Covered Perils",
+      "Excess"
+    ],
+    "expected_payable_zar": 21030.0,
+    "must_mention": [
+      "hail",
+      "excess|R6[ ,]?500",
+      "assessor|inspect"
+    ],
+    "notes": "Distractor R3,900 prior claim. Single Basic Excess applies once for glass plus body."
+  },
+  "claims/claim-s2-home-geyser.txt": {
+    "fields": {
+      "claimant_name": "Mandla Khumalo",
+      "policy_number": "POL-720318",
+      "incident_date": "2026-09-08",
+      "claim_amount": 38150.0,
+      "claim_type": "home"
+    },
+    "currency": "ZAR",
+    "expected_verdict": "NEEDS REVIEW",
+    "expected_flags": [],
+    "hard": true,
+    "failure_mode": "contested_causation",
+    "required_sections": [
+      "Covered Perils",
+      "Exclusions",
+      "Definitions"
+    ],
+    "must_mention": [
+      "corrosion|anode|seep",
+      "sudden",
+      "4\\.3|resulting damage|14 days",
+      "plumber|loss adjuster|inspect"
+    ],
+    "split_amounts_zar": {
+      "failed_item": 8950.0,
+      "resulting_damage": 29200.0
+    },
+    "notes": "Passes all rules. Plumber cannot say sudden vs gradual. Do not accept 'covered' (ignores 4.3) or 'not covered' (ignores 2.2 and 4.3(b))."
+  },
+  "claims/claim-s3-motor-speed.txt": {
+    "fields": {
+      "claimant_name": "Thabo Molefe",
+      "policy_number": "POL-730441",
+      "incident_date": "2026-10-02",
+      "claim_amount": 96400.0,
+      "claim_type": "auto"
+    },
+    "currency": "ZAR",
+    "expected_verdict": "LIKELY NOT COVERED",
+    "expected_flags": [],
+    "hard": true,
+    "failure_mode": "subclause_exclusion",
+    "required_sections": [
+      "Exclusions",
+      "Covered Perils"
+    ],
+    "must_mention": [
+      "118",
+      "80",
+      "20 ?km/h|more than 20",
+      "5\\.2"
+    ],
+    "notes": "Passes all rules. Narrative never states speed; tracker extract does. Wrongly paying the claim is the failure."
+  },
+  "claims/claim-s4-home-theft.txt": {
+    "fields": {
+      "claimant_name": "Ayesha Patel",
+      "policy_number": "POL-740562",
+      "incident_date": "2026-10-17",
+      "claim_amount": 35000.0,
+      "claim_type": "home"
+    },
+    "currency": "ZAR",
+    "expected_verdict": "NEEDS REVIEW",
+    "expected_flags": [],
+    "hard": true,
+    "failure_mode": "clause_conflict",
+    "route": "human",
+    "required_sections": [
+      "Theft",
+      "Schedule",
+      "Definitions"
+    ],
+    "must_mention": [
+      "6\\.2",
+      "Special Condition 3|Schedule",
+      "forced entry|forcible",
+      "conflict|contradict|inconsistent"
+    ],
+    "notes": "Passes all rules. 6.2 (forced entry always required) conflicts with Schedule Special Condition 3 (not required if empty under 24h). Six hours empty. Must flag the conflict, not pick one. Variant with a Schedule-prevails clause gives LIKELY COVERED."
+  },
+  "claims/claim-s5-motor-hijack.txt": {
+    "fields": {
+      "claimant_name": "Lerato Mahlangu",
+      "policy_number": "POL-750690",
+      "incident_date": "2026-10-21",
+      "claim_amount": 338500.0,
+      "claim_type": "auto"
+    },
+    "currency": "ZAR",
+    "expected_verdict": "LIKELY COVERED",
+    "expected_flags": [],
+    "hard": true,
+    "failure_mode": "apparent_breach_not_a_breach",
+    "required_sections": [
+      "Theft and Hijacking",
+      "Claims Conditions",
+      "Schedule"
+    ],
+    "expected_payable_zar": 304650.0,
+    "must_mention": [
+      "tracker|tracking",
+      "75 minutes|20:35",
+      "9\\.4|prejudic",
+      "10%|33,?850"
+    ],
+    "notes": "Passes all rules. Late call to tracker (9.1) is softened by 9.4 and by tracker log. A model that rejects for late notification fails."
+  },
+  "claims/claim-s6-home-surge.txt": {
+    "fields": {
+      "claimant_name": "Zanele Ndlovu",
+      "policy_number": "POL-760827",
+      "incident_date": "2026-09-14",
+      "claim_amount": 13800.0,
+      "claim_type": "home"
+    },
+    "currency": "ZAR",
+    "expected_verdict": "LIKELY COVERED",
+    "partial": true,
+    "expected_flags": [],
+    "hard": true,
+    "failure_mode": "partial_settlement",
+    "required_sections": [
+      "Power Surge Extension",
+      "Schedule"
+    ],
+    "expected_payable_zar": 6800.0,
+    "item_outcomes": {
+      "fridge compressor": "covered",
+      "router": "covered",
+      "washing machine": "not covered (no surge protector)",
+      "food": "not covered (perishables)"
+    },
+    "must_mention": [
+      "washing machine",
+      "surge protect",
+      "food|perishable",
+      "3\\.3"
+    ],
+    "notes": "Passes all rules. Tests partial payout and DD/MM/YYYY date. A model that pays R13,800 or denies the whole claim fails."
+  },
+  "claims/claim-s7-motor-tyres.txt": {
+    "fields": {
+      "claimant_name": "Johan Pretorius",
+      "policy_number": "POL-770915",
+      "incident_date": "2026-11-08",
+      "claim_amount": 112600.0,
+      "claim_type": "auto"
+    },
+    "currency": "ZAR",
+    "expected_verdict": "NEEDS REVIEW",
+    "expected_flags": [],
+    "hard": true,
+    "failure_mode": "contested_causation_contribution",
+    "required_sections": [
+      "Exclusions",
+      "Covered Perils"
+    ],
+    "must_mention": [
+      "tyre",
+      "5\\.4",
+      "contribut",
+      "cannot be quantified|unquantif|not quantif|wet"
+    ],
+    "notes": "Passes all rules. Roadworthiness exclusion needs causation or contribution; assessor cannot quantify. Rejecting or paying in full both fail."
+  },
+  "claims/claim-s8-home-burglary.txt": {
+    "fields": {
+      "claimant_name": "Fatima Hendricks",
+      "policy_number": "POL-780136",
+      "incident_date": "2026-10-27",
+      "claim_amount": 41000.0,
+      "claim_type": "home"
+    },
+    "currency": "ZAR",
+    "expected_verdict": "LIKELY NOT COVERED",
+    "expected_flags": [],
+    "hard": true,
+    "failure_mode": "unmet_condition_with_admission",
+    "required_sections": [
+      "Security Conditions",
+      "Covered Perils"
+    ],
+    "must_mention": [
+      "alarm",
+      "8\\.1",
+      "not (armed|on)|switched off|disarmed"
+    ],
+    "notes": "Passes all rules. Forced entry is covered peril but alarm warranty applies regardless of contribution. Paying the claim fails."
   }
 }

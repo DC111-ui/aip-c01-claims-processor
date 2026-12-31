@@ -175,6 +175,11 @@ class ClaimProcessor:
         if schedule:
             retrieved[SCHEDULE_HEADING] = schedule
             policy_sections[SCHEDULE_HEADING] = schedule
+            # SA wordings have their own "Schedule" section; header facts quoted under it are real too.
+            if "Schedule" in policy_sections:
+                policy_sections["Schedule"] = f"{schedule}\n{policy_sections['Schedule']}"
+                if "Schedule" in retrieved:
+                    retrieved["Schedule"] = policy_sections["Schedule"]
 
         # 4. Brief, grounded in the fields, the schedule, the excerpts and the validation notes.
         prompt = self._prompts.render(

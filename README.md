@@ -7,9 +7,13 @@ handler briefing with a coverage verdict, and masks PII with Amazon Bedrock Guar
 Built as the bonus assignment for **AWS Certified Generative AI Developer - Professional
 (AIP-C01), Task 1.1: Analyze requirements and design GenAI solutions**.
 
-**Headline result:** routing each claim to a small model and escalating only the claims that
-the rule checks flag to a larger model matched the larger model's accuracy on every metric,
-at **84% lower cost and 39% lower latency** (see [Results](#results)).
+**Headline result (v1.1):** on eight South African motor and household claims written to need
+judgment, no configuration was reliable. The best score on the hard claims was 4 of 7, and the
+model behind it answered NEEDS REVIEW to 10 of the 11 claims. The cascade (small model, escalating
+to Claude Haiku 4.5) still cut cost by 82% against Haiku alone, and the citation check lifted
+verified citations from 55% to 91%. But on the speed-exclusion claim, the cascade approved a claim
+the policy excludes. The v1.0 result ("matched the larger model at 84% lower cost") held only
+because v1.0 had no hard claims. See [Results (v1.1)](#results-v11).
 
 ## Architecture (Skill 1.1.1)
 
@@ -22,19 +26,26 @@ flowchart LR
     S3 -.policies.-> R[3. Policy retriever<br/>Titan Text Embeddings V2]
     V --> R
     R --> D{Issues flagged?}
-    D -->|no| SM[4. Summary<br/>Nova Micro]
-    D -->|yes: escalate| SH[4. Summary<br/>Claude Haiku 4.5]
-    SM --> G[5. ApplyGuardrail<br/>PII masking]
+    D -->|no| SM[4. Briefing<br/>Nova Micro]
+    SM --> CC{4b. Citation check<br/>section real, retrieved,<br/>quote verbatim}
+    CC -->|fails: escalate| SH
+    D -->|yes: escalate| SH[4. Briefing<br/>Claude Haiku 4.5]
+    CC -->|passes| G[5. ApplyGuardrail<br/>PII masking]
     SH --> G
     G --> C[6. Summary checks] --> O[Handler briefing<br/>+ structured record]
 ```
+
+In v1.1 the briefing comes back through a forced `record_briefing` tool, with each cited policy
+section carrying a verbatim quote. Code checks every citation (no judge model). A failed check on
+the small model escalates the claim, and a LIKELY NOT COVERED verdict without a verified quote is
+downgraded to NEEDS REVIEW.
 
 | Stage | Model or service | Why |
 |---|---|---|
 | Document storage | Amazon S3 (SSE-S3, public access blocked, TLS-only, 7-day lifecycle) | Durable, event-capable store; the lifecycle rule is a cleanup safety net |
 | Document understanding and extraction | Amazon Nova Micro, Converse API with a forced tool call | Extraction is a narrow, schema-bound task. Forcing the tool makes every model return arguments that match the JSON schema, so the small model scored 100% |
 | Policy retrieval | Amazon Titan Text Embeddings V2 (512-dim, normalised) | Low cost; 512 dimensions are plenty for short policy clauses |
-| Summary and coverage reasoning | Nova Micro by default, **Claude Haiku 4.5 when rules flag the claim** | Reasoning over conflicting evidence is where the small models failed (see Results) |
+| Summary and coverage reasoning | Nova Micro by default, **Claude Haiku 4.5 when rules flag the claim or a citation fails** | Reasoning over conflicting evidence is where the small models failed (see Results) |
 | Response safety | Amazon Bedrock Guardrails (ApplyGuardrail, sensitive-information filters) | Masks SSNs, card and bank numbers, emails, phones and addresses before a summary is shared |
 
 ### Key design decisions
@@ -68,7 +79,65 @@ flowchart LR
 | Policy retriever | [`claims_poc/rag.py`](claims_poc/rag.py) | Heading-based chunking, Titan V2 embeddings, policy-number metadata filter, multi-query retrieval |
 | Evaluator | [`claims_poc/evaluate.py`](claims_poc/evaluate.py) | Scores runs against hand-labelled ground truth and writes the comparison report |
 
-## Results
+## Results (v1.1)
+
+Eleven synthetic claims: the three v1.0 claims, plus eight South African claims with their own
+policy wordings in rand (motor: hail, speed exclusion, hijacking, tyres; household: geyser, theft,
+power surge, burglary). Seven are **hard**: they pass every rule check, so the rules give the
+cascade no reason to escalate, but the right verdict still needs judgment (an unclear cause,
+conflicting clauses, a decisive fact buried in an attachment, a partial payout). SA ID numbers
+were removed from the documents.
+
+| Configuration | Field accuracy | Verdict agreement | Hard-claim verdicts | Flags exact | Citations valid | Escalated | Mean latency | Cost / 10k claims |
+|---|---|---|---|---|---|---|---|---|
+| Claude Haiku 4.5 | 100% | 55% | 2 of 7 | 100% | 91% | n/a | 3,594 ms | $61.68 |
+| Nova Lite | 100% | 45% | 4 of 7 | 100% | 55% | n/a | 2,239 ms | $1.98 |
+| Nova Micro | 98% | 45% | 3 of 7 | 91% | 91% | n/a | 1,541 ms | $1.15 |
+| **Nova Micro, escalate to Haiku 4.5** | 98% | 45% | 2 of 7 | 91% | 91% | 27% | **2,053 ms** | **$11.15** |
+| Nova Lite, escalate to Haiku 4.5 | 100% | 45% | 3 of 7 | 100% | 91% | 27% | 2,749 ms | $12.17 |
+| Nova Micro, every claim to Haiku 4.5 | 98% | 36% | 0 of 7 | 91% | 91% | 100% | 2,927 ms | $36.09 |
+| Nova Lite, every claim to Haiku 4.5 | 100% | 55% | 2 of 7 | 100% | 82% | 100% | 3,148 ms | $36.96 |
+
+Full per-claim output, every briefing and the cost range from 0% to 100% escalation:
+[`results/v1.1/comparison.md`](results/v1.1/comparison.md). One run per configuration at
+temperature 0.2; model spend for the whole run was $0.18. The first v1.1 run is kept in
+[`results/v1.1-run1-checker-bug/`](results/v1.1-run1-checker-bug/) for the record, but its
+citation figures are invalid (see its note).
+
+### Findings (v1.1)
+
+1. **Hard claims break every configuration.** The best hard-claim score, Nova Lite's 4 of 7,
+   comes from answering NEEDS REVIEW to 10 of the 11 claims, which a claims team would not call
+   help. Haiku 4.5 alone scored 2 of 7. It sent decisive claims to review (the hijacking and power
+   surge claims should be covered, and the burglary with a disarmed alarm should not), and it
+   approved the tyre claim, where the roadworthiness exclusion needed review.
+2. **The cascade repairs reasoning, not extraction, and this run shows the cost of that.** On the
+   speed claim (S3), the claimant's narrative never states the speed; the tracker extract shows
+   118 km/h. No extraction kept that figure, so no configuration declined the claim. Where Nova
+   Micro extracted and Haiku wrote the briefing, the verdict was **LIKELY COVERED**: paying an
+   excluded claim, the failure the scenario was written to catch. Escalation made this claim
+   worse: Nova Micro alone said NEEDS REVIEW, its citation then failed the check, and the claim
+   went up to Haiku, which approved it.
+3. **The citation check works as a routing signal.** Nova Lite on its own produced verified
+   citations for 55% of claims. With failed citations escalating to Haiku, the cascades reached
+   91%. Half the cascade escalations came from the citation check rather than a rule flag:
+   1 of 3 for Nova Micro and 2 of 3 for Nova Lite.
+4. **Cost holds up; accuracy does not come with it for free.** The Nova Micro cascade cost $11.15
+   per 10,000 claims against $61.68 for Haiku alone (82% lower) and was 43% faster. But it matched
+   Haiku on hard claims only because both scored 2 of 7, and it trailed Haiku overall (45% against
+   55%).
+5. **One extraction error becomes a false rule flag.** Nova Micro labelled the power surge claim
+   with the wrong claim type, so the rule check flagged a type mismatch. That single miss explains
+   its 98% field accuracy and its 50% flag precision.
+6. **Single runs are noisy.** The same model on the same claim gave different verdicts in
+   different configurations (Haiku on the geyser claim: NEEDS REVIEW alone, LIKELY COVERED after
+   Nova Micro extraction). Treat the table as patterns, not rates.
+
+**What this means for a design:** claims that pass every rule check but carry a real judgment
+call should go to a person, and the extractor needs slots for decisive facts (speed, alarm
+status, the date damage was first noticed) or the briefing model needs the source document.
+
+## Results (v1.0)
 
 Three synthetic claims ([`data/claims`](data/claims)) designed to get harder:
 a clean auto claim form; a free-text home claim email with a lower-case policy number, the date
@@ -178,7 +247,8 @@ python -m claims_poc compare --escalate-all --max-usd 0.50   # all models, casca
 ./scripts/teardown.sh                          # empties the bucket and deletes the stack
 ```
 
-A full comparison run (15 pipeline runs) costs about $0.02.
+A full v1.1 comparison run (7 configurations, 11 claims, 77 pipeline runs) cost $0.18 in model
+spend.
 
 ## Next steps
 

@@ -1,0 +1,26 @@
+Claim: damage from power surge on 14/09/2026 - policy POL-760827
+
+On Monday 14/09/2026 around 17:30 the power at our house went off for about three hours because
+of a fault on the municipal substation. When the power came back there was a loud pop from the
+kitchen. Afterwards:
+ - the fridge-freezer compressor does not start
+ - the washing machine will not switch on
+ - the Wi-Fi router is dead
+We lost the food in the freezer.
+
+The fridge and the router are connected to plug-in surge protectors that I bought at Builders last
+year (photos of the protectors and the receipt are attached). The washing machine was plugged
+straight into the wall socket because the protector was full.
+
+Electrician's report (Mr Sibiya, 16/09/2026): "Surge on restoration damaged the fridge compressor
+relay, the washing machine control board and the router power supply. The two protectors in the
+kitchen show scorch marks and tripped." 
+
+Claim:
+ Fridge-freezer compressor repair                R6 850,00
+ Washing machine control board                   R3 200,00
+ Router replacement                              R1 450,00
+ Food spoilage                                   R2 300,00
+ Total                                           R13 800,00
+
+Zanele Ndlovu, cell 082 555 0177

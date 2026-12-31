@@ -82,7 +82,7 @@ class PolicyParsingTests(unittest.TestCase):
             record, sections = parse_policy(path.read_text(encoding="utf-8"))
             self.assertEqual(path.stem, record.policy_number)
             self.assertGreaterEqual(len(sections), 3)
-            self.assertIn("Exclusions", [h for h, _ in sections])
+            self.assertTrue(any("Exclusions" in h for h, _ in sections), path.name)
 
     def test_missing_header_rejected(self):
         with self.assertRaises(ValueError):

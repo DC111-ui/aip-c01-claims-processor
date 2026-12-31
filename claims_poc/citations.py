@@ -45,8 +45,12 @@ def parse_citations(raw: Iterable[Mapping[str, object]] | None) -> list[Citation
     return citations
 
 
+_POLICY_SUFFIX = re.compile(r"\s*\((?:policy\s+)?POL-\d+\)\s*$", re.I)
+
+
 def _lookup(heading: str, sections: Mapping[str, str]) -> str | None:
-    target = normalise(heading)
+    # Excerpts are shown as "Heading (POL-123456)", and models cite them exactly as shown.
+    target = normalise(_POLICY_SUFFIX.sub("", heading))
     for name in sections:
         if normalise(name) == target:
             return name
