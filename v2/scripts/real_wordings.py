@@ -1,6 +1,7 @@
 """Upload the published policy PDFs to the Knowledge Base's real-wordings data source and ingest them.
 
     python v2/scripts/real_wordings.py load [--only OUT-P ...]     # split, upload and ingest part by part
+    python v2/scripts/real_wordings.py text                         # PDF text layer per page -> real-text/<code>.json
     python v2/scripts/real_wordings.py ingest                       # one ingestion job, then wait
     python v2/scripts/real_wordings.py probe "query" [--code OUT-P] # retrieve and print chunk metadata
 
@@ -19,10 +20,11 @@ from pathlib import Path
 import boto3
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "v2" / "scripts"))
 from run import outputs  # noqa: E402
 
-import fitz  # PyMuPDF, only to split the PDFs
+import pymupdf as fitz  # only to split the PDFs
 
 # The sandbox allows 10 model requests a minute, and the KB parser sends every page of a file at once.
 # So each PDF is ingested as parts of PART_PAGES pages, one ingestion job per part. A chunk never crosses
@@ -87,6 +89,17 @@ def cmd_load(session: boto3.Session, out: dict, args: argparse.Namespace) -> Non
             print(f"{key}: {stats}", flush=True)
 
 
+def cmd_text(session: boto3.Session, out: dict, _args: argparse.Namespace) -> None:
+    """Page text for the citation check, from the same PDFs that were ingested."""
+    from claims_v3.wording import build_page_text, text_key
+    s3 = session.client("s3")
+    for w in manifest():
+        text = build_page_text(w["code"], str(REAL / w["file"]))
+        s3.put_object(Bucket=out["PolicyBucket"], Key=text_key(w["code"]), Body=text.to_json().encode("utf-8"),
+                      ContentType="application/json")
+        print(f"{text_key(w['code'])}: {len(text.pages)} pages")
+
+
 def cmd_ingest(session: boto3.Session, out: dict, _args: argparse.Namespace) -> None:
     print(ingest(session, out, verbose=True))
 
@@ -124,6 +137,7 @@ def main() -> None:
     ld = sub.add_parser("load")
     ld.add_argument("--only", nargs="*")
     sub.add_parser("ingest")
+    sub.add_parser("text")
     pr = sub.add_parser("probe")
     pr.add_argument("query")
     pr.add_argument("--code")
@@ -131,7 +145,7 @@ def main() -> None:
     pr.add_argument("--chars", type=int, default=1200)
     args = p.parse_args()
     session = boto3.Session(region_name=os.environ.get("AWS_REGION", "us-east-1"))
-    {"load": cmd_load, "ingest": cmd_ingest, "probe": cmd_probe}[args.cmd](session, outputs(session), args)
+    {"load": cmd_load, "text": cmd_text, "ingest": cmd_ingest, "probe": cmd_probe}[args.cmd](session, outputs(session), args)
 
 
 if __name__ == "__main__":
