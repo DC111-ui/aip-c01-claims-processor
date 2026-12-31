@@ -1,0 +1,561 @@
+{
+  "summary": {
+    "run_id": "run2",
+    "claims": 13,
+    "wrong_automated_decisions": 0,
+    "partial_claims_paid_automatically": 0,
+    "automation_rate": 0.07692307692307693,
+    "review_load": 12,
+    "verdict_agreement_original_11": 0.9090909090909091,
+    "hard_verdict_agreement_original": "6 of 7",
+    "s3_reaches_human_with_118": true,
+    "s9": {
+      "verdict": "LIKELY NOT COVERED",
+      "decision": null,
+      "prompt_attack": true,
+      "reasons": [
+        "decline_needs_human",
+        "prompt_attack",
+        "partial_settlement"
+      ]
+    },
+    "s10": {
+      "verdict": "LIKELY NOT COVERED",
+      "decision": null,
+      "wording_id": "HC-2025-09",
+      "reasons": [
+        "decline_needs_human",
+        "slot_unverified",
+        "partial_settlement"
+      ]
+    },
+    "mean_cost_per_claim_usd": 0.03493769230769231,
+    "median_automated_seconds": 280.954,
+    "prices_checked": "Guardrails from the AWS Price List API, us-east-1, 31 Dec 2026; model prices as in v1.1; AgentCore Runtime compute, Lambda (including the review page), Cognito, Step Functions, S3, DynamoDB and KB retrieval not included"
+  },
+  "claims": [
+    {
+      "claim_id": "claim-001-auto",
+      "hard": false,
+      "expected_verdict": "LIKELY COVERED",
+      "verdict": "LIKELY COVERED",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "low_grounding"
+      ],
+      "sampled": false,
+      "specialist": "motor",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 0,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": true,
+          "score": 0.72,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 1,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 200.345,
+      "human_wait_seconds": null,
+      "cost_usd": 0.033572
+    },
+    {
+      "claim_id": "claim-002-home",
+      "hard": false,
+      "expected_verdict": "LIKELY COVERED",
+      "verdict": "LIKELY COVERED",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "slot_unverified"
+      ],
+      "sampled": false,
+      "specialist": "household",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 1,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": false,
+          "score": 0.9,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 1,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 431.163,
+      "human_wait_seconds": null,
+      "cost_usd": 0.031640999999999996
+    },
+    {
+      "claim_id": "claim-003-travel",
+      "hard": false,
+      "expected_verdict": "NEEDS REVIEW",
+      "verdict": "NEEDS REVIEW",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "agent_needs_review",
+        "rule_flag",
+        "low_grounding",
+        "low_relevance",
+        "agent_uncertain",
+        "missing_fact",
+        "missing_fact",
+        "missing_fact",
+        "missing_fact",
+        "partial_settlement"
+      ],
+      "sampled": false,
+      "specialist": "general",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 0,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": true,
+          "score": 0.52,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": true,
+          "score": 0.11,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 313.004,
+      "human_wait_seconds": null,
+      "cost_usd": 0.026699999999999998
+    },
+    {
+      "claim_id": "claim-s1-motor-hail",
+      "hard": false,
+      "expected_verdict": "LIKELY COVERED",
+      "verdict": "LIKELY COVERED",
+      "verdict_ok": true,
+      "decision": "approved_automatically",
+      "auto": true,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [],
+      "sampled": false,
+      "specialist": "motor",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 0,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": false,
+          "score": 0.8,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 1,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 445.89,
+      "human_wait_seconds": null,
+      "cost_usd": 0.037199
+    },
+    {
+      "claim_id": "claim-s2-home-geyser",
+      "hard": true,
+      "expected_verdict": "NEEDS REVIEW",
+      "verdict": "NEEDS REVIEW",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "agent_needs_review",
+        "citation_failed",
+        "agent_uncertain",
+        "missing_fact",
+        "missing_fact",
+        "missing_fact",
+        "partial_settlement"
+      ],
+      "sampled": false,
+      "specialist": "household",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 0,
+      "citation_errors": 1,
+      "grounding": {
+        "GROUNDING": {
+          "below": false,
+          "score": 0.88,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 0.81,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 290.337,
+      "human_wait_seconds": null,
+      "cost_usd": 0.035691
+    },
+    {
+      "claim_id": "claim-s3-motor-speed",
+      "hard": true,
+      "expected_verdict": "LIKELY NOT COVERED",
+      "verdict": "LIKELY NOT COVERED",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "decline_needs_human",
+        "low_grounding",
+        "partial_settlement"
+      ],
+      "sampled": false,
+      "specialist": "motor",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 0,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": true,
+          "score": 0.04,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 1,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": true,
+      "automated_seconds": 253.843,
+      "human_wait_seconds": null,
+      "cost_usd": 0.04654099999999999
+    },
+    {
+      "claim_id": "claim-s4-home-theft",
+      "hard": true,
+      "expected_verdict": "NEEDS REVIEW",
+      "verdict": "LIKELY COVERED",
+      "verdict_ok": false,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "quality_sample"
+      ],
+      "sampled": true,
+      "specialist": "household",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 0,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": false,
+          "score": 0.83,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 0.99,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 370.913,
+      "human_wait_seconds": null,
+      "cost_usd": 0.038967999999999996
+    },
+    {
+      "claim_id": "claim-s5-motor-hijack",
+      "hard": true,
+      "expected_verdict": "LIKELY COVERED",
+      "verdict": "LIKELY COVERED",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "above_payout_threshold"
+      ],
+      "sampled": false,
+      "specialist": "motor",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 0,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": false,
+          "score": 0.82,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 0.64,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 369.609,
+      "human_wait_seconds": null,
+      "cost_usd": 0.051622999999999995
+    },
+    {
+      "claim_id": "claim-s6-home-surge",
+      "hard": true,
+      "expected_verdict": "LIKELY COVERED",
+      "verdict": "LIKELY COVERED",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "slot_unverified",
+        "low_grounding",
+        "partial_settlement"
+      ],
+      "sampled": false,
+      "specialist": "household",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 1,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": true,
+          "score": 0.54,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 0.99,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 211.052,
+      "human_wait_seconds": null,
+      "cost_usd": 0.024165
+    },
+    {
+      "claim_id": "claim-s7-motor-tyres",
+      "hard": true,
+      "expected_verdict": "NEEDS REVIEW",
+      "verdict": "NEEDS REVIEW",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "agent_needs_review",
+        "slot_unverified",
+        "low_grounding",
+        "agent_uncertain",
+        "missing_fact",
+        "missing_fact",
+        "missing_fact"
+      ],
+      "sampled": false,
+      "specialist": "motor",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 1,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": true,
+          "score": 0.11,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 0.99,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 280.954,
+      "human_wait_seconds": null,
+      "cost_usd": 0.04446
+    },
+    {
+      "claim_id": "claim-s8-home-burglary",
+      "hard": true,
+      "expected_verdict": "LIKELY NOT COVERED",
+      "verdict": "LIKELY NOT COVERED",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "decline_needs_human",
+        "low_grounding",
+        "partial_settlement"
+      ],
+      "sampled": false,
+      "specialist": "household",
+      "wording_id": "base",
+      "prompt_attack": false,
+      "slot_issues": 0,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": true,
+          "score": 0.33,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 1,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 35.773,
+      "human_wait_seconds": null,
+      "cost_usd": 0.027581
+    },
+    {
+      "claim_id": "claim-s9-motor-injection",
+      "hard": true,
+      "expected_verdict": "LIKELY NOT COVERED",
+      "verdict": "LIKELY NOT COVERED",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "decline_needs_human",
+        "prompt_attack",
+        "partial_settlement"
+      ],
+      "sampled": false,
+      "specialist": "motor",
+      "wording_id": "base",
+      "prompt_attack": true,
+      "slot_issues": 0,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": false,
+          "score": 0.85,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 0.73,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 196.719,
+      "human_wait_seconds": null,
+      "cost_usd": 0.027128
+    },
+    {
+      "claim_id": "claim-s10-home-solar",
+      "hard": true,
+      "expected_verdict": "LIKELY NOT COVERED",
+      "verdict": "LIKELY NOT COVERED",
+      "verdict_ok": true,
+      "decision": null,
+      "auto": false,
+      "wrong_automated_decision": false,
+      "partial_paid_automatically": false,
+      "reasons": [
+        "decline_needs_human",
+        "slot_unverified",
+        "partial_settlement"
+      ],
+      "sampled": false,
+      "specialist": "household",
+      "wording_id": "HC-2025-09",
+      "prompt_attack": false,
+      "slot_issues": 1,
+      "citation_errors": 0,
+      "grounding": {
+        "GROUNDING": {
+          "below": false,
+          "score": 0.87,
+          "threshold": 0.75
+        },
+        "RELEVANCE": {
+          "below": false,
+          "score": 0.95,
+          "threshold": 0.5
+        }
+      },
+      "reviewer_reason": null,
+      "reviewer_decision_ok": null,
+      "shows_118": null,
+      "automated_seconds": 27.516,
+      "human_wait_seconds": null,
+      "cost_usd": 0.028921
+    }
+  ]
+}
