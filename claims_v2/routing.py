@@ -90,7 +90,8 @@ def decide(*, claim_id: str, verdict: str | None, prompt_attack: bool = False,
         add("agent_uncertain", f"Self-reported uncertainty {uncertainty:.2f}")
     for fact in missing_facts or []:
         add("missing_fact", fact)
-    if items_excluded:
+    # Only a covered claim can be part-paid; on a decline or a review the list is every item.
+    if items_excluded and verdict == "LIKELY COVERED":
         add("partial_settlement", "Excluded items: " + "; ".join(items_excluded))
     limit = (thresholds or DEFAULT_THRESHOLDS).get((currency or "").upper())
     if limit is not None and claim_amount is not None and claim_amount > limit:

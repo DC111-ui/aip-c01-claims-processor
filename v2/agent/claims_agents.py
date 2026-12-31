@@ -5,9 +5,9 @@ Two tasks:
   the claim fields plus one slot per decisive fact (value, source document, verbatim quote,
   confidence).
 - assess: a supervisor agent routes the masked claim to one specialist agent (motor, household or
-  general). The specialist has read-only tools: policy lookup, clause retrieval from the Knowledge
-  Base (filtered to the policy and the wording in force on the date of loss), section reading and
-  attachments. None of the tools can change state, so an instruction injected into a claim cannot
+  general). The specialist has read-only tools: the policy schedule, clause retrieval from the
+  Knowledge Base (filtered to the real published wording the schedule names), reading PDF pages of
+  that wording, and attachments. None of the tools can change state, so an instruction injected into a claim cannot
   approve anything.
 
 System prompts come from Amazon Bedrock Prompt Management, by immutable version ARN. The request
@@ -33,7 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from schemas import Assessment, Extraction  # noqa: E402
 
 from claims_v2.slots import DECISIVE_SLOTS  # noqa: E402
-from claims_v2.wording import Wording, parse_wording, retrieval_filter, select_in_force  # noqa: E402
+from claims_v3.wording import (PageText, Schedule, parse_schedule, pdf_page, retrieval_filter,  # noqa: E402
+                               schedule_key, text_key)
 
 REGION = os.environ.get("AWS_REGION", "us-east-1")
 _CONFIG = Config(retries={"mode": "adaptive", "max_attempts": 6}, read_timeout=120)
@@ -136,66 +137,73 @@ RETRY_REQUEST = ("Your answer left every claim field empty: claimant_name, polic
 class AssessContext:
     clients: Clients
     req: dict[str, Any]
-    wording: Wording
+    schedule: Schedule
+    text: PageText
     loss_date: date
-    retrieved: dict[str, dict[str, Any]] = field(default_factory=dict)
+    pages: set[int] = field(default_factory=set)
+    retrieved: list[dict[str, Any]] = field(default_factory=list)
     trace: list[dict[str, Any]] = field(default_factory=list)
     usage: dict[str, dict[str, int]] = field(default_factory=dict)
     assessments: list[dict[str, Any]] = field(default_factory=list)
 
 
-def load_wordings(clients: Clients, bucket: str, policy_number: str) -> list[Wording]:
-    keys = []
-    for page in clients.s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=f"wordings/{policy_number}/"):
-        keys += [o["Key"] for o in page.get("Contents", []) if o["Key"].endswith(".md")]
-    return [parse_wording(read(clients, bucket, k)) for k in keys]
+def load_schedule(clients: Clients, bucket: str, policy_number: str) -> Schedule:
+    return parse_schedule(json.loads(read(clients, bucket, schedule_key(policy_number))))
+
+
+def load_text(clients: Clients, bucket: str, code: str) -> PageText:
+    return PageText.from_json(read(clients, bucket, text_key(code)))
+
+
+MAX_PAGES_PER_READ = 3
 
 
 def specialist_tools(ctx: AssessContext) -> list[Any]:
-    w = ctx.wording
-    sections = w.section_map()
+    sch, text = ctx.schedule, ctx.text
     attachments = {a["name"]: a["key"] for a in ctx.req.get("attachments", [])}
 
     @tool
     def lookup_policy() -> str:
-        """Return the policy schedule and the section headings of the wording in force on the date of loss."""
+        """Return the claimant's policy schedule and which published policy wording applies to it."""
         ctx.trace.append({"tool": "lookup_policy"})
-        ctx.retrieved.setdefault("Policy Schedule", {"heading": "Policy Schedule", "via": "lookup_policy"})
-        headings = "\n".join(f"- {h}" for h, _ in w.sections)
-        return (f"Wording {w.wording_id}, in force {w.effective_from} to {w.effective_to}.\n\n"
-                f"### Policy Schedule\n{w.schedule}\n\nSections:\n{headings}")
+        return (f"Policy {sch.policy_number}. Insurer: {sch.insurer}. Wording: {sch.wording_code} "
+                f"({len(text.pages)} PDF pages). Period: {sch.period_start} to {sch.period_end}.\n\n"
+                f"Schedule (JSON):\n{sch.as_text()}")
 
     @tool
     def retrieve_clauses(query: str) -> str:
-        """Search this policy's wording (the version in force on the date of loss) for clauses relevant to the query."""
+        """Search the policy wording for clauses relevant to the query. Each result shows the PDF page it starts on."""
         response = ctx.clients.kb.retrieve(
             knowledgeBaseId=ctx.req["kb_id"],
             retrievalQuery={"text": query[:1000]},
             retrievalConfiguration={"vectorSearchConfiguration": {
-                "numberOfResults": 4,
-                "filter": retrieval_filter(w.policy_number, ctx.loss_date),
+                "numberOfResults": 5,
+                "filter": retrieval_filter(ctx.req["real_data_source_id"], sch.wording_code),
             }},
         )
         parts = []
         for r in response.get("retrievalResults", []):
             meta = r.get("metadata", {})
-            heading = str(meta.get("heading", ""))
-            if meta.get("wording_id") != w.wording_id:
+            if meta.get("wording_code") != sch.wording_code:
                 continue  # the filter should prevent this; keep the guarantee in code too
-            ctx.retrieved.setdefault(heading, {"heading": heading, "via": "retrieve_clauses",
-                                               "score": r.get("score")})
-            parts.append(f"### {heading}\n{sections.get(heading, r['content']['text'])}")
+            page = pdf_page(meta)
+            if page:
+                ctx.pages.update({page, page + 1})
+            ctx.retrieved.append({"page": page, "score": r.get("score"), "via": "retrieve_clauses"})
+            parts.append(f"### {sch.wording_code}, PDF page {page}\n{r['content']['text']}")
         ctx.trace.append({"tool": "retrieve_clauses", "query": query, "hits": len(parts)})
         return "\n\n".join(parts) or "No clauses found."
 
     @tool
-    def read_section(heading: str) -> str:
-        """Return the full text of one section of the wording in force, by its heading."""
-        ctx.trace.append({"tool": "read_section", "heading": heading})
-        if heading not in sections:
-            return f"No section {heading!r}. Sections: {', '.join(sections)}"
-        ctx.retrieved.setdefault(heading, {"heading": heading, "via": "read_section"})
-        return f"### {heading}\n{sections[heading]}"
+    def read_pages(first_page: int, last_page: int) -> str:
+        """Read the text of PDF pages of the policy wording, at most three at a time, to see a clause in full."""
+        last_page = min(last_page, first_page + MAX_PAGES_PER_READ - 1)
+        ctx.trace.append({"tool": "read_pages", "first": first_page, "last": last_page})
+        if not 1 <= first_page <= len(text.pages):
+            return f"The wording has PDF pages 1 to {len(text.pages)}."
+        ctx.pages.update(range(first_page, last_page + 1))
+        ctx.retrieved.append({"page": first_page, "last_page": last_page, "via": "read_pages"})
+        return text.read(first_page, last_page)
 
     @tool
     def open_attachment(name: str) -> str:
@@ -205,7 +213,7 @@ def specialist_tools(ctx: AssessContext) -> list[Any]:
             return f"No attachment named {name!r}. Attachments: {', '.join(attachments) or 'none'}"
         return read(ctx.clients, ctx.req["bucket"], attachments[name])
 
-    return [lookup_policy, retrieve_clauses, read_section, open_attachment]
+    return [lookup_policy, retrieve_clauses, read_pages, open_attachment]
 
 
 def specialist_request(ctx: AssessContext, form: str) -> str:
@@ -216,7 +224,7 @@ def specialist_request(ctx: AssessContext, form: str) -> str:
         f"{json.dumps(r.get('slots', []), indent=2)}\n\n"
         f"Automated rule notes:\n{r.get('rule_notes') or '- No issues found.'}\n\n"
         f"Attachments: {', '.join(a['name'] for a in r.get('attachments', [])) or 'none'}\n\n"
-        f"Date of loss: {ctx.loss_date}. Wording in force: {ctx.wording.wording_id}.\n\n"
+        f"Date of loss: {ctx.loss_date}. Policy wording: {ctx.schedule.wording_code} ({ctx.schedule.insurer}).\n\n"
         f"<claim_document>\n{form}\n</claim_document>"
     )
 
@@ -237,8 +245,9 @@ def run_assess(req: dict[str, Any], clients: Clients | None = None) -> dict[str,
     clients = clients or Clients()
     facts = req["facts"]
     loss_date = date.fromisoformat(facts["incident_date"])
-    wording = select_in_force(load_wordings(clients, req["policy_bucket"], facts["policy_number"]), loss_date)
-    ctx = AssessContext(clients=clients, req=req, wording=wording, loss_date=loss_date)
+    schedule = load_schedule(clients, req["policy_bucket"], facts["policy_number"])
+    text = load_text(clients, req["policy_bucket"], schedule.wording_code)
+    ctx = AssessContext(clients=clients, req=req, schedule=schedule, text=text, loss_date=loss_date)
     form = read(clients, req["bucket"], req["form_key"])
 
     def specialist(line: str):
@@ -267,8 +276,8 @@ def run_assess(req: dict[str, Any], clients: Clients | None = None) -> dict[str,
                        tools=[motor_specialist, household_specialist, general_specialist],
                        callback_handler=None)
     sup = supervisor(
-        f"Claim type: {facts.get('claim_type')}. Policy type: {wording.record.policy_type}. "
-        f"Policy {wording.policy_number}, wording {wording.wording_id}.\n"
+        f"Claim type: {facts.get('claim_type')}. Policy {schedule.policy_number}, insurer {schedule.insurer}, "
+        f"wording {schedule.wording_code}. Insured sections: {', '.join(schedule.raw.get('sections', {})) or 'see schedule'}.\n"
         f"Route this claim to one specialist.")
     add_usage(ctx.usage, req["models"]["supervisor"], usage_of(sup))
     if not ctx.assessments:
@@ -278,8 +287,9 @@ def run_assess(req: dict[str, Any], clients: Clients | None = None) -> dict[str,
         "assessment": final["assessment"],
         "specialist": final["specialist"],
         "specialist_calls": [a["specialist"] for a in ctx.assessments],
-        "wording_id": wording.wording_id,
-        "retrieved": list(ctx.retrieved.values()),
+        "wording_id": schedule.wording_code,
+        "retrieved": ctx.retrieved,
+        "retrieved_pages": sorted(ctx.pages),
         "trace": ctx.trace,
         "usage": ctx.usage,
         "models": req["models"],

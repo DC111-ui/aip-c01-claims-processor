@@ -206,9 +206,17 @@ def review_page(who: dict[str, Any], review_id: str, error: str = "") -> dict[st
     f, w = r.get("facts") or {}, r.get("wording") or {}
     wording = f" · wording {e(w.get('wording_id'))} ({e(w.get('effective_from'))} to {e(w.get('effective_to'))})" if w else ""
     reasons = "".join(f"<li><b>{e(x.get('code'))}</b>: {e(x.get('detail'))}</li>" for x in r.get("reasons", []))
-    cites = "".join(f"<tr><td>{e(c.get('section'))}</td><td>{e(c.get('quote'))}</td><td>"
-                    + ("<span class='ok'>yes</span>" if c.get("verified") else "<span class='bad'>no</span>")
-                    + "</td></tr>" for c in r.get("citations", []))
+    wording = r.get("wording") or {}
+
+    def found(c: dict) -> str:
+        if not c.get("verified"):
+            return "<span class='bad'>no</span>"
+        on = c.get("found_on") or []
+        moved = f" (on page {on[0]})" if on and c.get("page") not in on else ""
+        return f"<span class='ok'>yes</span>{e(moved)}"
+
+    cites = "".join(f"<tr><td>{e(wording.get('wording_id'))} p{e(c.get('page'))}</td><td>{e(c.get('quote'))}</td>"
+                    f"<td>{found(c)}</td></tr>" for c in r.get("citations", []))
     slots = "".join(f"<tr><td>{e(s.get('name'))}</td><td>{e(s.get('value'))}<br><small>\"{e(s.get('quote'))}\"</small></td>"
                     f"<td>{e(s.get('source'))}</td><td>{e(s.get('confidence'))}</td></tr>" for s in r.get("slots", []))
     lists = ""
@@ -229,7 +237,7 @@ def review_page(who: dict[str, Any], review_id: str, error: str = "") -> dict[st
 <div class="wrap"><div>
 <section><h2>Agent's proposed verdict ({e(r.get('specialist'))} specialist)</h2>
 <p class="verdict">{e(r.get('verdict'))}</p><p>{e(r.get('incident'))}</p><p>{e(r.get('assessment'))}</p>{payable}{lists}</section>
-<section><h2>Cited clauses</h2><table><tr><th>Section</th><th>Quote</th><th>Found in the wording</th></tr>{cites}</table></section>
+<section><h2>Cited clauses</h2><table><tr><th>Wording and PDF page</th><th>Quote</th><th>Found in the insurer's PDF</th></tr>{cites}</table></section>
 <section><h2>Decisive facts found by extraction</h2><table><tr><th>Fact</th><th>Value</th><th>Source</th><th>Confidence</th></tr>{slots}</table></section>
 </div><div>
 <section><h2>The claimant's own words (personal information masked)</h2><pre>{e(r.get('claim_text'))}</pre></section>

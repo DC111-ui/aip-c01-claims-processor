@@ -51,7 +51,8 @@ def ledger(*actions: str) -> dict:
 
 KMS_USE = stmt(["kms:Decrypt", "kms:GenerateDataKey"], gatt("DataKey", "Arn"))
 LIST_CLAIMS = stmt("s3:ListBucket", gatt("ClaimsBucket", "Arn"))
-READ_WORDINGS = [stmt("s3:GetObject", sub("${PolicyBucket.Arn}/wordings/*")),
+READ_WORDINGS = [stmt("s3:GetObject", [sub("${PolicyBucket.Arn}/wordings/*"), sub("${PolicyBucket.Arn}/schedules/*"),
+                                         sub("${PolicyBucket.Arn}/real-text/*")]),
                  stmt("s3:ListBucket", gatt("PolicyBucket", "Arn"))]
 INVOKE_AGENT = stmt("bedrock-agentcore:InvokeAgentRuntime",
                     [gatt("AgentRuntime", "AgentRuntimeArn"), sub("${AgentRuntime.AgentRuntimeArn}/*")])
@@ -85,6 +86,7 @@ FUNCTIONS = {
     "Assess": ("assess", 900, {
         "AGENT_RUNTIME_ARN": gatt("AgentRuntime", "AgentRuntimeArn"),
         "KB_ID": ref("KnowledgeBase"),
+        "REAL_DATA_SOURCE_ID": gatt("RealWordingsDataSource", "DataSourceId"),
         "SUPERVISOR_MODEL": ref("SupervisorModel"),
         "SPECIALIST_MODEL": ref("SpecialistModel"),
     }, [stmt("s3:PutObject", claims_obj("runs/*")), KMS_USE, INVOKE_AGENT, ledger("PutItem")]),

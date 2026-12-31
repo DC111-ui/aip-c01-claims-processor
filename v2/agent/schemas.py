@@ -28,8 +28,8 @@ class Extraction(BaseModel):
 
 
 class Citation(BaseModel):
-    section: str = Field(description="Section heading exactly as the tool returned it")
-    quote: str = Field(description="Words copied exactly from that section")
+    page: int = Field(description="PDF page of the policy wording the quote is on, as the tool showed it")
+    quote: str = Field(description="At least one full sentence copied exactly from the policy wording")
 
 
 class Assessment(BaseModel):

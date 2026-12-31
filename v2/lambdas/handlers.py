@@ -19,15 +19,15 @@ import boto3
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
-from claims_poc.citations import (SCHEDULE_HEADING, check_citations, parse_citations,
-                                  supports_refusal, verified_sections)
+from claims_poc.rag import PolicyRecord
 from claims_poc.validator import ClaimValidator
 from claims_v2 import guardrails, pii
 from claims_v2.documents import sha256
 from claims_v2.routing import DEFAULT_THRESHOLDS, decide
 from claims_v2.slots import issues_as_dicts, verify_slots
 from claims_v2.store import RunStore
-from claims_v2.wording import WordingNotFound, parse_wording, select_in_force
+from claims_v3.wording import (PageText, ScheduleError, check_citations, parse_citations, parse_schedule,
+                               schedule_key, supports_refusal, text_key)
 
 ENV = os.environ
 _clients: dict[str, Any] = {}
@@ -188,13 +188,23 @@ def extract(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
 
 # 4. Rules ------------------------------------------------------------------------------------
 
-def load_wordings(policy_number: str):
-    s3, bucket = client("s3"), ENV["POLICY_BUCKET"]
-    out = []
-    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=f"wordings/{policy_number}/"):
-        for o in page.get("Contents", []):
-            out.append(parse_wording(s3.get_object(Bucket=bucket, Key=o["Key"])["Body"].read().decode("utf-8")))
-    return out
+def load_schedule(policy_number: str):
+    s3 = client("s3")
+    try:
+        body = s3.get_object(Bucket=ENV["POLICY_BUCKET"], Key=schedule_key(policy_number))["Body"].read()
+    except ClientError as exc:
+        if exc.response["Error"]["Code"] in ("NoSuchKey", "AccessDenied"):
+            raise ScheduleError(f"No schedule for {policy_number}") from exc
+        raise
+    return parse_schedule(json.loads(body))
+
+
+def load_text(code: str) -> PageText:
+    return PageText.from_json(client("s3").get_object(Bucket=ENV["POLICY_BUCKET"], Key=text_key(code))["Body"].read())
+
+
+# Claim types the extraction uses -> schedule sections that cover them.
+LINE_SECTIONS = {"auto": ("motor", "vehicle", "car"), "home": ("buildings", "contents", "household", "home")}
 
 
 def _loss_date(facts: dict[str, Any]) -> date | None:
@@ -210,20 +220,29 @@ def rules(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
     fields = st.get_json(state["extract"]["artifact"]["key"])["extraction"]
     fields = {k: v for k, v in fields.items() if k != "slots"}
     facts = state["extract"]["facts"]
-    wording, record = None, None
-    validator = ClaimValidator()
+    schedule, validator = None, ClaimValidator()
     try:
         if facts.get("policy_number"):
-            wording = select_in_force(load_wordings(facts["policy_number"]), _loss_date(facts))
-            record = wording.record
-    except WordingNotFound as exc:
+            schedule = load_schedule(facts["policy_number"])
+    except ScheduleError as exc:
         report = validator.validate_extraction(fields, None)
-        report.error("wording", str(exc))
+        report.error("schedule", str(exc))
     else:
+        record = None
+        if schedule:
+            # The period check comes from the schedule; limits are per section, so the assessor applies them.
+            record = PolicyRecord(policy_number=schedule.policy_number, policy_type=str(fields.get("claim_type")),
+                                  holder="", coverage_start=schedule.period_start, coverage_end=schedule.period_end,
+                                  coverage_limit=math.inf, deductible=0.0)
         report = validator.validate_extraction(fields, record)
+        if schedule:
+            insured = " ".join(schedule.raw.get("sections", {})).casefold()
+            wanted = LINE_SECTIONS.get(str(fields.get("claim_type")))
+            if wanted and insured and not any(w in insured for w in wanted):
+                report.warn("claim_type", f"No {fields.get('claim_type')} section on the schedule ({insured})")
     issues = [asdict(i) for i in report.issues]
-    w = {"wording_id": wording.wording_id, "effective_from": str(wording.effective_from),
-         "effective_to": str(wording.effective_to)} if wording else None
+    w = {"wording_id": schedule.wording_code, "insurer": schedule.insurer,
+         "period": [str(schedule.period_start), str(schedule.period_end)]} if schedule else None
     st.record(ref, "rules_checked", issues=issues, wording=w)
     return {"issues": issues, "notes": report.as_notes(), "wording": w, "valid": report.valid}
 
@@ -239,6 +258,7 @@ def assess(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
         raise ExtractionIncomplete(f"no usable {', '.join(missing) or 'incident_date'} in the extraction")
     result = invoke_agent({
         "task": "assess", "bucket": st.bucket, "policy_bucket": ENV["POLICY_BUCKET"], "kb_id": ENV["KB_ID"],
+        "real_data_source_id": ENV["REAL_DATA_SOURCE_ID"],
         "form_key": state["screen"]["form_key"],
         "attachments": [{"name": a["name"], "key": a["key"]} for a in state["screen"]["attachments"]],
         "facts": state["extract"]["facts"], "slots": state["extract"]["slots"],
@@ -265,19 +285,20 @@ def check(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
     ref = ref_of(state)
     result = st.get_json(state["assess"]["artifact"]["key"])
     a = result["assessment"]
-    facts = state["extract"]["facts"]
-    wording = select_in_force(load_wordings(facts["policy_number"]), _loss_date(facts))
-    sections = wording.section_map()
-    retrieved = {r["heading"]: sections[r["heading"]] for r in result["retrieved"] if r["heading"] in sections}
-    retrieved[SCHEDULE_HEADING] = sections.get(SCHEDULE_HEADING, "")
-    citations = parse_citations(a.get("citations"))
-    report = check_citations(citations, retrieved, sections)
+    schedule = load_schedule(state["extract"]["facts"]["policy_number"])
+    text = load_text(schedule.wording_code)
+    pages = result.get("retrieved_pages", [])
+    report, cited = check_citations(parse_citations(a.get("citations")), text, pages)
     verdict, overridden = a["verdict"], False
-    if verdict == "LIKELY NOT COVERED" and not supports_refusal(citations, sections):
+    if verdict == "LIKELY NOT COVERED" and not supports_refusal(cited):
         verdict, overridden = "NEEDS REVIEW", True
 
     form = st.get_text(state["screen"]["form_key"])
-    sources = "\n\n".join(f"### {h}\n{t}" for h, t in retrieved.items()) + f"\n\n### Claim document\n{form}"
+    # Grounding sources: the PDF text of every page the agent saw or cited, the schedule and the claim.
+    source_pages = sorted({p for p in pages if 1 <= p <= len(text.pages)}
+                          | {p for r in cited for p in r.found_on})
+    sources = "\n\n".join([f"[PDF page {p}]\n{text.pages[p - 1]}" for p in source_pages]
+                          + [f"Policy schedule:\n{schedule.as_text()}", f"Claim document:\n{form}"])
     response = client("bedrock-runtime").apply_guardrail(
         guardrailIdentifier=ENV["GROUNDING_GUARDRAIL_ID"], guardrailVersion=ENV["GROUNDING_GUARDRAIL_VERSION"],
         source="OUTPUT",
@@ -288,10 +309,11 @@ def check(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
     units = text_units(*(c["text"]["text"] for c in guardrails.grounding_request(sources, "q", a.get("assessment", ""))))
     errors = [asdict(i) for i in report.errors]
     warnings = [asdict(i) for i in report.warnings]
-    status = [{"section": c.section, "verified": bool(verified_sections([c], sections))} for c in citations]
+    status = [r.as_dict() for r in cited]
     st.record(ref, "checked", verdict=verdict, verdict_overridden=overridden, citation_errors=errors,
               citation_warnings=warnings, grounding=grounding, guardrail_text_units=units,
-              citations=[{"section": c.section, "quote_sha256": sha256(c.quote)} for c in citations])
+              wording_code=schedule.wording_code,
+              citations=[{"page": r.page, "found_on": list(r.found_on), "quote_sha256": sha256(r.quote)} for r in cited])
     return {"verdict": verdict, "verdict_overridden": overridden, "citation_errors": errors,
             "citation_warnings": warnings, "citation_status": status, "grounding": grounding}
 
@@ -360,8 +382,9 @@ def review_input(state: dict[str, Any]) -> dict[str, Any]:
         "specialist": (assessed or {}).get("specialist"),
         "incident": a.get("incident", ""),
         "assessment": a.get("assessment", ""),
-        "citations": [{"section": c.get("section"), "quote": c.get("quote"),
-                       "verified": bool(status[i]["verified"]) if i < len(status) else False}
+        "citations": [{"page": c.get("page"), "quote": c.get("quote"),
+                       "verified": bool(status[i]["verified"]) if i < len(status) else False,
+                       "found_on": status[i]["found_on"] if i < len(status) else []}
                       for i, c in enumerate(a.get("citations", []))],
         "missing_facts": a.get("missing_facts", []),
         "items_excluded": a.get("items_excluded", []),

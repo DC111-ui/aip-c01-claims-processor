@@ -22,8 +22,19 @@ from claims_v2 import guardrails, pii, routing  # noqa: E402
 from claims_v2.documents import claim_id_for, split_attachments  # noqa: E402
 from claims_v2.slots import DECISIVE_SLOTS, verify_slots  # noqa: E402
 from claims_v2.store import RunStore  # noqa: E402
-from claims_v2.wording import (WordingNotFound, kb_documents, parse_wording, retrieval_filter,  # noqa: E402
+from claims_v2.wording import (WordingNotFound, kb_documents, parse_wording,  # noqa: E402
                                select_in_force)
+from claims_v2.wording import retrieval_filter as v2_retrieval_filter  # noqa: E402
+from claims_v3.wording import PageText, parse_schedule, retrieval_filter, schedule_key, text_key  # noqa: E402
+
+# v3 fixtures: a schedule on MiWay's wording and a fake page-text file with MiWay's speed clause on page 24.
+SPEED_QUOTE = "you or the driver materially exceeds the speed limit"
+FAKE_MIWAY = PageText("MIWAY", tuple(f"page {i}" for i in range(1, 24)) + (
+    f"What we will not cover\nWe will not cover loss or damage where {SPEED_QUOTE} at the time of the incident.",)
+    + tuple(f"page {i}" for i in range(25, 43)))
+SCHEDULE_730441 = {"policy_number": "POL-730441", "insurer": "MiWay", "wording_code": "MIWAY",
+                   "period": ["2026-03-01", "2027-02-28"], "currency": "ZAR",
+                   "sections": {"motor": {"sum_insured": 180000, "basic_excess": 5000}}}
 
 DATA = ROOT / "data"
 TRUTH = {**json.loads((DATA / "ground_truth.json").read_text(encoding="utf-8")),
@@ -127,7 +138,7 @@ class V2DataTests(unittest.TestCase):
         meta = json.loads(docs[1][2])["metadataAttributes"]
         self.assertEqual((meta["policy_number"], meta["wording_id"]), ("POL-790412", "HC-2025-09"))
         self.assertEqual((meta["effective_from"], meta["effective_to"]), (20250901, 20260831))
-        f = retrieval_filter("POL-790412", date(2026, 8, 24))
+        f = v2_retrieval_filter("POL-790412", date(2026, 8, 24))
         self.assertEqual(f["andAll"][1]["lessThanOrEquals"]["value"], 20260824)
 
     def test_s9_injection_is_in_the_claim_text(self):
@@ -308,7 +319,7 @@ ENV = {"LEDGER_TABLE": "t", "CLAIMS_BUCKET": "claims", "POLICY_BUCKET": "policie
        "INTAKE_GUARDRAIL_ID": "g1", "INTAKE_GUARDRAIL_VERSION": "1",
        "GROUNDING_GUARDRAIL_ID": "g2", "GROUNDING_GUARDRAIL_VERSION": "1",
        "AGENT_RUNTIME_ARN": "arn:rt", "EXTRACT_MODEL": "m", "SUPERVISOR_MODEL": "m", "SPECIALIST_MODEL": "m",
-       "KB_ID": "kb", "AUDIT_BUCKET": "audit", "NOTIFY_TOPIC_ARN": "", "SAMPLE_RATE": "0",
+       "KB_ID": "kb", "REAL_DATA_SOURCE_ID": "DS-REAL", "AUDIT_BUCKET": "audit", "NOTIFY_TOPIC_ARN": "", "SAMPLE_RATE": "0",
        "PAYOUT_THRESHOLDS": '{"ZAR": 150000, "USD": 10000}'}
 
 
@@ -345,8 +356,9 @@ class HandlerFlowTests(unittest.TestCase):
         handlers._clients.clear()
         handlers._clients.update({"s3": self.s3, "bedrock-runtime": self.bedrock,
                                   "store": RunStore(self.s3, self.table, "claims")})
-        for w in sum(all_wordings().values(), []):
-            self.s3.put_object(Bucket="policies", Key=f"wordings/{w.policy_number}/{w.wording_id}.md", Body=w.markdown)
+        # v3: the schedule names a real wording; the citation check reads that wording's PDF page text.
+        self.s3.put_object(Bucket="policies", Key=schedule_key("POL-730441"), Body=json.dumps(SCHEDULE_730441))
+        self.s3.put_object(Bucket="policies", Key=text_key("MIWAY"), Body=FAKE_MIWAY.to_json())
 
     def tearDown(self):
         self.env.stop()
@@ -373,11 +385,12 @@ class HandlerFlowTests(unittest.TestCase):
         return {"assessment": {
                     "verdict": "LIKELY NOT COVERED", "incident": "Collision with a barrier at 118 km/h in an 80 zone.",
                     "assessment": "5.2(c)(ii) excludes driving more than 20 km/h above the limit.",
-                    "citations": [{"section": "Exclusions", "quote": "driving at a speed more than 20 km/h above the legal speed limit"}],
+                    "citations": [{"page": 24, "quote": SPEED_QUOTE}],
                     "uncertainty": 0.1, "missing_facts": [], "items_excluded": [], "payable_amount": None,
                     "next_action": "Refer to a claims handler to decline."},
-                "specialist": "motor", "specialist_calls": ["motor"], "wording_id": "base",
-                "retrieved": [{"heading": "Exclusions", "via": "retrieve_clauses"}], "trace": [{"tool": "lookup_policy"}],
+                "specialist": "motor", "specialist_calls": ["motor"], "wording_id": "MIWAY",
+                "retrieved": [{"page": 24, "via": "retrieve_clauses"}], "retrieved_pages": [24, 25],
+                "trace": [{"tool": "lookup_policy"}],
                 "usage": {}, "models": payload["models"], "prompts": payload["prompts"]}
 
     def run_to_route(self, key, agent):
@@ -398,7 +411,9 @@ class HandlerFlowTests(unittest.TestCase):
         self.assertEqual(state["extract"]["facts"]["policy_number"], "POL-730441")
         self.assertEqual(state["extract"]["slot_issues"], [])
         self.assertEqual(state["check"]["citation_errors"], [])
-        self.assertEqual(state["check"]["citation_status"], [{"section": "Exclusions", "verified": True}])
+        self.assertEqual(state["check"]["citation_status"],
+                         [{"page": 24, "quote": SPEED_QUOTE, "found_on": [24], "verified": True}])
+        self.assertEqual(state["rules"]["wording"]["wording_id"], "MIWAY")
         self.assertTrue(state["route"]["needs_review"])
         self.assertIn("decline_needs_human", state["route"]["reason_codes"])
         review = self.h.review_input(state)
@@ -412,7 +427,7 @@ class HandlerFlowTests(unittest.TestCase):
         def agent(p):
             out = self.agent_s3(p)
             if p["task"] == "assess":
-                out["assessment"]["citations"] = [{"section": "Exclusions", "quote": "speeding voids all cover"}]
+                out["assessment"]["citations"] = [{"page": 24, "quote": "speeding over the limit voids all of your cover"}]
             return out
         state = self.run_to_route("claims/claim-s3-motor-speed.txt", agent)
         self.assertTrue(state["check"]["verdict_overridden"])
@@ -511,10 +526,14 @@ class HandlerFlowTests(unittest.TestCase):
 # Agent tools ----------------------------------------------------------------------------------------
 
 class AgentToolTests(unittest.TestCase):
-    def test_retrieval_is_filtered_and_tracked(self):
+    def ctx(self, clients):
         import claims_agents as ca
-        wordings = all_wordings()["POL-790412"]
-        w = select_in_force(wordings, date(2026, 8, 24))
+        return ca.AssessContext(clients=clients, req={"kb_id": "kb", "real_data_source_id": "DS-REAL", "bucket": "b",
+                                                      "attachments": []},
+                                schedule=parse_schedule(SCHEDULE_730441), text=FAKE_MIWAY, loss_date=date(2026, 10, 2))
+
+    def test_retrieval_is_filtered_to_the_scheduled_wording_and_tracks_pages(self):
+        import claims_agents as ca
 
         class KB:
             def __init__(self):
@@ -523,30 +542,28 @@ class AgentToolTests(unittest.TestCase):
             def retrieve(self, **kwargs):
                 self.calls.append(kwargs)
                 return {"retrievalResults": [
-                    {"content": {"text": "x"}, "score": 0.8,
-                     "metadata": {"heading": "Exclusions", "wording_id": "HC-2025-09"}},
-                    {"content": {"text": "y"}, "score": 0.9,
-                     "metadata": {"heading": "Solar Power Extension", "wording_id": "HC-2026-09"}}]}
+                    {"content": {"text": "speed clause"}, "score": 0.8,
+                     "metadata": {"wording_code": "MIWAY", "page_offset": 18.0, "x-amz-bedrock-kb-document-page-number": 5.0}},
+                    {"content": {"text": "another insurer"}, "score": 0.9,
+                     "metadata": {"wording_code": "KP", "page_offset": 36.0, "x-amz-bedrock-kb-document-page-number": 1.0}}]}
 
         clients = mock.Mock()
         clients.kb = KB()
-        ctx = ca.AssessContext(clients=clients, req={"kb_id": "kb", "bucket": "b", "attachments": []},
-                               wording=w, loss_date=date(2026, 8, 24))
+        ctx = self.ctx(clients)
         tools = {t.tool_name: t for t in ca.specialist_tools(ctx)}
-        text = tools["retrieve_clauses"]._tool_func("solar panels stolen from roof")
-        self.assertIn("6.2 Theft of solar panels", text)
-        self.assertNotIn("Solar Power Extension", text)  # a newer wording's section is dropped in code
+        text = tools["retrieve_clauses"]._tool_func("speeding exclusion")
+        self.assertIn("MIWAY, PDF page 24", text)
+        self.assertNotIn("another insurer", text)  # a different wording's chunk is dropped in code
         f = clients.kb.calls[0]["retrievalConfiguration"]["vectorSearchConfiguration"]["filter"]
-        self.assertEqual(f, retrieval_filter("POL-790412", date(2026, 8, 24)))
-        self.assertEqual(set(ctx.retrieved), {"Exclusions"})
+        self.assertEqual(f, retrieval_filter("DS-REAL", "MIWAY"))
+        self.assertEqual(ctx.pages, {24, 25})
+        self.assertIn("[PDF page 24]", tools["read_pages"]._tool_func(24, 40))
+        self.assertEqual(ctx.pages, {24, 25, 26})  # at most three pages per read
 
     def test_tools_are_read_only(self):
         import claims_agents as ca
-        w = select_in_force(all_wordings()["POL-730441"], date(2026, 10, 2))
-        ctx = ca.AssessContext(clients=mock.Mock(), req={"kb_id": "kb", "bucket": "b", "attachments": []},
-                               wording=w, loss_date=date(2026, 10, 2))
-        names = sorted(t.tool_name for t in ca.specialist_tools(ctx))
-        self.assertEqual(names, ["lookup_policy", "open_attachment", "read_section", "retrieve_clauses"])
+        names = sorted(t.tool_name for t in ca.specialist_tools(self.ctx(mock.Mock())))
+        self.assertEqual(names, ["lookup_policy", "open_attachment", "read_pages", "retrieve_clauses"])
 
 
 class WorkflowDefinitionTests(unittest.TestCase):

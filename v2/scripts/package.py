@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "v2" / "build"
-PACKAGES = ("claims_poc", "claims_v2")
+PACKAGES = ("claims_poc", "claims_v2", "claims_v3")
 
 
 def pip_install(target: Path, args: list[str]) -> None:
