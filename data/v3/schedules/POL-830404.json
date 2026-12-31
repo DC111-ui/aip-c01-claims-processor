@@ -1,0 +1,21 @@
+{
+  "policy_number": "POL-830404",
+  "insurer": "King Price Insurance Company Ltd (FSP 43862)",
+  "wording_code": "KP",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Keshav Pillay",
+  "vehicle": {
+    "description": "2020 Volkswagen Polo Vivo",
+    "registration": "ZZ 23 BB GP",
+    "insured_value": 168000,
+    "cover": "Comprehensive car insurance",
+    "excess": 6500,
+    "use": "private",
+    "inspection": "completed 2025-12-01 (approved inspection centre)"
+  },
+  "tracking_device": "required - condition of theft and hi-jack cover (tracking and recovery unit)"
+}

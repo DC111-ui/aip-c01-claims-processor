@@ -1,0 +1,25 @@
+{
+  "policy_number": "POL-830203",
+  "insurer": "King Price Insurance Company Ltd (FSP 43862)",
+  "wording_code": "KP",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Johan Pretorius",
+  "sections": {
+    "home_contents": {
+      "insured": true,
+      "insured_value": 420000,
+      "excess": 2500
+    },
+    "buildings": {
+      "insured": true,
+      "insured_value": 1850000,
+      "excess": 3500
+    }
+  },
+  "address": "27 Aloe Lane, Exampleville, Gauteng",
+  "unoccupied_extension": "none"
+}

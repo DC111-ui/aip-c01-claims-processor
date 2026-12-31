@@ -1,0 +1,20 @@
+{
+  "policy_number": "POL-830401",
+  "insurer": "Bryte Insurance Company Limited",
+  "wording_code": "BRYTE",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Themba Ngcobo",
+  "motor_vehicle": {
+    "description": "2020 Volkswagen Polo Vivo",
+    "registration": "ZZ 20 BB GP",
+    "maximum_amount_of_cover": 168000,
+    "cover": "Comprehensive",
+    "excess": 6500,
+    "use": "private"
+  },
+  "tracking_device": "installed: tracking and recovery unit supplied by Example Trackers"
+}

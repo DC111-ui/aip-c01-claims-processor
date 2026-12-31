@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-831701",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Lungelo Zondi",
+  "vehicle": {
+    "description": "2018 Mazda 3",
+    "registration": "ZZ 95 KK GP",
+    "outsured_value": 145000,
+    "value_basis": "retail value",
+    "excess": 5000,
+    "cover": "Comprehensive",
+    "use": "private",
+    "regular_driver": "Lungelo Zondi",
+    "anti_theft_devices_required": "none"
+  }
+}

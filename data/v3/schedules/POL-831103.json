@@ -1,0 +1,24 @@
+{
+  "policy_number": "POL-831103",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Shireen Abrahams",
+  "out_and_about": {
+    "unspecified": {
+      "overall_maximum": 3000,
+      "maximum_per_item": 1500
+    },
+    "specified_items": [
+      {
+        "item": "Samsung Galaxy cell phone (previous device, serial ending 4471)",
+        "outsured_value": 4000
+      }
+    ],
+    "excess": 1000
+  }
+}

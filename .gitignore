@@ -8,3 +8,4 @@ __pycache__/
 
 v2/build/
 results/v2/*.raw.json
+.cache/

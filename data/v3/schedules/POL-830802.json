@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-830802",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Phindile Mkhize",
+  "vehicle": {
+    "description": "2020 Suzuki Swift",
+    "registration": "ZZ 51 EE GP",
+    "outsured_value": 168000,
+    "value_basis": "retail value",
+    "excess": 4500,
+    "cover": "Comprehensive",
+    "use": "private",
+    "regular_driver": "Phindile Mkhize",
+    "anti_theft_devices_required": "none"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "policy_number": "POL-831702",
+  "insurer": "King Price Insurance Company Ltd (FSP 43862)",
+  "wording_code": "KP",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Dumisani Gwala",
+  "vehicle": {
+    "description": "2018 Mazda 3",
+    "registration": "ZZ 96 KK GP",
+    "insured_value": 145000,
+    "cover": "Comprehensive car insurance",
+    "excess": 6000,
+    "use": "private",
+    "inspection": "completed 2025-09-10 (approved inspection centre)"
+  },
+  "tracking_device": "not a condition of cover"
+}

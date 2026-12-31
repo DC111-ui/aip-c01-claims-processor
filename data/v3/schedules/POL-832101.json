@@ -1,0 +1,25 @@
+{
+  "policy_number": "POL-832101",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Rene Swanepoel",
+  "address": "27 Aloe Lane, Exampleville, Gauteng",
+  "sections": {
+    "buildings": {
+      "insured": true,
+      "outsured_value": 1850000,
+      "excess": 3500
+    },
+    "contents": {
+      "insured": true,
+      "outsured_value": 420000,
+      "excess": 2500
+    }
+  },
+  "optional_cover": []
+}

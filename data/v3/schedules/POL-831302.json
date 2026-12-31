@@ -1,0 +1,27 @@
+{
+  "policy_number": "POL-831302",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Karabo Moeketsi",
+  "vehicle": {
+    "description": "2019 Mazda 2",
+    "registration": "ZZ 91 JJ GP",
+    "outsured_value": 118000,
+    "value_basis": "market value",
+    "excess": 4500,
+    "cover": "Comprehensive",
+    "use": "private",
+    "regular_driver": "Karabo Moeketsi",
+    "anti_theft_devices_required": "none"
+  },
+  "premium": {
+    "payment_method": "monthly debit order",
+    "debit_order_date": "1st of each month",
+    "policy_inception": "2025-02-01"
+  }
+}

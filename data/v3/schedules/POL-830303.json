@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-830303",
+  "insurer": "King Price Insurance Company Ltd (FSP 43862)",
+  "wording_code": "KP",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Refilwe Naidoo",
+  "vehicle": {
+    "description": "2021 Toyota Corolla Cross",
+    "registration": "ZZ 12 AA GP",
+    "insured_value": 186500,
+    "cover": "Comprehensive car insurance",
+    "excess": 6000,
+    "use": "private",
+    "regular_driver": "Refilwe Naidoo",
+    "tracking_device": "not a condition of cover",
+    "inspection": "completed 2025-11-03 (approved inspection centre)"
+  }
+}

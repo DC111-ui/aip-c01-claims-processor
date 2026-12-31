@@ -1,0 +1,17 @@
+{
+  "policy_number": "POL-832001",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-B",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Vuyisile Ngxabazi",
+  "buildings": {
+    "insured": true,
+    "outsured_value": 1650000,
+    "excess": 3500
+  },
+  "address": "27 Aloe Lane, Exampleville, Gauteng"
+}

@@ -1,0 +1,24 @@
+{
+  "policy_number": "POL-830902",
+  "insurer": "Miway Insurance Ltd (FSP 33970)",
+  "wording_code": "MIWAY",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Annelie Botha",
+  "coversheet": {
+    "insured_items": [
+      {
+        "section": "Miwheels",
+        "description": "2019 Volkswagen Polo",
+        "registration": "ZZ 61 FF GP",
+        "insured_value": 150000,
+        "excess": 6000,
+        "use": "private",
+        "regular_driver": "policyholder"
+      }
+    ]
+  }
+}

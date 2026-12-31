@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-830603",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Lwazi Nkosi",
+  "vehicle": {
+    "description": "2018 Kia Picanto",
+    "registration": "ZZ 32 CC GP",
+    "outsured_value": 112000,
+    "value_basis": "market value",
+    "excess": 4000,
+    "cover": "Comprehensive",
+    "use": "private",
+    "regular_driver": "Lwazi Nkosi",
+    "anti_theft_devices_required": "none"
+  }
+}

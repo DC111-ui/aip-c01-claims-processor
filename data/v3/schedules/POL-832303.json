@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-832303",
+  "insurer": "Miway Insurance Ltd (FSP 33970)",
+  "wording_code": "MIWAY",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Aaliyah Davids",
+  "coversheet": {
+    "insured_items": [
+      {
+        "section": "Mihomestuff (household contents)",
+        "risk_address": "27 Aloe Lane, Exampleville, Gauteng",
+        "insured_value": 180000,
+        "excess": 1500
+      }
+    ],
+    "power_surge": "covered (noted on Coversheet)"
+  }
+}

@@ -1,0 +1,13 @@
+Subject: Stolen vehicle claim - POL-830404
+
+Good day
+
+My Volkswagen Polo Vivo (ZZ 23 BB GP) was stolen from the Exampleville Mall parking area on 18 July 2026 between 10:00 and 11:15. I reported it to SAPS at 11:40 (CAS 313/07/2026) and phoned the tracking company at 11:45. They say the unit was not reporting.
+
+Amount claimed: R168,000.00 (insured value).
+
+Keshav Pillay, policy POL-830404
+Cell 082 555 0404   keshav.pillay@example.com
+
+--- Example Trackers: unit status report ---
+The tracking unit in this vehicle last reported a position on 9 May 2026 and has been offline since. A technician removed the unit's power connection during a radio installation on 9 May 2026 and it was not reconnected. The vehicle could not be located on 18 July 2026.

@@ -61,7 +61,7 @@ def truth() -> dict[str, Any]:
 
 def claim_file(key: str) -> Path:
     if DATASET == "v3":
-        return DATA / "v3" / key
+        return DATA / key  # v3 keys already start with v3/
     p = DATA / key
     return p if p.exists() else DATA / "v2" / key
 

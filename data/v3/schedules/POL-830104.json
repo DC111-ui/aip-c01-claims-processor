@@ -1,0 +1,23 @@
+{
+  "policy_number": "POL-830104",
+  "insurer": "Bryte Insurance Company Limited",
+  "wording_code": "BRYTE",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Kagiso Radebe",
+  "household_contents": {
+    "maximum_amount_of_cover": 300000,
+    "excess": 1500
+  },
+  "buildings": {
+    "insured": false
+  },
+  "optional_extensions": {
+    "6.1 Accidental damage not otherwise insured": "not bought"
+  },
+  "burglar_alarm": "none",
+  "tracking_device": "not applicable"
+}

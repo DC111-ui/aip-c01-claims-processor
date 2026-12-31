@@ -1,0 +1,20 @@
+{
+  "policy_number": "POL-830501",
+  "insurer": "Bryte Insurance Company Limited",
+  "wording_code": "BRYTE",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Hlengiwe Buthelezi",
+  "household_contents": {
+    "maximum_amount_of_cover": 250000,
+    "excess": 2000
+  },
+  "buildings": {
+    "insured": false
+  },
+  "burglar_alarm": "installed (client reported alarm installed; premium discount applied)",
+  "optional_extensions": {}
+}

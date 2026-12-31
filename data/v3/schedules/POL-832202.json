@@ -1,0 +1,17 @@
+{
+  "policy_number": "POL-832202",
+  "insurer": "Bryte Insurance Company Limited",
+  "wording_code": "BRYTE",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Gert Oosthuizen",
+  "buildings": {
+    "maximum_amount_of_cover": 1650000,
+    "excess": 1500
+  },
+  "address": "27 Aloe Lane, Exampleville, Gauteng",
+  "optional_extensions": {}
+}

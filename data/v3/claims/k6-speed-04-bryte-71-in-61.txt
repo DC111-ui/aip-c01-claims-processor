@@ -1,0 +1,13 @@
+Subject: Accident claim - POL-830904
+
+Good day
+
+On 3 October 2026 at about 23:10 I lost control of my car on a bend in Exampleville and hit a tree. I was not hurt. The car was towed from the scene.
+
+Vehicle: 2019 Volkswagen Polo, registration ZZ 63 FF GP. Amount claimed: R143,000.00 (repair quote).
+
+Charne Joubert, policy POL-830904
+Cell 082 555 0904   charne.joubert@example.com
+
+--- Telematics data extract ---
+Event: impact detected 23:10:41. Speed 5 seconds before impact: 71 km/h. Posted speed limit for the road segment: 61 km/h (bend). Road: dry, street-lit.

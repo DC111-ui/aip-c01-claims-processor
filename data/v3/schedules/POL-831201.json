@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-831201",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Gerhard Kruger",
+  "vehicle": {
+    "description": "2018 Renault Kwid",
+    "registration": "ZZ 80 HH GP",
+    "outsured_value": 98000,
+    "value_basis": "market value",
+    "excess": 4000,
+    "cover": "Comprehensive",
+    "use": "private",
+    "regular_driver": "Gerhard Kruger",
+    "anti_theft_devices_required": "none"
+  }
+}

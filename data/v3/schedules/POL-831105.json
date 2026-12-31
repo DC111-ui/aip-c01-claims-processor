@@ -1,0 +1,23 @@
+{
+  "policy_number": "POL-831105",
+  "insurer": "King Price Insurance Company Ltd (FSP 43862)",
+  "wording_code": "KP",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Fatima Cassim",
+  "portable_possessions": {
+    "items": [
+      {
+        "item": "cell phone",
+        "imei": "000000000000001",
+        "replacement_value": 8900,
+        "specified": true,
+        "monthly_premium_paid": true
+      }
+    ],
+    "excess": 900
+  }
+}

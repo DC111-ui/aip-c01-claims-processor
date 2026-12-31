@@ -1,0 +1,263 @@
+{
+ "NFO-07": {
+  "id": "NFO-07",
+  "briefcase_id": null,
+  "title": "Accidental damage to a kettle under a perils-based contents policy",
+  "url": "https://nfosa.co.za/household-contents-insurance-accidental-damage-to-contents/",
+  "outcome": "Rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "Perils-based policy with a closed list of accidentally damaged items. Policyholders must read the terms and exclusions."
+ },
+ "NFO-17": {
+  "id": "NFO-17",
+  "briefcase_id": null,
+  "title": "Ruling T77.23: 'unoccupied' undefined; short absence still unoccupied",
+  "url": "https://nfosa.co.za/recent-nfo-rulings-highlight-important-obligations-of-insurance-clients/",
+  "outcome": "Insurer's rejection could stand.",
+  "favours": "insurer",
+  "reasoning": "The NFO gave 'unoccupied' its ordinary meaning, found the home unoccupied, and so the forced-entry condition applied."
+ },
+ "OSTI-02": {
+  "id": "OSTI-02",
+  "briefcase_id": "BC-2023Q3-01",
+  "title": "Police told about 12 hours after discovering the theft ('tell the police immediately')",
+  "url": "https://www.moonstone.co.za/three-cases-focusing-on-the-insureds-reporting-obligations-following-a-vehicle-theft/",
+  "outcome": "Insurer to settle; it agreed.",
+  "favours": "insured",
+  "reasoning": "'Immediately' means reasonably immediate in the circumstances. Clause says 'tell', not 'report in writing' or 'with registration'. Lockdown, multiple vehicles and his efforts were relevant. Insurer showed no evidence that earlier notice would have led to recovery."
+ },
+ "NFO-10": {
+  "id": "NFO-10",
+  "briefcase_id": null,
+  "title": "Aquaplaning on a worn tyre",
+  "url": "https://nfosa.co.za/why-your-vehicles-unroadworthiness-could-cost-you-your-insurance-cover/",
+  "outcome": "Complaint not upheld.",
+  "favours": "insurer",
+  "reasoning": "Insurer showed by expert evidence that the tyre was unroadworthy and was the proximate cause. NFO also tests under equity jurisdiction whether the defect was material to how the loss happened."
+ },
+ "NFO-11": {
+  "id": "NFO-11",
+  "briefcase_id": null,
+  "title": "Worn brakes but no link to a pothole swerve",
+  "url": "https://nfosa.co.za/why-your-vehicles-unroadworthiness-could-cost-you-your-insurance-cover/",
+  "outcome": "Insurer to settle.",
+  "favours": "insured",
+  "reasoning": "No mention of braking in the claim form, so the insurer did not establish a causal connection between the brakes and the accident."
+ },
+ "NFO-12": {
+  "id": "NFO-12",
+  "briefcase_id": null,
+  "title": "Intoxication proved by circumstances (son driving, crashed after 1am)",
+  "url": "https://nfosa.co.za/from-party-to-penalty-dont-risk-your-car-insurance-cover/",
+  "outcome": "Rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "Civil standard (balance of probabilities); insurer need not rely on a blood or breath test. Whereabouts, manner of the accident and the doctor's notes sufficed."
+ },
+ "NFO-13": {
+  "id": "NFO-13",
+  "briefcase_id": null,
+  "title": "Police called him 'tipsy' after a stop-sign collision: leading questions",
+  "url": "https://nfosa.co.za/from-party-to-penalty-dont-risk-your-car-insurance-cover/",
+  "outcome": "Insurer to settle.",
+  "favours": "insured",
+  "reasoning": "Insurer's assessor asked the police leading questions that suggested the answers, and did not ask whether head injuries explained his demeanour."
+ },
+ "OSTI-05": {
+  "id": "OSTI-05",
+  "briefcase_id": "BC-2019Q1-03",
+  "title": "Driving on after a collision with warning lights on: engine seized",
+  "url": "https://www.moonstone.co.za/what-are-reasonable-precautions-ombuds-view-provides-guidance/",
+  "outcome": "Rejection of engine damage upheld.",
+  "favours": "insurer",
+  "reasoning": "Not in imminent danger; he could have pushed the car aside, used hazards or called assistance. Continuing to drive with warning lights courted a separate cause of damage and was reckless."
+ },
+ "OSTI-10": {
+  "id": "OSTI-10",
+  "briefcase_id": "BC-2023Q2-04",
+  "title": "Immobiliser or tracker? Ambiguous security requirement",
+  "url": "https://www.moonstone.co.za/a-clear-case-of-an-ambiguous-policy-wording/",
+  "outcome": "Insurer to settle; it agreed.",
+  "favours": "insured",
+  "reasoning": "Terms read with the schedule did not clearly require a tracker. Highlighting in red was not enough. Insurer had not proved non-compliance."
+ },
+ "OSTI-13": {
+  "id": "OSTI-13",
+  "briefcase_id": "BC-2015Q4-05",
+  "title": "Burglar alarm warranty not complied with, but alarm was only a premium discount",
+  "url": "https://www.moonstone.co.za/discount-for-burglar-alarm/",
+  "outcome": "Insurer to settle but deduct the premium prejudice; insurer agreed.",
+  "favours": "partial",
+  "reasoning": "Insurer conceded the alarm was not a security requirement but gave a 15% discount. Change in risk was a new rejection reason raised too late."
+ },
+ "NFO-08": {
+  "id": "NFO-08",
+  "briefcase_id": null,
+  "title": "Hijack while relieving himself with engine running: due care",
+  "url": "https://nfosa.co.za/lack-of-due-care-recklessness-in-motor-vehicle-hijack-claim/",
+  "outcome": "Insurer to settle; insurer conceded and paid.",
+  "favours": "insured",
+  "reasoning": "Insurer bears the onus to prove recklessness (Santam v CC Designing BK 1998). Test is subjective: did he foresee the risk and carry on regardless. He thought it safe; at most negligent. Engine running had no bearing because the vehicle was not taken while he was away. NFO said the view might differ had he returned to find the car gone."
+ },
+ "NFO-14": {
+  "id": "NFO-14",
+  "briefcase_id": null,
+  "title": "61 to 71 km/h on a bend: negligence, not recklessness",
+  "url": "https://nfosa.co.za/fast-cars-denied-claims-south-africas-insurance-penalty-for-speed/",
+  "outcome": "Insurer advised to settle; it did.",
+  "favours": "insured",
+  "reasoning": "Policy covered negligent driving. To prove recklessness the insurer had to show he foresaw loss of control and reconciled himself to it. Speed alone is not recklessness."
+ },
+ "NFO-15": {
+  "id": "NFO-15",
+  "briefcase_id": null,
+  "title": "114 km/h in a 60 km/h zone: '20 km/h over the limit' exclusion",
+  "url": "https://nfosa.co.za/fast-cars-denied-claims-south-africas-insurance-penalty-for-speed/",
+  "outcome": "Rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "For this exclusion the insurer needs only show the speed limit and that it was exceeded by more than 20 km/h."
+ },
+ "NFO-21": {
+  "id": "NFO-21",
+  "briefcase_id": null,
+  "title": "Unpaid March premium; April accident not covered",
+  "url": "https://nfosa.co.za/the-high-cost-of-unpaid-insurance-premiums/",
+  "outcome": "Insurer's stance upheld.",
+  "favours": "insurer",
+  "reasoning": "Insurer followed the PPRs and the policy. Reminders are courtesy only; the policyholder must ensure payment."
+ },
+ "NFO-27": {
+  "id": "NFO-27",
+  "briefcase_id": null,
+  "title": "Tablet snatched through a car window; SIM-registration condition",
+  "url": "https://nfosa.co.za/when-your-phone-vanishes-will-your-cover-hold/",
+  "outcome": "Insurer to settle.",
+  "favours": "insured",
+  "reasoning": "The insurer must show it told the insured of the SIM requirement before inception. A tablet with no SIM could not be blacklisted."
+ },
+ "NFO-28": {
+  "id": "NFO-28",
+  "briefcase_id": null,
+  "title": "Replacement phone not added to the policy",
+  "url": "https://nfosa.co.za/when-your-phone-vanishes-will-your-cover-hold/",
+  "outcome": "Rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "Claimant had not shown the stolen device was on cover."
+ },
+ "NFO-29": {
+  "id": "NFO-29",
+  "briefcase_id": null,
+  "title": "Phone taken from a locked car's cubby hole, no forced entry",
+  "url": "https://nfosa.co.za/when-your-phone-vanishes-will-your-cover-hold/",
+  "outcome": "Rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "No evidence of forcible and violent entry."
+ },
+ "OSTI-17": {
+  "id": "OSTI-17",
+  "briefcase_id": "BC-2016Q1-02",
+  "title": "Daughter became regular driver after cover began; proportionate settlement",
+  "url": "https://www.moonstone.co.za/case-studies-from-the-short-term-ombud/",
+  "outcome": "Claim settled proportionately; the insurer agreed.",
+  "favours": "partial",
+  "reasoning": "No intention to mislead, as he had disclosed the plan on the underwriting call. Under equity jurisdiction the claim is paid in the proportion premium received to premium that should have been charged."
+ },
+ "NFO-01": {
+  "id": "NFO-01",
+  "briefcase_id": null,
+  "title": "Plumber's missed leak; insurer liable for water bill (Appeal Tribunal)",
+  "url": "https://nfosa.co.za/appeal-tribunals-ruling-in-part-against-auto-general-insurance/",
+  "outcome": "Appeal Tribunal set aside the final ruling in part and ordered payment of R39,559.80 plus interest from 5 March 2025 (R46,467.05 at 16 Oct 2026).",
+  "favours": "insured (partial)",
+  "reasoning": "Insurer answers for its appointed service provider. A single meter observation, with no timed test, was not a reasonable investigation. The five-day delay in dispatch was unreasonable. Expert evidence was not essential. Consequential-loss exclusion does not by itself dispose of a negligence claim against the insurer's service. Recovery limited to extra water and sewage charges attributable to the failure, excluding arrears, normal use and water lost before 30 April 2024."
+ },
+ "NFO-02": {
+  "id": "NFO-02",
+  "briefcase_id": null,
+  "title": "Contents lost by removal company treated as theft",
+  "url": "https://nfosa.co.za/final-ruling-against-old-mutual-insure-household-contents-theft-claim-rejected-by-insurer/",
+  "outcome": "Insurer to accept liability for the theft claim and quantify and settle; insurer agreed.",
+  "favours": "insured",
+  "reasoning": "Theft proved on a balance of probabilities by inference from non-delivery, no explanation and four months' silence. A SAPS 'unfounded' outcome does not disprove theft. Once the claim is within the cover, the onus shifts to the insurer to show it was not theft. Foreign ombud decisions cited by the insurer carry no weight because each case turns on its facts."
+ },
+ "NFO-05": {
+  "id": "NFO-05",
+  "briefcase_id": null,
+  "title": "Boundary wall collapse: wear and tear, not storm",
+  "url": "https://nfosa.co.za/homeowners-insurance-claim-storm-damage-to-boundary-wall/",
+  "outcome": "Rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "On a balance of probabilities the cracks were not caused by a single sudden event. Disclosing existing cracks at inception does not create cover for them, because short-term cover is for future sudden and unforeseen loss."
+ },
+ "NFO-20": {
+  "id": "NFO-20",
+  "briefcase_id": null,
+  "title": "Ruling M1243.23: vehicle theft by false pretences; clear cover beats unclear exclusions",
+  "url": "https://nfosa.co.za/recent-nfo-rulings-highlight-important-obligations-of-insurance-clients/",
+  "outcome": "Insurer not justified in rejecting; insured had cover.",
+  "favours": "insured",
+  "reasoning": "Cover wording was clear; exclusions were uncertain; the clear cover prevailed."
+ },
+ "NFO-22": {
+  "id": "NFO-22",
+  "briefcase_id": null,
+  "title": "Stolen ring: replacement cost R59,030 versus sum insured R155,000",
+  "url": "https://nfosa.co.za/the-hidden-risk-in-your-home-insurance-outdated-contents-values/",
+  "outcome": "Insurer met its duty to indemnify; complainant accepted settlement and premium refund.",
+  "favours": "insurer",
+  "reasoning": "Indemnity puts the insured back where she was; the sum insured is a ceiling, not a guaranteed payment."
+ },
+ "NFO-30": {
+  "id": "NFO-30",
+  "briefcase_id": null,
+  "title": "Glass balustrade shattered into the pool; cost of refilling water",
+  "url": "https://nfosa.co.za/festive-season-tips-from-the-non-life-insurance-division-of-the-national-financial-ombud-scheme/",
+  "outcome": "Insurer's rejection of the refill cost upheld.",
+  "favours": "insurer",
+  "reasoning": "NFO upheld on the definition of Building. The article also notes water loss is generally treated as consequential loss."
+ },
+ "OSTI-09": {
+  "id": "OSTI-09",
+  "briefcase_id": "BC-2019Q2-04",
+  "title": "Burst pipe in the unit above: wear and tear",
+  "url": "https://www.moonstone.co.za/homeowners-insurance-beware-of-wear-and-tear/",
+  "outcome": "Insurer's rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "Assessor's report was more compelling than contractors' quotes, one of which was probably hearsay."
+ },
+ "OSTI-11": {
+  "id": "OSTI-11",
+  "briefcase_id": "BC-2023Q2-01",
+  "title": "Pre-cover vehicle inspection missed; insurer had validated the earlier claim",
+  "url": "https://www.moonstone.co.za/failure-to-have-a-vehicle-inspected-does-not-necessarily-mean-an-insurer-can-reject-a-claim/",
+  "outcome": "Insurer to settle.",
+  "favours": "insured",
+  "reasoning": "The insurer handled the first claim without flagging the missing inspection and its service provider had assessed the vehicle remotely. No prejudice shown. It could not rely on pre-inception advice once later events overtook it."
+ },
+ "OSTI-12": {
+  "id": "OSTI-12",
+  "briefcase_id": "BC-2023Q2-02",
+  "title": "Inspection missed and claim could not otherwise be validated",
+  "url": "https://www.moonstone.co.za/failure-to-have-a-vehicle-inspected-does-not-necessarily-mean-an-insurer-can-reject-a-claim/",
+  "outcome": "Rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "Insurer exhausted other means to validate the claim; the missing inspection was material because it was impossible to establish that the vehicle existed."
+ },
+ "OSTI-15": {
+  "id": "OSTI-15",
+  "briefcase_id": "BC-2019Q4-03",
+  "title": "Claims history under-disclosed; theft of laptop and camera from car boot",
+  "url": "https://www.moonstone.co.za/material-misrepresentation-leads-to-rejected-claim/",
+  "outcome": "Rejection upheld.",
+  "favours": "insurer",
+  "reasoning": "Underwriting questions on loss history were clear and she was told answers must be true. A reasonable person would see the other claims as material."
+ },
+ "NFO-06": {
+  "id": "NFO-06",
+  "briefcase_id": null,
+  "title": "Microwave: power surge or wear and tear",
+  "url": "https://nfosa.co.za/household-contents-a-power-surge-claim/",
+  "outcome": "Complaint not upheld.",
+  "favours": "insurer",
+  "reasoning": "Where an insurer relies on an exclusion it must prove it with reliable evidence, and it did. The onus then moved to the complainant to show the proximate cause was a power surge. The manufacturer's report gave no reasoned analysis and did not explain how the unit still powered on."
+ }
+}

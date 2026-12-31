@@ -1,0 +1,21 @@
+{
+  "policy_number": "POL-830304",
+  "insurer": "Discovery Insure (registered short-term insurer)",
+  "wording_code": "DISC",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Bongani Mthembu",
+  "plan_schedule": {
+    "plan": "Discovery Insure Comprehensive Car Plan",
+    "vehicle": "2021 Toyota Corolla Cross",
+    "registration": "ZZ 13 AA GP",
+    "insured_value": 186500,
+    "excess": 7000,
+    "pre_inspection": "certificate received 2025-11-04",
+    "use": "private",
+    "regular_driver": "Bongani Mthembu"
+  }
+}

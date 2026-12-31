@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-830601",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Gugu Hlongwane",
+  "vehicle": {
+    "description": "2019 Hyundai i20",
+    "registration": "ZZ 30 CC GP",
+    "outsured_value": 205000,
+    "value_basis": "market value",
+    "excess": 5000,
+    "cover": "Comprehensive",
+    "use": "private",
+    "regular_driver": "Gugu Hlongwane",
+    "anti_theft_devices_required": "none"
+  }
+}

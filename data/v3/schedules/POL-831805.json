@@ -1,0 +1,25 @@
+{
+  "policy_number": "POL-831805",
+  "insurer": "Miway Insurance Ltd (FSP 33970)",
+  "wording_code": "MIWAY",
+  "period": [
+    "2026-01-12",
+    "2027-01-11"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Zanele Mthethwa",
+  "coversheet": {
+    "insured_items": [
+      {
+        "section": "Miwheels",
+        "description": "2020 Toyota Corolla",
+        "registration": "ZZ 91 LL GP",
+        "insured_value": 175000,
+        "excess": 6000,
+        "use": "private",
+        "regular_driver": "policyholder"
+      }
+    ],
+    "cover_history": "paused 2026-03-01, reinstated 2026-05-04"
+  }
+}

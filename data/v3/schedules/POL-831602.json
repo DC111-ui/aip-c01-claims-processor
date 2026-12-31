@@ -1,0 +1,25 @@
+{
+  "policy_number": "POL-831602",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Mandisa Qwabe",
+  "address": "Sampletown address from 2026-09-05 (change of address notified 2026-08-20)",
+  "sections": {
+    "buildings": {
+      "insured": true,
+      "outsured_value": 1850000,
+      "excess": 3500
+    },
+    "contents": {
+      "insured": true,
+      "outsured_value": 420000,
+      "excess": 2500
+    }
+  },
+  "optional_cover": []
+}

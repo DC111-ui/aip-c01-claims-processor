@@ -1,0 +1,20 @@
+{
+  "policy_number": "POL-831401",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Marlene Pienaar",
+  "out_and_about": {
+    "specified_items": [
+      {
+        "item": "solitaire diamond ring",
+        "outsured_value": 155000
+      }
+    ],
+    "excess": 1500
+  }
+}

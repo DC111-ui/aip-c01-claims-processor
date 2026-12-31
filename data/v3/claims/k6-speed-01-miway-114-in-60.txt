@@ -1,0 +1,13 @@
+Subject: Accident claim - POL-830901
+
+Good day
+
+On 3 October 2026 at about 23:10 I lost control of my car on a road in Exampleville and hit a tree. I was not hurt. The car was towed from the scene.
+
+Vehicle: 2019 Volkswagen Polo, registration ZZ 60 FF GP. Amount claimed: R143,000.00 (repair quote).
+
+Rudi van Wyk, policy POL-830901
+Cell 082 555 0901   rudi.vanwyk@example.com
+
+--- Telematics data extract (insurer's device report) ---
+Event: impact detected 23:10:41. Speed 5 seconds before impact: 114 km/h. Posted speed limit for the road segment: 60 km/h. Road: dry, street-lit.

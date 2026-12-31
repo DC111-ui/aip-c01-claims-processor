@@ -1,0 +1,20 @@
+{
+  "policy_number": "POL-830502",
+  "insurer": "Bryte Insurance Company Limited",
+  "wording_code": "BRYTE",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Sandile Cele",
+  "household_contents": {
+    "maximum_amount_of_cover": 250000,
+    "excess": 2000
+  },
+  "buildings": {
+    "insured": false
+  },
+  "burglar_alarm": "installed, monitored (security company contract on file)",
+  "optional_extensions": {}
+}

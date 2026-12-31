@@ -1,0 +1,21 @@
+{
+  "policy_number": "POL-831804",
+  "insurer": "Discovery Insure (registered short-term insurer)",
+  "wording_code": "DISC",
+  "period": [
+    "2026-01-12",
+    "2027-01-11"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Adriaan Cronje",
+  "plan_schedule": {
+    "plan": "Discovery Insure Comprehensive Car Plan",
+    "vehicle": "2020 Toyota Corolla",
+    "registration": "ZZ 90 LL GP",
+    "insured_value": 175000,
+    "excess": 7000,
+    "pre_inspection": "outstanding - no certificate or app inspection received",
+    "use": "private",
+    "regular_driver": "Adriaan Cronje"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-830803",
+  "insurer": "King Price Insurance Company Ltd (FSP 43862)",
+  "wording_code": "KP",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Yusuf Essop",
+  "vehicle": {
+    "description": "2020 Suzuki Swift",
+    "registration": "ZZ 52 EE GP",
+    "insured_value": 168000,
+    "cover": "Comprehensive car insurance",
+    "excess": 4500,
+    "use": "private",
+    "regular_driver": "Yusuf Essop",
+    "tracking_device": "not a condition of cover",
+    "inspection": "completed 2025-10-15 (approved inspection centre)"
+  }
+}

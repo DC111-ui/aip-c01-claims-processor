@@ -1,0 +1,21 @@
+{
+  "policy_number": "POL-831801",
+  "insurer": "King Price Insurance Company Ltd (FSP 43862)",
+  "wording_code": "KP",
+  "period": [
+    "2026-01-12",
+    "2027-01-11"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Jabu Sibiya",
+  "vehicle": {
+    "description": "2020 Toyota Corolla",
+    "registration": "ZZ 97 LL GP",
+    "insured_value": 175000,
+    "cover": "Comprehensive car insurance",
+    "excess": 6000,
+    "use": "private",
+    "inspection": "none recorded"
+  },
+  "tracking_device": "not a condition of cover"
+}

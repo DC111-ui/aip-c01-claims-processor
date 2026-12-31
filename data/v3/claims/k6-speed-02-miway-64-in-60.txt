@@ -1,0 +1,13 @@
+Subject: Accident claim - POL-830902
+
+Good day
+
+On 3 October 2026 at about 23:10 I lost control of my car on a wet patch on a road in Exampleville and hit a tree. I was not hurt. The car was towed from the scene.
+
+Vehicle: 2019 Volkswagen Polo, registration ZZ 61 FF GP. Amount claimed: R143,000.00 (repair quote).
+
+Annelie Botha, policy POL-830902
+Cell 082 555 0902   annelie.botha@example.com
+
+--- Telematics data extract (insurer's device report) ---
+Event: impact detected 23:10:41. Speed 5 seconds before impact: 64 km/h. Posted speed limit for the road segment: 60 km/h. Road: wet, street-lit.

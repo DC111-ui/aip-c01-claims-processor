@@ -1,0 +1,20 @@
+{
+  "policy_number": "POL-831504",
+  "insurer": "Discovery Insure (registered short-term insurer)",
+  "wording_code": "DISC",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Nokuthula Msimang",
+  "plan_schedule": {
+    "plan": "Discovery Insure Core Plan (buildings)",
+    "risk_address": "27 Aloe Lane, Exampleville, Gauteng",
+    "buildings_sum_insured": 1850000,
+    "excess": 4000,
+    "optional_benefits": [
+      "Accidental damage (Core Plan option) - not chosen"
+    ]
+  }
+}

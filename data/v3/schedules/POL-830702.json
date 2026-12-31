@@ -1,0 +1,22 @@
+{
+  "policy_number": "POL-830702",
+  "insurer": "OUTsurance Insurance Company Limited (FSP 896)",
+  "wording_code": "OUT-P",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "currency": "ZAR",
+  "policy_holder": "Zinhle Gumede",
+  "vehicle": {
+    "description": "2017 Ford Ranger",
+    "registration": "ZZ 41 DD GP",
+    "outsured_value": 265000,
+    "value_basis": "retail value",
+    "excess": 5000,
+    "cover": "Comprehensive",
+    "use": "private",
+    "regular_driver": "Zinhle Gumede",
+    "anti_theft_devices_required": "none"
+  }
+}
