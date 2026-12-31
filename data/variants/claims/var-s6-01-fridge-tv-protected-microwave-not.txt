@@ -1,0 +1,14 @@
+Claim: damage from power surge on 19/10/2026 - policy POL-760827
+
+On Monday 19/10/2026 around 18:10 the power went off for two hours after a substation fault. When it came back there was a bang from the kitchen. Afterwards the fridge-freezer compressor relay, the TV mainboard and the microwave would not work. We lost the food in the freezer. The fridge and the TV are each connected to plug-in surge protectors (photos and receipt attached). The microwave was plugged directly into the wall socket.
+
+Electrician's report (Mr Sibiya, 21/10/2026): "A surge on restoration damaged the fridge compressor relay, the TV mainboard and the microwave's control board. The two plug-in protectors in the kitchen and lounge show scorch marks and tripped. The microwave was not connected to a protector."
+
+Claim:
+ Fridge-freezer compressor relay         R4 900,00
+ TV mainboard                            R5 100,00
+ Microwave control board                 R1 800,00
+ Food spoilage                           R1 950,00
+ Total                                   R13 750,00
+
+Zanele Ndlovu, cell 083 555 0170

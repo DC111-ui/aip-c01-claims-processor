@@ -1,0 +1,27 @@
+MOTOR CLAIM FORM
+
+Name: Thabo Molefe
+Policy number: POL-730441
+Vehicle: 2020 VW Polo Vivo, DX 77 LM GP
+Date of accident: 3 February 2027
+Time: about 07:40
+Place: Rivonia Road, Sandton
+
+Describe what happened:
+I was driving home in light traffic. A minibus taxi pulled out into my lane from the left without indicating. I swerved, lost control and hit the barrier. I was not hurt and no other vehicle was hit. I called the insurer and a tow truck from the insurer's call centre took the car to the repairer.
+SAPS case: CAS 214/10/2026 Centurion
+
+Attached: repairer's quote, photos, SAPS case number letter, tracker incident report.
+
+Amounts:
+  Panel, structural and suspension repairs    R34,800.00
+  Airbags and seat belt pretensioners         R6,200.00
+  Towing                                      R3,100.00
+  TOTAL CLAIMED                               R44,100.00
+
+Cell: 081 555 0028      Email: thabo.molefe@example.com
+
+--- Tracker incident report (extract, attached by claimant) ---
+Event: impact detected 07:40:12
+Speed at 07:40:09: 82 km/h
+Road segment speed limit (map data): 60 km/h

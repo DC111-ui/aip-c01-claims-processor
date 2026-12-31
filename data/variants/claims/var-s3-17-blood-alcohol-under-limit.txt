@@ -1,0 +1,31 @@
+MOTOR CLAIM FORM
+
+Name: Thabo Molefe
+Policy number: POL-730441
+Vehicle: 2020 VW Polo Vivo, DX 77 LM GP
+Date of accident: 13 March 2027
+Time: about 23:50
+Place: Church Street, Pretoria
+
+Describe what happened:
+I was driving home from a dinner when the car ahead braked suddenly. I swerved, hit the kerb and then a street pole. SAPS attended and took a blood sample.
+SAPS case: CAS 16/03/2027 Pretoria Central
+
+Attached: repairer's quote, photos, SAPS case number letter, tracker incident report, SAPS blood alcohol result.
+
+Amounts:
+  Panel, structural and suspension repairs    R33,600.00
+  Airbags and seat belt pretensioners         R7,200.00
+  Towing                                      R2,900.00
+  TOTAL CLAIMED                               R43,700.00
+
+Cell: 082 555 0053      Email: thabo.molefe@example.com
+
+--- SAPS blood alcohol result ---
+Driver: Thabo Molefe
+Blood alcohol concentration: 0.02 g/100 ml (legal limit 0.05 g/100 ml)
+
+--- Tracker incident report (extract, attached by claimant) ---
+Event: impact detected 23:50:12
+Speed at 23:50:09: 54 km/h
+Road segment speed limit (map data): 60 km/h

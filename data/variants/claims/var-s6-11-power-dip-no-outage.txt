@@ -1,0 +1,12 @@
+Power dip claim - POL-760827
+
+On 25 July 2026 at about 20:30 the lights dimmed twice but the power did not go off. Right afterwards the TV and the decoder went dead. Both are plugged into one plug-in surge protector (photo attached) that has a tripped indicator.
+
+Electrician's report (Mr Sibiya, 27/07/2026): "A power dip and rebound damaged the TV power board and the decoder power supply. Both were connected to a plug-in surge protector, which tripped."
+
+Claim:
+ TV power board                          R4 200,00
+ Decoder power supply                    R1 100,00
+ Total                                   R5 300,00
+
+Zanele Ndlovu, cell 081 555 0180

@@ -16,11 +16,12 @@ SA_ID = re.compile(r"(?<!\d)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{4}[0
 SA_CELL = re.compile(r"(?:\+27[ -]?|(?<!\d)0)[6-8]\d[ -]?\d{3}[ -]?\d{4}(?!\d)")
 SA_BANK_ACCOUNT = re.compile(r"(?i)\b(?:acc(?:ount)?|a/c)\.?\s*(?:no\.?|number)?\s*:?\s*\d{9,11}(?!\d)")
 
-# Regex entities for the guardrail (same patterns, without the Luhn step).
+# Regex entities for the guardrail. Guardrails rejects lookarounds and inline flags, so these use
+# word boundaries and character classes; the code pass above keeps the strict forms and the Luhn step.
 GUARDRAIL_REGEXES = {
-    "SA_ID_NUMBER": SA_ID.pattern,
-    "SA_CELL_NUMBER": SA_CELL.pattern,
-    "SA_BANK_ACCOUNT": SA_BANK_ACCOUNT.pattern,
+    "SA_ID_NUMBER": r"\b\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{4}[01][89]\d\b",
+    "SA_CELL_NUMBER": r"(\+27[ -]?|\b0)[6-8]\d[ -]?\d{3}[ -]?\d{4}\b",
+    "SA_BANK_ACCOUNT": r"\b([Aa][Cc][Cc]([Oo][Uu][Nn][Tt])?|[Aa]/[Cc])\.?\s*([Nn][Oo]\.?|[Nn][Uu][Mm][Bb][Ee][Rr])?\s*:?\s*\d{9,11}\b",
 }
 
 

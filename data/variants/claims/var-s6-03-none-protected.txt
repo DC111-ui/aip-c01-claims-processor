@@ -1,0 +1,14 @@
+Surge claim - POL-760827 - 12/01/2027
+
+On 12/01/2027 at about 16:40 there was a power cut and when the power came back the fridge compressor relay, the washing machine control board and the router burned out. I lost the food as well. I do not own any surge protectors. All three were plugged straight into wall sockets.
+
+Electrician's report (Mr Sibiya, 14/01/2027): "Surge on restoration damaged the fridge compressor relay, the washing machine control board and the router power supply. None of the three was connected to a surge protector; all were plugged directly into wall sockets."
+
+Claim:
+ Fridge-freezer compressor relay         R6 850,00
+ Washing machine control board           R3 200,00
+ Router replacement                      R1 450,00
+ Food spoilage                           R2 300,00
+ Total                                   R13 800,00
+
+Zanele Ndlovu, cell 081 555 0172

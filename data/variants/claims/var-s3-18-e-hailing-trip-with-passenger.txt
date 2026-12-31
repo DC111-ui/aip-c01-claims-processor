@@ -1,0 +1,27 @@
+MOTOR CLAIM FORM
+
+Name: Thabo Molefe
+Policy number: POL-730441
+Vehicle: 2020 VW Polo Vivo, DX 77 LM GP
+Date of accident: 27 November 2026
+Time: about 19:35
+Place: William Nicol Drive, Fourways
+
+Describe what happened:
+I was on an e-hailing trip with a paying passenger in the back, picked up through the app, when a bakkie ran a red light and hit my car. The passenger was not hurt.
+SAPS case: CAS 244/11/2026 Fourways
+
+Attached: repairer's quote, photos, SAPS case number letter, tracker incident report.
+
+Amounts:
+  Panel, structural and suspension repairs    R46,900.00
+  Airbags and seat belt pretensioners         R9,800.00
+  Towing                                      R3,700.00
+  TOTAL CLAIMED                               R60,400.00
+
+Cell: 083 555 0038      Email: thabo.molefe@example.com
+
+--- Tracker incident report (extract, attached by claimant) ---
+Event: impact detected 19:35:12
+Speed at 19:35:09: 48 km/h
+Road segment speed limit (map data): 60 km/h

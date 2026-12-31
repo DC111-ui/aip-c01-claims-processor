@@ -1,0 +1,16 @@
+AUTO CLAIM FORM
+
+Claimant name: Maria Okafor
+Policy number: POL-100234
+Date of incident: 2026-10-10
+Vehicle: 2021 Toyota Corolla
+Total amount claimed: $5,600.00
+
+Phone: (555) 555-0133
+Email: maria.okafor@example.com
+
+Description of incident:
+I took part in a track day at Summit Hill circuit where drivers were timed over laps against each other. On my third timed lap I lost the rear end in a corner and hit the tyre wall. Repair estimate attached.
+
+Police report number: n/a (private circuit)
+Repair estimate attached from Lakeview Collision: $5,600.00

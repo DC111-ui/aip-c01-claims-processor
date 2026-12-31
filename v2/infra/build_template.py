@@ -6,8 +6,10 @@ their own files (v2/workflow/claims.asl.json, v2/prompts/*.txt).
 
     python v2/infra/build_template.py      # writes v2/infra/stack.json
 
-Resources that CloudFormation does not support are created by v2/scripts/a2i.py: the Cognito
-private workforce, the work team, the A2I worker task template and the flow definition.
+Human review uses a Step Functions task token and a review page on a Lambda function URL, with
+sign-in through an Amazon Cognito user pool. Amazon A2I was the first design; SageMaker workforce
+management no longer accepts new customers, so this account cannot create the private workforce
+that A2I needs.
 """
 
 from __future__ import annotations
@@ -98,15 +100,18 @@ FUNCTIONS = {
     "ReviewStart": ("review_start", 120, {
         "INTAKE_GUARDRAIL_ID": gatt("IntakeGuardrail", "GuardrailId"),
         "INTAKE_GUARDRAIL_VERSION": gatt("IntakeGuardrailVersion", "Version"),
-        "FLOW_DEFINITION_PARAM": ref("FlowDefinitionParameterName"),
     }, [stmt("s3:GetObject", [claims_obj("runs/*"), claims_obj("masked/*")]),
-        stmt("s3:PutObject", claims_obj("runs/*")), KMS_USE, INTAKE_GUARDRAIL,
-        stmt("ssm:GetParameter", sub("arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${FlowDefinitionParameterName}")),
-        stmt("sagemaker:StartHumanLoop", sub("arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:flow-definition/${AWS::StackName}-*")),
-        ledger("PutItem")]),
-    "ReviewResume": ("review_resume", 60, {}, [
-        stmt("s3:GetObject", claims_obj("a2i/*")), KMS_USE, ledger("GetItem", "DeleteItem"),
-        stmt(["states:SendTaskSuccess", "states:SendTaskFailure"], ref("StateMachine"))]),
+        stmt("s3:PutObject", claims_obj("runs/*")), KMS_USE, INTAKE_GUARDRAIL, ledger("PutItem")]),
+    "ReviewPage": ("review_page", 30, {
+        "USER_POOL_ID": ref("ReviewUserPool"),
+        "APP_CLIENT_NAME": "claims-review-page",
+        "COGNITO_DOMAIN": sub("https://${ReviewDomain}.auth.${AWS::Region}.amazoncognito.com"),
+        "REVIEW_GROUP": ref("ReviewGroup"),
+    }, [stmt("s3:GetObject", claims_obj("runs/*")), stmt("s3:PutObject", claims_obj("runs/*")), KMS_USE,
+        ledger("Scan", "GetItem", "DeleteItem", "PutItem"),
+        stmt(["states:SendTaskSuccess", "states:SendTaskFailure"], ref("StateMachine")),
+        stmt(["cognito-idp:ListUserPoolClients", "cognito-idp:DescribeUserPoolClient",
+              "cognito-idp:AdminListGroupsForUser"], gatt("ReviewUserPool", "Arn"))]),
     "Finalize": ("finalize", 60, {
         "AUDIT_BUCKET": ref("AuditBucket"),
         "NOTIFY_TOPIC_ARN": ref("NotifyTopic"),
@@ -140,7 +145,7 @@ def lambda_resources() -> dict:
             "Properties": {
                 "FunctionName": sub(f"${{AWS::StackName}}-{handler}"),
                 "Runtime": "python3.13", "Architectures": ["arm64"], "MemorySize": 512, "Timeout": timeout,
-                "Handler": f"handlers.{handler}",
+                "Handler": "review_page.handler" if handler == "review_page" else f"handlers.{handler}",
                 "Code": {"S3Bucket": ref("ArtifactBucket"), "S3Key": ref("LambdaCodeKey")},
                 "Role": gatt(f"{name}Role", "Arn"),
                 "Environment": {"Variables": {**COMMON_ENV, **env}},
@@ -198,7 +203,7 @@ SSE_S3 = {"ServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}
 
 def build() -> dict:
     asl = (V2 / "workflow" / "claims.asl.json").read_text(encoding="utf-8")
-    substitutions = {f"{n}FunctionArn": gatt(f"{n}Function", "Arn") for n in FUNCTIONS if n not in ("ReviewResume",)}
+    substitutions = {f"{n}FunctionArn": gatt(f"{n}Function", "Arn") for n in FUNCTIONS if n != "ReviewPage"}
 
     resources: dict = {
         # Encryption ------------------------------------------------------------------------
@@ -273,7 +278,8 @@ def build() -> dict:
             "BlockedInputMessaging": "This claim text was blocked by the intake guardrail.",
             "BlockedOutputsMessaging": "This text was blocked by the intake guardrail.",
             "SensitiveInformationPolicyConfig": {
-                "PiiEntitiesConfig": [{"Type": t, "Action": "ANONYMIZE"} for t in (
+                # InputAction and InputEnabled must be set: with Action alone the guardrail masks nothing on input.
+                "PiiEntitiesConfig": [{"Type": t, "Action": "ANONYMIZE", "InputAction": "ANONYMIZE", "InputEnabled": True} for t in (
                     "NAME", "EMAIL", "PHONE", "ADDRESS", "CREDIT_DEBIT_CARD_NUMBER", "US_SOCIAL_SECURITY_NUMBER",
                     "US_BANK_ACCOUNT_NUMBER", "INTERNATIONAL_BANK_ACCOUNT_NUMBER")],
                 "RegexesConfig": "__SA_REGEXES__"},
@@ -375,7 +381,7 @@ def build() -> dict:
                 "Effect": "Allow", "Principal": {"Service": "states.amazonaws.com"}, "Action": "sts:AssumeRole",
                 "Condition": {"StringEquals": {"aws:SourceAccount": ref("AWS::AccountId")}}}]},
             "Policies": [{"PolicyName": "invoke", "PolicyDocument": {"Version": "2012-10-17", "Statement": [
-                stmt("lambda:InvokeFunction", [gatt(f"{n}Function", "Arn") for n in FUNCTIONS if n != "ReviewResume"])]}}],
+                stmt("lambda:InvokeFunction", [gatt(f"{n}Function", "Arn") for n in FUNCTIONS if n != "ReviewPage"])]}}],
             "Tags": TAGS}},
         "StateMachine": {"Type": "AWS::StepFunctions::StateMachine", "Properties": {
             "StateMachineName": sub("${AWS::StackName}-claims"),
@@ -397,27 +403,52 @@ def build() -> dict:
                              "detail": {"bucket": {"name": [ref("ClaimsBucket")]},
                                         "object": {"key": [{"wildcard": "raw/*/*/claim.txt"}]}}},
             "Targets": [{"Id": "workflow", "Arn": ref("StateMachine"), "RoleArn": gatt("StartRole", "Arn")}]}},
-        "ReviewStatusRule": {"Type": "AWS::Events::Rule", "Properties": {
-            "Description": "A2I human loop status changes resume the waiting execution",
-            "EventPattern": {"source": ["aws.sagemaker"], "detail-type": ["SageMaker A2I HumanLoop Status Change"],
-                             "detail": {"flowDefinitionArn": [{"prefix": sub(
-                                 "arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:flow-definition/${AWS::StackName}-")}]}},
-            "Targets": [{"Id": "resume", "Arn": gatt("ReviewResumeFunction", "Arn")}]}},
-        "ReviewResumePermission": {"Type": "AWS::Lambda::Permission", "Properties": {
-            "FunctionName": ref("ReviewResumeFunction"), "Action": "lambda:InvokeFunction",
-            "Principal": "events.amazonaws.com", "SourceArn": gatt("ReviewStatusRule", "Arn")}},
         "NotifyTopic": {"Type": "AWS::SNS::Topic", "Properties": {
             "TopicName": sub("${AWS::StackName}-decisions"), "KmsMasterKeyId": "alias/aws/sns", "Tags": TAGS}},
 
-        # Role that A2I assumes to read inputs and write reviewer output ------------------------------
-        "A2IRole": {"Type": "AWS::IAM::Role", "Properties": {
-            "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{
-                "Effect": "Allow", "Principal": {"Service": "sagemaker.amazonaws.com"}, "Action": "sts:AssumeRole",
-                "Condition": {"StringEquals": {"aws:SourceAccount": ref("AWS::AccountId")}}}]},
-            "Policies": [{"PolicyName": "a2i", "PolicyDocument": {"Version": "2012-10-17", "Statement": [
-                stmt(["s3:GetObject", "s3:PutObject"], claims_obj("a2i/*")),
-                stmt("s3:ListBucket", gatt("ClaimsBucket", "Arn")), KMS_USE]}}],
-            "Tags": TAGS}},
+        # Human review: Cognito sign-in and the review page ---------------------------------------
+        "ReviewUserPool": {"Type": "AWS::Cognito::UserPool", "Properties": {
+            "UserPoolName": sub("${AWS::StackName}-reviewers"),
+            "UsernameAttributes": ["email"], "AutoVerifiedAttributes": ["email"],
+            "AdminCreateUserConfig": {"AllowAdminCreateUserOnly": True, "InviteMessageTemplate": {
+                "EmailSubject": "Claims review page: your sign-in",
+                "EmailMessage": "You are a reviewer for the claims v2 lab. Username: {username}. Temporary password: {####}"}},
+            "Policies": {"PasswordPolicy": {"MinimumLength": 12, "RequireLowercase": True, "RequireUppercase": True,
+                                            "RequireNumbers": True, "RequireSymbols": False,
+                                            "TemporaryPasswordValidityDays": 3}},
+            "AccountRecoverySetting": {"RecoveryMechanisms": [{"Name": "verified_email", "Priority": 1}]},
+            "UserPoolTags": {"Project": ref("ProjectTag")}}},
+        "ReviewDomain": {"Type": "AWS::Cognito::UserPoolDomain", "Properties": {
+            "UserPoolId": ref("ReviewUserPool"), "Domain": sub("claims-review-${AWS::AccountId}"),
+            "ManagedLoginVersion": 1}},
+        "ReviewGroup": {"Type": "AWS::Cognito::UserPoolGroup", "Properties": {
+            "UserPoolId": ref("ReviewUserPool"), "GroupName": "claims-reviewers",
+            "Description": "Users who may decide claims on the review page"}},
+        "ReviewAppClient": {"Type": "AWS::Cognito::UserPoolClient", "Properties": {
+            "UserPoolId": ref("ReviewUserPool"), "ClientName": "claims-review-page", "GenerateSecret": True,
+            "AllowedOAuthFlows": ["code"], "AllowedOAuthScopes": ["openid", "email", "aws.cognito.signin.user.admin"],
+            "AllowedOAuthFlowsUserPoolClient": True, "SupportedIdentityProviders": ["COGNITO"],
+            "CallbackURLs": [sub("${ReviewPageUrl.FunctionUrl}callback")],
+            "LogoutURLs": [gatt("ReviewPageUrl", "FunctionUrl")],
+            "ExplicitAuthFlows": ["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"],
+            "AccessTokenValidity": 60, "IdTokenValidity": 60, "TokenValidityUnits": {
+                "AccessToken": "minutes", "IdToken": "minutes"},
+            "PreventUserExistenceErrors": "ENABLED"}},
+        "Reviewer": {"Type": "AWS::Cognito::UserPoolUser", "Properties": {
+            "UserPoolId": ref("ReviewUserPool"), "Username": ref("ReviewerEmail"),
+            "DesiredDeliveryMediums": ["EMAIL"],
+            "UserAttributes": [{"Name": "email", "Value": ref("ReviewerEmail")},
+                               {"Name": "email_verified", "Value": "true"}]}},
+        "ReviewerInGroup": {"Type": "AWS::Cognito::UserPoolUserToGroupAttachment", "Properties": {
+            "UserPoolId": ref("ReviewUserPool"), "GroupName": ref("ReviewGroup"), "Username": ref("Reviewer")}},
+        "ReviewPageUrl": {"Type": "AWS::Lambda::Url", "Properties": {
+            "TargetFunctionArn": gatt("ReviewPageFunction", "Arn"), "AuthType": "NONE"}},
+        "ReviewPageUrlPermission": {"Type": "AWS::Lambda::Permission", "Properties": {
+            "FunctionName": ref("ReviewPageFunction"), "Action": "lambda:InvokeFunctionUrl",
+            "Principal": "*", "FunctionUrlAuthType": "NONE"}},
+        "ReviewPageInvokePermission": {"Type": "AWS::Lambda::Permission", "Properties": {
+            "FunctionName": ref("ReviewPageFunction"), "Action": "lambda:InvokeFunction",
+            "Principal": "*", "InvokedViaFunctionUrl": True}},
     }
     resources.update(prompt("Extraction", "extraction.txt", []))
     resources.update(prompt("Supervisor", "supervisor.txt", []))
@@ -428,11 +459,18 @@ def build() -> dict:
     sys.path.insert(0, str(V2.parent))
     from claims_v2.pii import GUARDRAIL_REGEXES
     resources["IntakeGuardrail"]["Properties"]["SensitiveInformationPolicyConfig"]["RegexesConfig"] = [
-        {"Name": name, "Pattern": pattern, "Action": "ANONYMIZE"} for name, pattern in GUARDRAIL_REGEXES.items()]
+        {"Name": name, "Pattern": pattern, "Action": "ANONYMIZE", "InputAction": "ANONYMIZE", "InputEnabled": True}
+        for name, pattern in GUARDRAIL_REGEXES.items()]
+
+    # A GuardrailVersion is only published when the resource changes, so tie its description to
+    # the guardrail's configuration: any policy change then publishes a new version.
+    for g in ("IntakeGuardrail", "GroundingGuardrail"):
+        digest = hashlib.sha256(json.dumps(resources[g]["Properties"], sort_keys=True).encode()).hexdigest()[:12]
+        resources[f"{g}Version"]["Properties"]["Description"] += f", config sha256 {digest}"
 
     return {
         "AWSTemplateFormatVersion": "2010-09-09",
-        "Description": "Insurance claims v2 lab: Step Functions, AgentCore agents, Guardrails, Knowledge Base on S3 Vectors, Amazon A2I human review, decision ledger. Tag Project=claims-poc.",
+        "Description": "Insurance claims v2 lab: Step Functions, AgentCore agents, Guardrails, Knowledge Base on S3 Vectors, human review page with Cognito sign-in, decision ledger. Tag Project=claims-poc.",
         "Parameters": {
             "ProjectTag": {"Type": "String", "Default": "claims-poc"},
             "ArtifactBucket": {"Type": "String", "Description": "Bucket that holds the Lambda and agent code zips"},
@@ -447,7 +485,7 @@ def build() -> dict:
             "PayoutThresholds": {"Type": "String", "Default": '{"ZAR": 150000, "USD": 10000}'},
             "SampleRate": {"Type": "String", "Default": "0.2",
                            "Description": "Share of auto-decided claims also sent for quality review"},
-            "FlowDefinitionParameterName": {"Type": "String", "Default": "/claims-poc-v2/flow-definition-arn"},
+            "ReviewerEmail": {"Type": "String", "Description": "The reviewer's email address. Cognito sends the sign-in invitation here."},
         },
         "Resources": resources,
         "Outputs": {
@@ -460,7 +498,7 @@ def build() -> dict:
             "KnowledgeBaseId": {"Value": ref("KnowledgeBase")},
             "DataSourceId": {"Value": gatt("PolicyDataSource", "DataSourceId")},
             "AgentRuntimeArn": {"Value": gatt("AgentRuntime", "AgentRuntimeArn")},
-            "A2IRoleArn": {"Value": gatt("A2IRole", "Arn")},
+            "ReviewPageUrl": {"Value": gatt("ReviewPageUrl", "FunctionUrl")},
             "DataKeyArn": {"Value": gatt("DataKey", "Arn")},
             "NotifyTopicArn": {"Value": ref("NotifyTopic")},
             "ExtractionPromptVersionArn": {"Value": gatt("ExtractionPromptVersion", "Arn")},

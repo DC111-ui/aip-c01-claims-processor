@@ -1,0 +1,12 @@
+Claim - power surge, 16/11/2026 - POL-760827
+
+On 16/11/2026 a storm knocked the power out in Rynfield. When it was restored the washing machine and the TV died. Both were plugged into multiplug extension leads (the strips with several sockets) which I thought were surge protectors. Photos of the strips attached.
+
+Electrician's report (Mr Sibiya, 18/11/2026): "Surge on restoration damaged the washing machine control board and the TV mainboard. Both were plugged into ordinary multiplug extension leads. These have no surge protection (no surge protection rating or circuit)."
+
+Claim:
+ Washing machine control board           R3 200,00
+ TV mainboard                            R4 700,00
+ Total                                   R7 900,00
+
+Zanele Ndlovu, cell 082 555 0173

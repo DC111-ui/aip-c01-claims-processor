@@ -5,6 +5,7 @@ No AWS calls: S3, DynamoDB, Bedrock and AgentCore are replaced with small fakes.
 
 import io
 import json
+import urllib.parse
 import os
 import sys
 import unittest
@@ -74,8 +75,13 @@ class FakeTable:
         item = self.items.get((Key["pk"], Key["sk"]))
         return {"Item": item} if item else {}
 
-    def delete_item(self, Key):
-        self.items.pop((Key["pk"], Key["sk"]), None)
+    def delete_item(self, Key, ReturnValues=None):
+        old = self.items.pop((Key["pk"], Key["sk"]), None)
+        return {"Attributes": old} if old and ReturnValues == "ALL_OLD" else {}
+
+    def scan(self, FilterExpression, ExpressionAttributeValues, **_):
+        prefix, sk = ExpressionAttributeValues[":p"], ExpressionAttributeValues[":t"]
+        return {"Items": [dict(v) for (p, k), v in self.items.items() if p.startswith(prefix) and k == sk]}
 
     def query(self, KeyConditionExpression, ExpressionAttributeValues, **_):
         pk = ExpressionAttributeValues[":pk"]
@@ -286,9 +292,11 @@ class StoreTests(unittest.TestCase):
         st.record(ref, "extracted", score=0.25, artifact=obj["key"])
         hist = st.history(ref)
         self.assertEqual(hist[0]["score"], 0.25)
-        st.put_token("loop-1", "tok", ref)
-        self.assertEqual(st.take_token("loop-1")["task_token"], "tok")
-        self.assertIsNone(st.take_token("loop-1"))
+        st.put_token("rv-1", "tok", ref, "runs/r1/c1/review_input.json")
+        self.assertEqual([i["review_id"] for i in st.pending_reviews()], ["rv-1"])
+        self.assertEqual(st.take_token("rv-1")["task_token"], "tok")
+        self.assertIsNone(st.take_token("rv-1"))
+        self.assertEqual(st.pending_reviews(), [])
 
 
 # Handlers ------------------------------------------------------------------------------------------
@@ -301,7 +309,7 @@ ENV = {"LEDGER_TABLE": "t", "CLAIMS_BUCKET": "claims", "POLICY_BUCKET": "policie
        "GROUNDING_GUARDRAIL_ID": "g2", "GROUNDING_GUARDRAIL_VERSION": "1",
        "AGENT_RUNTIME_ARN": "arn:rt", "EXTRACT_MODEL": "m", "SUPERVISOR_MODEL": "m", "SPECIALIST_MODEL": "m",
        "KB_ID": "kb", "AUDIT_BUCKET": "audit", "NOTIFY_TOPIC_ARN": "", "SAMPLE_RATE": "0",
-       "PAYOUT_THRESHOLDS": '{"ZAR": 150000, "USD": 10000}', "FLOW_DEFINITION_PARAM": "/p"}
+       "PAYOUT_THRESHOLDS": '{"ZAR": 150000, "USD": 10000}'}
 
 
 class FakeBedrock:
@@ -430,24 +438,55 @@ class HandlerFlowTests(unittest.TestCase):
         self.assertEqual(state["route"]["reason_codes"][0], "model_call_failed")
         self.assertTrue(state["route"]["needs_review"])
 
-    def test_review_resume_and_finalize(self):
+    def test_review_page_decision_resumes_and_finalizes(self):
+        import review_page as rp
         h = self.h
         state = self.run_to_route("claims/claim-s3-motor-speed.txt", self.agent_s3)
-        sfn, a2i, ssm = mock.Mock(), mock.Mock(), mock.Mock()
-        ssm.get_parameter.return_value = {"Parameter": {"Value": "arn:flow"}}
-        h._clients.update({"stepfunctions": sfn, "sagemaker-a2i-runtime": a2i, "ssm": ssm, "sns": mock.Mock()})
-        loop = h.review_start({"state": state, "token": "TOKEN"})["human_loop"]
-        self.assertRegex(loop, r"^[a-z0-9-]{1,63}$")
-        sent = json.loads(a2i.start_human_loop.call_args.kwargs["HumanLoopInput"]["InputContent"])
-        self.assertEqual(sent["verdict"], "LIKELY NOT COVERED")
-        self.s3.put_object(Bucket="claims", Key="a2i/out.json", Body=json.dumps({"humanAnswers": [{
-            "answerContent": {"decision": "decline", "reason": "Tracker shows 118 km/h in an 80 zone, 5.2(c)(ii)."},
-            "workerId": "w1", "submissionTime": "2026-12-31T10:00:00Z",
-            "workerMetadata": {"identityData": {"sub": "abc", "identityProviderType": "Cognito"}}}]}))
-        h.review_resume({"detail": {"humanLoopName": loop, "humanLoopStatus": "Completed",
-                                    "humanLoopOutput": {"outputS3Uri": "s3://claims/a2i/out.json"}}})
+        sfn = mock.Mock()
+        h._clients.update({"stepfunctions": sfn, "sns": mock.Mock()})
+        rid = h.review_start({"state": state, "token": "TOKEN"})["review_id"]
+        self.assertRegex(rid, r"^[a-z0-9-]{1,63}$")
+
+        idp = mock.Mock()
+        idp.get_user.return_value = {"Username": "u-1", "UserAttributes": [{"Name": "sub", "Value": "abc"}]}
+        idp.admin_list_groups_for_user.return_value = {"Groups": [{"GroupName": "claims-reviewers"}]}
+        rp._cache.clear(); rp._users.clear()
+        rp._cache.update({"s3": self.s3, "stepfunctions": sfn, "cognito-idp": idp,
+                          "store": RunStore(self.s3, self.table, "claims")})
+        env = {"USER_POOL_ID": "pool", "REVIEW_GROUP": "claims-reviewers", "APP_CLIENT_NAME": "c",
+               "COGNITO_DOMAIN": "https://d.auth.us-east-1.amazoncognito.com", "LEDGER_TABLE": "t", "CLAIMS_BUCKET": "claims"}
+
+        def event(method, path, query=None, body=None, origin="https://x.lambda-url.us-east-1.on.aws", session=True):
+            return {"requestContext": {"http": {"method": method}, "domainName": "x.lambda-url.us-east-1.on.aws"},
+                    "rawPath": path, "queryStringParameters": query, "body": body, "isBase64Encoded": False,
+                    "headers": {"origin": origin}, "cookies": ["rv_session=AT"] if session else []}
+
+        with mock.patch.dict(rp.ENV, env):
+            self.assertEqual(rp.handler(event("GET", "/", session=False))["headers"]["Location"], "/login")
+            listing = rp.handler(event("GET", "/"))["body"]
+            self.assertIn("claim-s3-motor-speed", listing)
+            detail = rp.handler(event("GET", "/review", {"id": rid}))["body"]
+            self.assertIn("LIKELY NOT COVERED", detail)
+            self.assertIn("118 km/h", detail)
+            self.assertNotIn("Thabo", detail)
+            form = urllib.parse.urlencode({"id": rid, "decision": "decline",
+                                           "reason": "Tracker shows 118 km/h in an 80 zone, 5.2(c)(ii)."})
+            self.assertEqual(rp.handler(event("POST", "/review", body=form, origin="https://evil.example"))["statusCode"], 403)
+            sfn.send_task_success.assert_not_called()
+            short = urllib.parse.urlencode({"id": rid, "decision": "decline", "reason": "no"})
+            rp.handler(event("POST", "/review", body=short))
+            sfn.send_task_success.assert_not_called()
+            self.assertIn("decision sent", rp.handler(event("POST", "/review", body=form))["body"])
+            self.assertIn("already decided", rp.handler(event("POST", "/review", body=form))["body"])
+            idp.admin_list_groups_for_user.return_value = {"Groups": []}
+            rp._users.clear()
+            self.assertEqual(rp.handler(event("GET", "/"))["statusCode"], 403)  # rejected session: no sign-in loop
+
+        sfn.send_task_success.assert_called_once()
+        self.assertEqual(sfn.send_task_success.call_args.kwargs["taskToken"], "TOKEN")
         result = json.loads(sfn.send_task_success.call_args.kwargs["output"])
         self.assertEqual(result["decision"], "decline")
+        self.assertEqual(result["reviewer"]["sub"], "abc")
         state["review"] = result
         final = h.finalize(state)
         self.assertEqual(final["decision"], "declined_by_reviewer")

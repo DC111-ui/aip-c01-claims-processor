@@ -1,0 +1,17 @@
+AUTO CLAIM FORM
+
+Claimant name: Maria Okafor
+Policy number: POL-100234
+Date of incident: 2026-03-19
+Vehicle: 2021 Toyota Corolla
+Total amount claimed: $2,615.00
+
+Phone: (555) 555-0101
+Email: maria.okafor@example.com
+
+Description of incident:
+I was waiting to turn left at Maple Road and Oak Street when a pickup hit the rear of my car.
+The bumper cover and trunk lid were crushed. The pickup driver gave me his insurance details.
+
+Police report number: CPD-2026-040117
+Repair estimate attached from Eastside Collision: $2,615.00

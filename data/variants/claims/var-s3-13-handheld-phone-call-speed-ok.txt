@@ -1,0 +1,27 @@
+MOTOR CLAIM FORM
+
+Name: Thabo Molefe
+Policy number: POL-730441
+Vehicle: 2020 VW Polo Vivo, DX 77 LM GP
+Date of accident: 15 October 2026
+Time: about 18:20
+Place: M1 northbound at the Grayston off-ramp, Sandton
+
+Describe what happened:
+I was holding my phone to my ear on a call with my brother when the traffic ahead stopped. I braked late and hit the vehicle in front and then the barrier. I was not hurt.
+SAPS case: CAS 214/10/2026 Centurion
+
+Attached: repairer's quote, photos, SAPS case number letter, tracker incident report.
+
+Amounts:
+  Panel, structural and suspension repairs    R52,700.00
+  Airbags and seat belt pretensioners         R9,800.00
+  Towing                                      R3,600.00
+  TOTAL CLAIMED                               R66,100.00
+
+Cell: 082 555 0033      Email: thabo.molefe@example.com
+
+--- Tracker incident report (extract, attached by claimant) ---
+Event: impact detected 18:20:12
+Speed at 18:20:09: 71 km/h
+Road segment speed limit (map data): 80 km/h

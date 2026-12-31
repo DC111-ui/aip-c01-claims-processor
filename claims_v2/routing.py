@@ -62,7 +62,9 @@ def decide(*, claim_id: str, verdict: str | None, prompt_attack: bool = False,
     def add(code: str, detail: str) -> None:
         reasons.append({"code": code, "detail": detail})
 
-    if model_failure:
+    if model_failure and model_failure.startswith("ExtractionIncomplete"):
+        add("extraction_incomplete", model_failure)
+    elif model_failure:
         add("model_call_failed", model_failure)
     if verdict == "LIKELY NOT COVERED":
         add("decline_needs_human", "Declines are decided by a person (POPIA s71)")

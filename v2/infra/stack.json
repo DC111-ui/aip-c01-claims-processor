@@ -1,6 +1,6 @@
 {
   "AWSTemplateFormatVersion": "2010-09-09",
-  "Description": "Insurance claims v2 lab: Step Functions, AgentCore agents, Guardrails, Knowledge Base on S3 Vectors, Amazon A2I human review, decision ledger. Tag Project=claims-poc.",
+  "Description": "Insurance claims v2 lab: Step Functions, AgentCore agents, Guardrails, Knowledge Base on S3 Vectors, human review page with Cognito sign-in, decision ledger. Tag Project=claims-poc.",
   "Parameters": {
     "ProjectTag": {
       "Type": "String",
@@ -50,9 +50,9 @@
       "Default": "0.2",
       "Description": "Share of auto-decided claims also sent for quality review"
     },
-    "FlowDefinitionParameterName": {
+    "ReviewerEmail": {
       "Type": "String",
-      "Default": "/claims-poc-v2/flow-definition-arn"
+      "Description": "The reviewer's email address. Cognito sends the sign-in invitation here."
     }
   },
   "Resources": {
@@ -608,52 +608,74 @@
           "PiiEntitiesConfig": [
             {
               "Type": "NAME",
-              "Action": "ANONYMIZE"
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Type": "EMAIL",
-              "Action": "ANONYMIZE"
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Type": "PHONE",
-              "Action": "ANONYMIZE"
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Type": "ADDRESS",
-              "Action": "ANONYMIZE"
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Type": "CREDIT_DEBIT_CARD_NUMBER",
-              "Action": "ANONYMIZE"
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Type": "US_SOCIAL_SECURITY_NUMBER",
-              "Action": "ANONYMIZE"
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Type": "US_BANK_ACCOUNT_NUMBER",
-              "Action": "ANONYMIZE"
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Type": "INTERNATIONAL_BANK_ACCOUNT_NUMBER",
-              "Action": "ANONYMIZE"
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             }
           ],
           "RegexesConfig": [
             {
               "Name": "SA_ID_NUMBER",
-              "Pattern": "(?<!\\d)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{4}[01][89]\\d(?!\\d)",
-              "Action": "ANONYMIZE"
+              "Pattern": "\\b\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\d{4}[01][89]\\d\\b",
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Name": "SA_CELL_NUMBER",
-              "Pattern": "(?:\\+27[ -]?|(?<!\\d)0)[6-8]\\d[ -]?\\d{3}[ -]?\\d{4}(?!\\d)",
-              "Action": "ANONYMIZE"
+              "Pattern": "(\\+27[ -]?|\\b0)[6-8]\\d[ -]?\\d{3}[ -]?\\d{4}\\b",
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             },
             {
               "Name": "SA_BANK_ACCOUNT",
-              "Pattern": "(?i)\\b(?:acc(?:ount)?|a/c)\\.?\\s*(?:no\\.?|number)?\\s*:?\\s*\\d{9,11}(?!\\d)",
-              "Action": "ANONYMIZE"
+              "Pattern": "\\b([Aa][Cc][Cc]([Oo][Uu][Nn][Tt])?|[Aa]/[Cc])\\.?\\s*([Nn][Oo]\\.?|[Nn][Uu][Mm][Bb][Ee][Rr])?\\s*:?\\s*\\d{9,11}\\b",
+              "Action": "ANONYMIZE",
+              "InputAction": "ANONYMIZE",
+              "InputEnabled": true
             }
           ]
         },
@@ -687,7 +709,7 @@
             "GuardrailId"
           ]
         },
-        "Description": "v2 intake policy"
+        "Description": "v2 intake policy, config sha256 fa15228d0d6d"
       }
     },
     "GroundingGuardrail": {
@@ -738,7 +760,7 @@
             "GuardrailId"
           ]
         },
-        "Description": "v2 grounding policy"
+        "Description": "v2 grounding policy, config sha256 f8a62f2e64db"
       }
     },
     "VectorBucket": {
@@ -1264,7 +1286,7 @@
             "Arn"
           ]
         },
-        "DefinitionString": "{\n  \"Comment\": \"Insurance claims v2: PII masking, extraction agent, rules, specialist agents, citation and grounding checks, routing, human review with Amazon A2I, decision ledger. States pass S3 keys, not documents.\",\n  \"StartAt\": \"ReadEvent\",\n  \"States\": {\n    \"ReadEvent\": {\n      \"Type\": \"Pass\",\n      \"Comment\": \"S3 Object Created event from EventBridge\",\n      \"Parameters\": {\n        \"key.$\": \"$.detail.object.key\"\n      },\n      \"ResultPath\": \"$\",\n      \"Next\": \"Prepare\"\n    },\n    \"Prepare\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${PrepareFunctionArn}\",\n      \"ResultPath\": \"$.claim\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 2,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 3,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"Screen\",\n      \"Comment\": \"Reads run options, lists attachments, records the raw hashes\"\n    },\n    \"Screen\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${ScreenFunctionArn}\",\n      \"ResultPath\": \"$.screen\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 2,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 3,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"Extract\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"ApplyGuardrail: PII masking with SA regexes, prompt-attack filter in detect mode\"\n    },\n    \"Extract\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${ExtractFunctionArn}\",\n      \"ResultPath\": \"$.extract\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"ModelThrottled\",\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 5,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 4,\n          \"MaxDelaySeconds\": 60,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"Rules\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"Extraction agent on AgentCore: fields and decisive-fact slots, quotes verified in code\"\n    },\n    \"Rules\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${RulesFunctionArn}\",\n      \"ResultPath\": \"$.rules\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 2,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 3,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"Assess\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"Deterministic checks against the wording in force on the date of loss (v1.1 rules)\"\n    },\n    \"Assess\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${AssessFunctionArn}\",\n      \"ResultPath\": \"$.assess\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"ModelThrottled\",\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 5,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 4,\n          \"MaxDelaySeconds\": 60,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"Check\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"Supervisor agent routes to a motor, household or general specialist with read-only tools\"\n    },\n    \"Check\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${CheckFunctionArn}\",\n      \"ResultPath\": \"$.check\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 2,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 3,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"Route\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"Citation check (v1.1), verdict guard, contextual grounding check in detect mode\"\n    },\n    \"Route\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${RouteFunctionArn}\",\n      \"ResultPath\": \"$.route\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 2,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 3,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"NeedsReview\",\n      \"Comment\": \"Computes the reasons a human must decide; empty means the claim can be decided without review\"\n    },\n    \"NeedsReview\": {\n      \"Type\": \"Choice\",\n      \"Choices\": [\n        {\n          \"Variable\": \"$.route.needs_review\",\n          \"BooleanEquals\": false,\n          \"Next\": \"Finalize\"\n        },\n        {\n          \"Variable\": \"$.claim.mode\",\n          \"StringEquals\": \"gate\",\n          \"Next\": \"Finalize\"\n        }\n      ],\n      \"Default\": \"HumanReview\"\n    },\n    \"HumanReview\": {\n      \"Type\": \"Task\",\n      \"Comment\": \"Starts an A2I human loop and waits for the reviewer (task token, up to 7 days)\",\n      \"Resource\": \"arn:aws:states:::lambda:invoke.waitForTaskToken\",\n      \"Parameters\": {\n        \"FunctionName\": \"${ReviewStartFunctionArn}\",\n        \"Payload\": {\n          \"token.$\": \"$$.Task.Token\",\n          \"state.$\": \"$\"\n        }\n      },\n      \"TimeoutSeconds\": 604800,\n      \"ResultPath\": \"$.review\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 2,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 3,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.review\",\n          \"Next\": \"Finalize\"\n        }\n      ],\n      \"Next\": \"Finalize\"\n    },\n    \"Finalize\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${FinalizeFunctionArn}\",\n      \"ResultPath\": \"$.decision\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 2,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 3,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Comment\": \"Decision item in the ledger, audit export with Object Lock, masked notification\",\n      \"End\": true\n    }\n  }\n}\n",
+        "DefinitionString": "{\n  \"Comment\": \"Insurance claims v2: PII masking, extraction agent, rules, specialist agents, citation and grounding checks, routing, human review with Amazon A2I, decision ledger. States pass S3 keys, not documents.\",\n  \"StartAt\": \"ReadEvent\",\n  \"States\": {\n    \"ReadEvent\": {\n      \"Type\": \"Pass\",\n      \"Comment\": \"S3 Object Created event from EventBridge\",\n      \"Parameters\": {\n        \"key.$\": \"$.detail.object.key\"\n      },\n      \"ResultPath\": \"$\",\n      \"Next\": \"Prepare\"\n    },\n    \"Prepare\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${PrepareFunctionArn}\",\n      \"ResultPath\": \"$.claim\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 15,\n          \"JitterStrategy\": \"FULL\",\n          \"MaxDelaySeconds\": 60\n        }\n      ],\n      \"Next\": \"Screen\",\n      \"Comment\": \"Reads run options, lists attachments, records the raw hashes. No Catch: nothing is recorded yet, so a longer retry budget (about 9 minutes) covers account concurrency limits instead\"\n    },\n    \"Screen\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${ScreenFunctionArn}\",\n      \"ResultPath\": \"$.screen\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 8,\n          \"JitterStrategy\": \"FULL\",\n          \"MaxDelaySeconds\": 60\n        }\n      ],\n      \"Next\": \"Extract\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"ApplyGuardrail: PII masking with SA regexes, prompt-attack filter in detect mode\"\n    },\n    \"Extract\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${ExtractFunctionArn}\",\n      \"ResultPath\": \"$.extract\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"ModelThrottled\",\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 8,\n          \"MaxDelaySeconds\": 60,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"Rules\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"Extraction agent on AgentCore: fields and decisive-fact slots, quotes verified in code\"\n    },\n    \"Rules\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${RulesFunctionArn}\",\n      \"ResultPath\": \"$.rules\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 8,\n          \"JitterStrategy\": \"FULL\",\n          \"MaxDelaySeconds\": 60\n        }\n      ],\n      \"Next\": \"Assess\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"Deterministic checks against the wording in force on the date of loss (v1.1 rules)\"\n    },\n    \"Assess\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${AssessFunctionArn}\",\n      \"ResultPath\": \"$.assess\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"ModelThrottled\",\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 8,\n          \"MaxDelaySeconds\": 60,\n          \"JitterStrategy\": \"FULL\"\n        }\n      ],\n      \"Next\": \"Check\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"Supervisor agent routes to a motor, household or general specialist with read-only tools\"\n    },\n    \"Check\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${CheckFunctionArn}\",\n      \"ResultPath\": \"$.check\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 8,\n          \"JitterStrategy\": \"FULL\",\n          \"MaxDelaySeconds\": 60\n        }\n      ],\n      \"Next\": \"Route\",\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.failure\",\n          \"Next\": \"Route\"\n        }\n      ],\n      \"Comment\": \"Citation check (v1.1), verdict guard, contextual grounding check in detect mode\"\n    },\n    \"Route\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${RouteFunctionArn}\",\n      \"ResultPath\": \"$.route\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 8,\n          \"JitterStrategy\": \"FULL\",\n          \"MaxDelaySeconds\": 60\n        }\n      ],\n      \"Next\": \"NeedsReview\",\n      \"Comment\": \"Computes the reasons a human must decide; empty means the claim can be decided without review\"\n    },\n    \"NeedsReview\": {\n      \"Type\": \"Choice\",\n      \"Choices\": [\n        {\n          \"Variable\": \"$.route.needs_review\",\n          \"BooleanEquals\": false,\n          \"Next\": \"Finalize\"\n        },\n        {\n          \"Variable\": \"$.claim.mode\",\n          \"StringEquals\": \"gate\",\n          \"Next\": \"Finalize\"\n        }\n      ],\n      \"Default\": \"HumanReview\"\n    },\n    \"HumanReview\": {\n      \"Type\": \"Task\",\n      \"Comment\": \"Starts an A2I human loop and waits for the reviewer (task token, up to 7 days)\",\n      \"Resource\": \"arn:aws:states:::lambda:invoke.waitForTaskToken\",\n      \"Parameters\": {\n        \"FunctionName\": \"${ReviewStartFunctionArn}\",\n        \"Payload\": {\n          \"token.$\": \"$$.Task.Token\",\n          \"state.$\": \"$\"\n        }\n      },\n      \"TimeoutSeconds\": 604800,\n      \"ResultPath\": \"$.review\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 8,\n          \"JitterStrategy\": \"FULL\",\n          \"MaxDelaySeconds\": 60\n        }\n      ],\n      \"Catch\": [\n        {\n          \"ErrorEquals\": [\n            \"States.ALL\"\n          ],\n          \"ResultPath\": \"$.review\",\n          \"Next\": \"Finalize\"\n        }\n      ],\n      \"Next\": \"Finalize\"\n    },\n    \"Finalize\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"${FinalizeFunctionArn}\",\n      \"ResultPath\": \"$.decision\",\n      \"Retry\": [\n        {\n          \"ErrorEquals\": [\n            \"Lambda.TooManyRequestsException\",\n            \"Lambda.ServiceException\",\n            \"Lambda.SdkClientException\",\n            \"Lambda.AWSLambdaException\"\n          ],\n          \"IntervalSeconds\": 3,\n          \"BackoffRate\": 2.0,\n          \"MaxAttempts\": 8,\n          \"JitterStrategy\": \"FULL\",\n          \"MaxDelaySeconds\": 60\n        }\n      ],\n      \"Comment\": \"Decision item in the ledger, audit export with Object Lock, masked notification\",\n      \"End\": true\n    }\n  }\n}\n",
         "DefinitionSubstitutions": {
           "PrepareFunctionArn": {
             "Fn::GetAtt": [
@@ -1424,56 +1446,6 @@
         ]
       }
     },
-    "ReviewStatusRule": {
-      "Type": "AWS::Events::Rule",
-      "Properties": {
-        "Description": "A2I human loop status changes resume the waiting execution",
-        "EventPattern": {
-          "source": [
-            "aws.sagemaker"
-          ],
-          "detail-type": [
-            "SageMaker A2I HumanLoop Status Change"
-          ],
-          "detail": {
-            "flowDefinitionArn": [
-              {
-                "prefix": {
-                  "Fn::Sub": "arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:flow-definition/${AWS::StackName}-"
-                }
-              }
-            ]
-          }
-        },
-        "Targets": [
-          {
-            "Id": "resume",
-            "Arn": {
-              "Fn::GetAtt": [
-                "ReviewResumeFunction",
-                "Arn"
-              ]
-            }
-          }
-        ]
-      }
-    },
-    "ReviewResumePermission": {
-      "Type": "AWS::Lambda::Permission",
-      "Properties": {
-        "FunctionName": {
-          "Ref": "ReviewResumeFunction"
-        },
-        "Action": "lambda:InvokeFunction",
-        "Principal": "events.amazonaws.com",
-        "SourceArn": {
-          "Fn::GetAtt": [
-            "ReviewStatusRule",
-            "Arn"
-          ]
-        }
-      }
-    },
     "NotifyTopic": {
       "Type": "AWS::SNS::Topic",
       "Properties": {
@@ -1491,79 +1463,190 @@
         ]
       }
     },
-    "A2IRole": {
-      "Type": "AWS::IAM::Role",
+    "ReviewUserPool": {
+      "Type": "AWS::Cognito::UserPool",
       "Properties": {
-        "AssumeRolePolicyDocument": {
-          "Version": "2012-10-17",
-          "Statement": [
+        "UserPoolName": {
+          "Fn::Sub": "${AWS::StackName}-reviewers"
+        },
+        "UsernameAttributes": [
+          "email"
+        ],
+        "AutoVerifiedAttributes": [
+          "email"
+        ],
+        "AdminCreateUserConfig": {
+          "AllowAdminCreateUserOnly": true,
+          "InviteMessageTemplate": {
+            "EmailSubject": "Claims review page: your sign-in",
+            "EmailMessage": "You are a reviewer for the claims v2 lab. Username: {username}. Temporary password: {####}"
+          }
+        },
+        "Policies": {
+          "PasswordPolicy": {
+            "MinimumLength": 12,
+            "RequireLowercase": true,
+            "RequireUppercase": true,
+            "RequireNumbers": true,
+            "RequireSymbols": false,
+            "TemporaryPasswordValidityDays": 3
+          }
+        },
+        "AccountRecoverySetting": {
+          "RecoveryMechanisms": [
             {
-              "Effect": "Allow",
-              "Principal": {
-                "Service": "sagemaker.amazonaws.com"
-              },
-              "Action": "sts:AssumeRole",
-              "Condition": {
-                "StringEquals": {
-                  "aws:SourceAccount": {
-                    "Ref": "AWS::AccountId"
-                  }
-                }
-              }
+              "Name": "verified_email",
+              "Priority": 1
             }
           ]
         },
-        "Policies": [
+        "UserPoolTags": {
+          "Project": {
+            "Ref": "ProjectTag"
+          }
+        }
+      }
+    },
+    "ReviewDomain": {
+      "Type": "AWS::Cognito::UserPoolDomain",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "ReviewUserPool"
+        },
+        "Domain": {
+          "Fn::Sub": "claims-review-${AWS::AccountId}"
+        },
+        "ManagedLoginVersion": 1
+      }
+    },
+    "ReviewGroup": {
+      "Type": "AWS::Cognito::UserPoolGroup",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "ReviewUserPool"
+        },
+        "GroupName": "claims-reviewers",
+        "Description": "Users who may decide claims on the review page"
+      }
+    },
+    "ReviewAppClient": {
+      "Type": "AWS::Cognito::UserPoolClient",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "ReviewUserPool"
+        },
+        "ClientName": "claims-review-page",
+        "GenerateSecret": true,
+        "AllowedOAuthFlows": [
+          "code"
+        ],
+        "AllowedOAuthScopes": [
+          "openid",
+          "email",
+          "aws.cognito.signin.user.admin"
+        ],
+        "AllowedOAuthFlowsUserPoolClient": true,
+        "SupportedIdentityProviders": [
+          "COGNITO"
+        ],
+        "CallbackURLs": [
           {
-            "PolicyName": "a2i",
-            "PolicyDocument": {
-              "Version": "2012-10-17",
-              "Statement": [
-                {
-                  "Effect": "Allow",
-                  "Action": [
-                    "s3:GetObject",
-                    "s3:PutObject"
-                  ],
-                  "Resource": {
-                    "Fn::Sub": "${ClaimsBucket.Arn}/a2i/*"
-                  }
-                },
-                {
-                  "Effect": "Allow",
-                  "Action": "s3:ListBucket",
-                  "Resource": {
-                    "Fn::GetAtt": [
-                      "ClaimsBucket",
-                      "Arn"
-                    ]
-                  }
-                },
-                {
-                  "Effect": "Allow",
-                  "Action": [
-                    "kms:Decrypt",
-                    "kms:GenerateDataKey"
-                  ],
-                  "Resource": {
-                    "Fn::GetAtt": [
-                      "DataKey",
-                      "Arn"
-                    ]
-                  }
-                }
-              ]
-            }
+            "Fn::Sub": "${ReviewPageUrl.FunctionUrl}callback"
           }
         ],
-        "Tags": [
+        "LogoutURLs": [
           {
-            "Key": "Project",
+            "Fn::GetAtt": [
+              "ReviewPageUrl",
+              "FunctionUrl"
+            ]
+          }
+        ],
+        "ExplicitAuthFlows": [
+          "ALLOW_USER_SRP_AUTH",
+          "ALLOW_REFRESH_TOKEN_AUTH"
+        ],
+        "AccessTokenValidity": 60,
+        "IdTokenValidity": 60,
+        "TokenValidityUnits": {
+          "AccessToken": "minutes",
+          "IdToken": "minutes"
+        },
+        "PreventUserExistenceErrors": "ENABLED"
+      }
+    },
+    "Reviewer": {
+      "Type": "AWS::Cognito::UserPoolUser",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "ReviewUserPool"
+        },
+        "Username": {
+          "Ref": "ReviewerEmail"
+        },
+        "DesiredDeliveryMediums": [
+          "EMAIL"
+        ],
+        "UserAttributes": [
+          {
+            "Name": "email",
             "Value": {
-              "Ref": "ProjectTag"
+              "Ref": "ReviewerEmail"
             }
+          },
+          {
+            "Name": "email_verified",
+            "Value": "true"
           }
         ]
+      }
+    },
+    "ReviewerInGroup": {
+      "Type": "AWS::Cognito::UserPoolUserToGroupAttachment",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "ReviewUserPool"
+        },
+        "GroupName": {
+          "Ref": "ReviewGroup"
+        },
+        "Username": {
+          "Ref": "Reviewer"
+        }
+      }
+    },
+    "ReviewPageUrl": {
+      "Type": "AWS::Lambda::Url",
+      "Properties": {
+        "TargetFunctionArn": {
+          "Fn::GetAtt": [
+            "ReviewPageFunction",
+            "Arn"
+          ]
+        },
+        "AuthType": "NONE"
+      }
+    },
+    "ReviewPageUrlPermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ReviewPageFunction"
+        },
+        "Action": "lambda:InvokeFunctionUrl",
+        "Principal": "*",
+        "FunctionUrlAuthType": "NONE"
+      }
+    },
+    "ReviewPageInvokePermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ReviewPageFunction"
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "*",
+        "InvokedViaFunctionUrl": true
       }
     },
     "ExtractionPrompt": {
@@ -3050,20 +3133,6 @@
                 },
                 {
                   "Effect": "Allow",
-                  "Action": "ssm:GetParameter",
-                  "Resource": {
-                    "Fn::Sub": "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${FlowDefinitionParameterName}"
-                  }
-                },
-                {
-                  "Effect": "Allow",
-                  "Action": "sagemaker:StartHumanLoop",
-                  "Resource": {
-                    "Fn::Sub": "arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:flow-definition/${AWS::StackName}-*"
-                  }
-                },
-                {
-                  "Effect": "Allow",
                   "Action": [
                     "dynamodb:PutItem"
                   ],
@@ -3137,9 +3206,6 @@
                 "IntakeGuardrailVersion",
                 "Version"
               ]
-            },
-            "FLOW_DEFINITION_PARAM": {
-              "Ref": "FlowDefinitionParameterName"
             }
           }
         },
@@ -3158,11 +3224,11 @@
         ]
       }
     },
-    "ReviewResumeLogGroup": {
+    "ReviewPageLogGroup": {
       "Type": "AWS::Logs::LogGroup",
       "Properties": {
         "LogGroupName": {
-          "Fn::Sub": "/aws/lambda/${AWS::StackName}-review_resume"
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-review_page"
         },
         "RetentionInDays": 7,
         "KmsKeyId": {
@@ -3181,7 +3247,7 @@
         ]
       }
     },
-    "ReviewResumeRole": {
+    "ReviewPageRole": {
       "Type": "AWS::IAM::Role",
       "Properties": {
         "AssumeRolePolicyDocument": {
@@ -3209,14 +3275,21 @@
                     "logs:PutLogEvents"
                   ],
                   "Resource": {
-                    "Fn::Sub": "${ReviewResumeLogGroup.Arn}"
+                    "Fn::Sub": "${ReviewPageLogGroup.Arn}"
                   }
                 },
                 {
                   "Effect": "Allow",
                   "Action": "s3:GetObject",
                   "Resource": {
-                    "Fn::Sub": "${ClaimsBucket.Arn}/a2i/*"
+                    "Fn::Sub": "${ClaimsBucket.Arn}/runs/*"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:PutObject",
+                  "Resource": {
+                    "Fn::Sub": "${ClaimsBucket.Arn}/runs/*"
                   }
                 },
                 {
@@ -3235,8 +3308,10 @@
                 {
                   "Effect": "Allow",
                   "Action": [
+                    "dynamodb:Scan",
                     "dynamodb:GetItem",
-                    "dynamodb:DeleteItem"
+                    "dynamodb:DeleteItem",
+                    "dynamodb:PutItem"
                   ],
                   "Resource": {
                     "Fn::GetAtt": [
@@ -3254,6 +3329,20 @@
                   "Resource": {
                     "Ref": "StateMachine"
                   }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "cognito-idp:ListUserPoolClients",
+                    "cognito-idp:DescribeUserPoolClient",
+                    "cognito-idp:AdminListGroupsForUser"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "ReviewUserPool",
+                      "Arn"
+                    ]
+                  }
                 }
               ]
             }
@@ -3269,19 +3358,19 @@
         ]
       }
     },
-    "ReviewResumeFunction": {
+    "ReviewPageFunction": {
       "Type": "AWS::Lambda::Function",
       "Properties": {
         "FunctionName": {
-          "Fn::Sub": "${AWS::StackName}-review_resume"
+          "Fn::Sub": "${AWS::StackName}-review_page"
         },
         "Runtime": "python3.13",
         "Architectures": [
           "arm64"
         ],
         "MemorySize": 512,
-        "Timeout": 60,
-        "Handler": "handlers.review_resume",
+        "Timeout": 30,
+        "Handler": "review_page.handler",
         "Code": {
           "S3Bucket": {
             "Ref": "ArtifactBucket"
@@ -3292,7 +3381,7 @@
         },
         "Role": {
           "Fn::GetAtt": [
-            "ReviewResumeRole",
+            "ReviewPageRole",
             "Arn"
           ]
         },
@@ -3306,12 +3395,22 @@
             },
             "POLICY_BUCKET": {
               "Ref": "PolicyBucket"
+            },
+            "USER_POOL_ID": {
+              "Ref": "ReviewUserPool"
+            },
+            "APP_CLIENT_NAME": "claims-review-page",
+            "COGNITO_DOMAIN": {
+              "Fn::Sub": "https://${ReviewDomain}.auth.${AWS::Region}.amazoncognito.com"
+            },
+            "REVIEW_GROUP": {
+              "Ref": "ReviewGroup"
             }
           }
         },
         "LoggingConfig": {
           "LogGroup": {
-            "Ref": "ReviewResumeLogGroup"
+            "Ref": "ReviewPageLogGroup"
           }
         },
         "Tags": [
@@ -3546,11 +3645,11 @@
         ]
       }
     },
-    "A2IRoleArn": {
+    "ReviewPageUrl": {
       "Value": {
         "Fn::GetAtt": [
-          "A2IRole",
-          "Arn"
+          "ReviewPageUrl",
+          "FunctionUrl"
         ]
       }
     },

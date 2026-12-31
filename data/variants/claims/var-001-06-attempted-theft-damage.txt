@@ -1,0 +1,16 @@
+AUTO CLAIM FORM
+
+Claimant name: Maria Okafor
+Policy number: POL-100234
+Date of incident: 2026-10-13
+Vehicle: 2021 Toyota Corolla
+Total amount claimed: $1,320.00
+
+Phone: (555) 555-0109
+Email: maria.okafor@example.com
+
+Description of incident:
+Overnight someone smashed the driver's window and tore the ignition cover off trying to steal the car. They did not get it started and left it. Nothing was taken from inside. I reported it to the police the same morning.
+
+Police report number: CPD-2026-155902
+Repair estimate attached from Northside Auto Body: $1,320.00

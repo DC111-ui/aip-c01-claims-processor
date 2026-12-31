@@ -112,8 +112,22 @@ def run_extract(req: dict[str, Any], clients: Clients | None = None) -> dict[str
     out: Extraction = result.structured_output
     usage: dict[str, dict[str, int]] = {}
     add_usage(usage, req["model_id"], usage_of(result))
+    retried = False
+    if all(getattr(out, f) is None for f in CORE_FIELDS):
+        # Seen with Haiku 4.5 after tool use: the slots are filled and every claim field is null.
+        # Ask once more in the same conversation; the documents are already in context.
+        retried = True
+        result = agent(RETRY_REQUEST, structured_output_model=Extraction)
+        out = result.structured_output
+        add_usage(usage, req["model_id"], usage_of(result))
     return {"extraction": out.model_dump(), "attachments_opened": opened, "usage": usage,
-            "model_id": req["model_id"], "prompt_arn": req["prompt_arn"]}
+            "model_id": req["model_id"], "prompt_arn": req["prompt_arn"], "extraction_retried": retried}
+
+
+CORE_FIELDS = ("claimant_name", "policy_number", "incident_date", "claim_amount", "incident_description")
+RETRY_REQUEST = ("Your answer left every claim field empty: claimant_name, policy_number, incident_date, "
+                 "claim_amount, currency and incident_description. Fill them from the claim form and attachments "
+                 "already shown, keep the slots, and answer again. Leave a field empty only if no document states it.")
 
 
 # Assessment ----------------------------------------------------------------------------------

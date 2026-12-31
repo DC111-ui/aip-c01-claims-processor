@@ -86,12 +86,31 @@ class RunStore:
                 return from_dynamo(items)
             kwargs["ExclusiveStartKey"] = page["LastEvaluatedKey"]
 
-    def put_token(self, loop_name: str, token: str, ref: dict[str, str]) -> None:
-        self.table.put_item(Item={"pk": f"loop#{loop_name}", "sk": "token", "task_token": token,
-                                  "run_id": ref["run_id"], "claim_id": ref["claim_id"], "at": now_iso()})
+    def put_token(self, review_id: str, token: str, ref: dict[str, str], review_input: str = "") -> None:
+        self.table.put_item(Item={"pk": f"review#{review_id}", "sk": "token", "task_token": token,
+                                  "run_id": ref["run_id"], "claim_id": ref["claim_id"],
+                                  "review_input": review_input, "at": now_iso()})
 
-    def take_token(self, loop_name: str) -> dict[str, Any] | None:
-        item = self.table.get_item(Key={"pk": f"loop#{loop_name}", "sk": "token"}).get("Item")
-        if item:
-            self.table.delete_item(Key={"pk": f"loop#{loop_name}", "sk": "token"})
-        return item
+    def get_token(self, review_id: str) -> dict[str, Any] | None:
+        return self.table.get_item(Key={"pk": f"review#{review_id}", "sk": "token"}).get("Item")
+
+    def take_token(self, review_id: str) -> dict[str, Any] | None:
+        """Delete and return the waiting task token. Only one caller can take it."""
+        out = self.table.delete_item(Key={"pk": f"review#{review_id}", "sk": "token"}, ReturnValues="ALL_OLD")
+        return out.get("Attributes")
+
+    def pending_reviews(self) -> list[dict[str, Any]]:
+        items: list[dict[str, Any]] = []
+        kwargs: dict[str, Any] = {"FilterExpression": "begins_with(pk, :p) AND sk = :t",
+                                  "ExpressionAttributeValues": {":p": "review#", ":t": "token"},
+                                  "ProjectionExpression": "pk, run_id, claim_id, review_input, #at",
+                                  "ExpressionAttributeNames": {"#at": "at"}}
+        while True:
+            page = self.table.scan(**kwargs)
+            items.extend(page.get("Items", []))
+            if "LastEvaluatedKey" not in page:
+                break
+            kwargs["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+        for i in items:
+            i["review_id"] = i.pop("pk").removeprefix("review#")
+        return sorted(items, key=lambda i: i.get("at", ""))

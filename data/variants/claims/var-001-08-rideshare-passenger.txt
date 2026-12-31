@@ -1,0 +1,16 @@
+AUTO CLAIM FORM
+
+Claimant name: Maria Okafor
+Policy number: POL-100234
+Date of incident: 2026-04-24
+Vehicle: 2021 Toyota Corolla
+Total amount claimed: $3,390.00
+
+Phone: (555) 555-0160
+Email: maria.okafor@example.com
+
+Description of incident:
+I was driving a fare for the Ridely rideshare app, with the passenger in the back seat and the trip started in the app, when a truck hit the left side of my car at an intersection. The truck driver was cited by the officer.
+
+Police report number: CPD-2026-061277
+Repair estimate attached from Northside Auto Body: $3,390.00

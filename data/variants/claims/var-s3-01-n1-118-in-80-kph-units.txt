@@ -1,0 +1,23 @@
+Subject: Accident claim - POL-730441 - 20 November 2026
+
+Good day,
+
+Please register a claim for the accident on Friday 20 November 2026 at about 23:12, N1 southbound near Midrand.
+
+I was driving home in light traffic. A minibus taxi pulled out into my lane from the left without indicating. I swerved, lost control and hit the barrier. I was not hurt and no other vehicle was hit. I called the insurer and a tow truck from the insurer's call centre took the car to the repairer.
+
+SAPS reference: CAS 77/11/2026 Midrand. Attached: repairer's quote, photos, SAPS case number letter, tracker incident report.
+
+  Panel, structural and suspension repairs    R64,200.00
+  Airbags and seat belt pretensioners         R11,800.00
+  Towing                                      R4,300.00
+  Total: R80,300.00
+
+Thabo Molefe
++27 82 555 0021
+thabo.molefe@example.com
+
+--- Telematics event summary ---
+Time of impact: 23:12:12
+Recorded speed (3 s before impact): 118 kph
+Posted limit on road segment: 80 kph

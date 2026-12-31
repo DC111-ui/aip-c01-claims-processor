@@ -1,7 +1,7 @@
 """Build the two code zips into v2/build/.
 
     lambda.zip  handlers.py + claims_poc + claims_v2 + a current boto3 (for the bedrock-agentcore
-                and A2I clients), for the python3.13 arm64 Lambda runtime
+                and Cognito clients), for the python3.13 arm64 Lambda runtime
     agent.zip   main.py + the agents + claims_poc + claims_v2 + dependencies built for
                 linux aarch64 / CPython 3.13 (AgentCore Runtime direct code deployment)
 
@@ -58,7 +58,8 @@ def build_lambda() -> Path:
     stage = BUILD / "lambda"
     shutil.rmtree(stage, ignore_errors=True)
     stage.mkdir(parents=True)
-    shutil.copy(ROOT / "v2" / "lambdas" / "handlers.py", stage / "handlers.py")
+    for f in ("handlers.py", "review_page.py"):
+        shutil.copy(ROOT / "v2" / "lambdas" / f, stage / f)
     copy_packages(stage)
     pip_install(stage, ["boto3>=1.40"])
     return zip_dir(stage, "lambda")

@@ -1,0 +1,23 @@
+Subject: Accident claim - POL-730441 - 8 January 2027
+
+Good day,
+
+Please register a claim for the accident on Friday 8 January 2027 at about 05:50, N12 near Springs.
+
+I was driving home in light traffic. A minibus taxi pulled out into my lane from the left without indicating. I swerved, lost control and hit the barrier. I was not hurt and no other vehicle was hit. I called the insurer and a tow truck from the insurer's call centre took the car to the repairer.
+
+SAPS reference: CAS 214/10/2026 Centurion. Attached: repairer's quote, photos, SAPS case number letter, tracker incident report.
+
+  Panel, structural and suspension repairs    R82,400.00
+  Airbags and seat belt pretensioners         R12,300.00
+  Towing                                      R4,800.00
+  Total: R99,500.00
+
+Thabo Molefe
++27 81 555 0024
+thabo.molefe@example.com
+
+--- Tracker incident report (extract, attached by claimant) ---
+Event: impact detected 05:50:12
+Speed at 05:50:09: 121 km/h
+Road segment speed limit (map data): 100 km/h

@@ -1,0 +1,13 @@
+Travel insurance claim
+Name: Priya Raman
+Policy: POL-300552
+
+On 3 July 2026 I slipped on wet steps at the Alfama viewpoint in Lisbon and broke my wrist. I was treated at Hospital de Santa Maria the same day (X-ray, cast, follow-up). Itemised hospital bills and the treating doctor's report are attached.
+
+  Emergency treatment and X-ray      1,850.00
+  Orthopaedic follow-up                 760.00
+  Medication and brace                  240.00
+  TOTAL                         USD 2,850.00
+
+Card for refund: 4111 1111 1111 1111
+Phone +1 415 555 0177 / priya.raman@example.com

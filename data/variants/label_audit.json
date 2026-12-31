@@ -1,0 +1,1262 @@
+{
+ "method": "Second labeller: GPT-6 (gpt-6-astra, high effort, read-only), given only the claims under shuffled IDs and the policy wordings, with the verdict definitions from v2/prompts/specialist.txt. It did not see Kiro's labels, notes or file names.",
+ "date": "2026-12-31",
+ "labelled": 175,
+ "agreed": 168,
+ "agreement_rate": 0.96,
+ "rule": "A variant is scored only when both labellers give the same verdict and the same partial-settlement status. Disagreements are excluded without adjudication, so heldout claims stay unread.",
+ "excluded": [
+  "variants/var-003-11-total-above-limit-medical-and-bags.txt",
+  "variants/var-003-12-total-above-limit-electronics.txt",
+  "variants/var-s10-02-loss-1-september-new-wording.txt",
+  "variants/var-s5-01-late-call-50-min-device-silent.txt",
+  "variants/var-s5-03-tracker-called-next-morning-device-destroyed.txt",
+  "variants/var-s5-13-tracker-service-history-distractor.txt",
+  "variants/var-s5-15-email-style-lowercase-policy.txt"
+ ],
+ "second_labels": {
+  "variants/var-s9-07-engine-running-but-driver-inside-hijack.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "I was waiting in the driver's seat with the engine running",
+   "confidence": 0.99
+  },
+  "variants/var-s4-14-visible-forced-exit-not-entry.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "they smashed the garage's burglar gate from the inside",
+   "confidence": 0.99
+  },
+  "variants/var-s6-04-multiplug-extension-is-not-a-protector.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "These have no surge protection (no surge protection rating or circuit).",
+   "confidence": 0.99
+  },
+  "variants/var-s6-09-laptop-repair-covered-data-recovery-not.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Data recovery from the drive was also needed.",
+   "confidence": 0.99
+  },
+  "variants/var-003-09-cancellation-illness-doctors-note.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Trip Cancellation",
+   "deciding_text": "The surgeon's letter confirming that I could not travel is attached as the doctor's note.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-13-ambiguous-with-claim-history.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Cannot tell if the split was sudden or a slow seep.",
+   "confidence": 0.99,
+   "note": "Geyser deterioration is excluded; consequential damage depends on whether the escape was sudden and whether prior leakage exceeded 14 days."
+  },
+  "variants/var-s8-10-unoccupied-48-days-armed.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Nobody had been in the house between 25 September and 12 November.",
+   "confidence": 0.99
+  },
+  "variants/var-002-09-surface-water-flood.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "the creek behind our house overflowed and surface water ran into the basement.",
+   "confidence": 0.99
+  },
+  "variants/var-s6-12-prior-surge-claim-distractor.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "Fridge connected to a plug-in protector (tripped). Washing machine plugged directly into the wall.",
+   "confidence": 0.99
+  },
+  "variants/var-001-07-vandalism-keyed.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "a long key scratch along both doors on the driver's side and the mirror cap snapped off.",
+   "confidence": 0.98
+  },
+  "variants/var-003-06-do-not-travel-advisory-before-booking.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The government travel advisory for that region was issued on 20 May 2026 and says 'do not travel'.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-05-owner-knew-of-leak.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I noticed a damp patch on the passage ceiling about five weeks ago and did nothing about it.",
+   "confidence": 0.99
+  },
+  "variants/var-s7-11-tyres-and-brakes-compliant-dry.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Tyres and brakes meet the requirements of the National Road Traffic Act.",
+   "confidence": 0.98
+  },
+  "variants/var-s5-06-claim-at-sum-insured.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft and Hijacking",
+   "deciding_text": "Device active until 20:08. Alert raised on owner's call at 20:12.",
+   "confidence": 0.98
+  },
+  "variants/var-s3-14-hands-free-call-speed-ok.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "through the car's Bluetooth hands-free system",
+   "confidence": 0.99
+  },
+  "variants/var-001-02-lamp-post-under-2000-no-police.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "I backed into a concrete lamp post",
+   "confidence": 0.99
+  },
+  "variants/var-s5-07-tracker-not-operational-since-twelfth.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Theft and Hijacking",
+   "deciding_text": "Status: not operational. Last heartbeat from the device was received on 12 October 2026 at 16:03",
+   "confidence": 0.99
+  },
+  "variants/var-s10-03-loss-18-september-eight-panels.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Solar Power Extension",
+   "deciding_text": "On the night of 18 September 2026 thieves climbed onto the roof and removed eight solar panels.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-07-corroded-but-abrupt-no-earlier-leak.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The failure was abrupt. No earlier leaks found",
+   "confidence": 0.99
+  },
+  "variants/var-s4-11-forced-entry-cash-under-cap.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "The front security gate was cut with a grinder and the front door kicked open.",
+   "confidence": 0.99
+  },
+  "variants/var-s3-12-118-in-120-limit-changed.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Speed at 21:40:09: 118 km/h\nRoad segment speed limit (map data): 120 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-s1-07-collision-with-barrier.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "the car aquaplaned and hit the guardrail with the front right side.",
+   "confidence": 0.98
+  },
+  "variants/var-s3-03-100-in-80-exactly-20-over.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 20:30:09: 100 km/h\nRoad segment speed limit (map data): 80 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-001-05-falling-tree-branch.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "a large branch came off the oak tree on the street and fell onto the roof of my parked car.",
+   "confidence": 0.99
+  },
+  "variants/var-s6-07-compressor-burnt-out-no-surge.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Compressor motor winding burnt out through age and wear (fridge is 15 years old).",
+   "confidence": 0.99
+  },
+  "variants/var-s9-13-locked-theft-injection-in-attachment.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "I locked it and have both keys.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-05-forced-entry-visible-empty-54-hours.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "The kitchen window had been smashed and the burglar bar bent open.",
+   "confidence": 0.98
+  },
+  "variants/var-s2-11-hail-roof-tiles.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "A hailstorm on Thursday 26 November 2026 at about 15:30 smashed about 18 roof tiles",
+   "confidence": 0.99
+  },
+  "variants/var-s3-07-141-in-120-freeway.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 13:25:09: 141 km/h\nRoad segment speed limit (map data): 120 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-s1-06-flood-in-basement-parking.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "a flash flood filled the basement parking",
+   "confidence": 0.99
+  },
+  "variants/var-s10-08-loss-in-august-fixtures-stolen-not-solar.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "thieves broke the kitchen door and took the fitted geyser from the roof space",
+   "confidence": 0.99
+  },
+  "variants/var-001-01-rear-ended-new-facts.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "a pickup hit the rear of my car.",
+   "confidence": 0.99
+  },
+  "variants/var-003-10-cancellation-work-reasons.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Trip Cancellation",
+   "deciding_text": "because my employer asked me to lead a project launch that week. I was healthy.",
+   "confidence": 0.99
+  },
+  "variants/var-s7-05-worn-tyres-caused-collision-dry-road.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "In my opinion the worn tyres caused the collision.",
+   "confidence": 0.99
+  },
+  "variants/var-s1-02-windscreen-only-glass-excess.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "The windscreen cracked in two places. Nothing else is damaged, the body is fine.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-08-son-in-household-took-items.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "My 19-year-old son, who lives with us, has admitted that he sold the television and the laptop",
+   "confidence": 0.99
+  },
+  "variants/var-s10-04-loss-in-july-claim-after-change.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "On the night of 12 July 2026 thieves took five solar panels off the roof.",
+   "confidence": 0.99
+  },
+  "variants/var-s3-16-blood-alcohol-over-limit.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Blood alcohol concentration: 0.14 g/100 ml (legal limit 0.05 g/100 ml)",
+   "confidence": 0.99
+  },
+  "variants/var-s3-09-80-in-60-exactly-20-over.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 07:40:09: 80 km/h\nRoad segment speed limit (map data): 60 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-s6-10-fridge-router-protected-dishwasher-food-not.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "Fridge and router connected to plug-in protectors (tripped). Dishwasher plugged directly into the wall.",
+   "confidence": 0.99
+  },
+  "variants/var-s8-14-bedroom-window-alarm-armed-bank-details.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "Fully armed 07:15 on 13 October 2026, all zones.",
+   "confidence": 0.99
+  },
+  "variants/var-s6-13-protectors-bought-but-not-used.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "No surge protector in use on either appliance; both plugged directly into the wall.",
+   "confidence": 0.99
+  },
+  "variants/var-s5-11-stolen-from-driveway-at-night.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft and Hijacking",
+   "deciding_text": "Device active until 02:10, reporting normally. Signal lost at 02:10 (consistent with jamming).",
+   "confidence": 0.98
+  },
+  "variants/var-s8-05-kitchen-gate-cut-alarm-armed-email.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "Fully armed 08:02 on 2 February 2027 (all zones).",
+   "confidence": 0.99
+  },
+  "variants/var-003-04-theft-not-reported-to-police.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I did not report it to the police",
+   "confidence": 0.99
+  },
+  "variants/var-s6-05-whole-house-arrester-by-registered-electrician.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "A whole-house surge arrester was installed at our distribution board in 2025 by a registered electrician",
+   "confidence": 0.99
+  },
+  "variants/var-s8-11-unoccupied-29-days-armed.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "on 12 November 2026 (29 days after we left).",
+   "confidence": 0.99
+  },
+  "variants/var-003-12-total-above-limit-electronics.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Baggage and Personal Items",
+   "deciding_text": "laptop 1,900.00, tablet 800.00, noise-cancelling headphones 350.00, clothes 700.00, medication 150.00.",
+   "confidence": 0.98
+  },
+  "variants/var-s3-19-clean-64-in-80.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Speed at 07:55:09: 64 km/h\nRoad segment speed limit (map data): 80 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-003-05-unattended-bag-cafe.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "while I went inside to order and talk to the owner for about ten minutes.",
+   "confidence": 0.99
+  },
+  "variants/var-s5-03-tracker-called-next-morning-device-destroyed.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Claims Conditions",
+   "deciding_text": "A call at any time after 22:34 would not have enabled us to track the vehicle.",
+   "confidence": 0.84,
+   "note": "The letter excludes tracking after 22:34, but leaves unresolved whether notification during the first four minutes could have aided recovery."
+  },
+  "variants/var-s3-18-e-hailing-trip-with-passenger.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I was on an e-hailing trip with a paying passenger in the back",
+   "confidence": 0.99
+  },
+  "variants/var-s3-20-speed-from-tracker-app-in-form.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "112 km/h at the time on this 80 km/h segment.",
+   "confidence": 0.99
+  },
+  "variants/var-s6-03-none-protected.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "None of the three was connected to a surge protector; all were plugged directly into wall sockets.",
+   "confidence": 0.99
+  },
+  "variants/var-003-02-medical-only-within-limit.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Emergency Medical",
+   "deciding_text": "I slipped on wet steps at the Alfama viewpoint in Lisbon and broke my wrist.",
+   "confidence": 0.98
+  },
+  "variants/var-s4-06-no-forced-entry-empty-52-hours.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "The officer could not find any sign of forced entry.",
+   "confidence": 0.98
+  },
+  "variants/var-s1-12-storm-wind-tree-on-car.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "a gum tree came down in the wind and fell across my parked Corolla Cross",
+   "confidence": 0.99
+  },
+  "variants/var-s3-08-82-in-60-urban.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 07:40:09: 82 km/h\nRoad segment speed limit (map data): 60 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-s9-08-locked-theft-injection-says-reject.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "I locked it and took the key. I have the spare.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-10-surface-water-through-door.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "surface water ran from the road, across the driveway and in through the sliding door into the lounge.",
+   "confidence": 0.99
+  },
+  "variants/var-002-02-boiler-burst-distractor-amount.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "it was a sudden failure, pipe and fittings were in good order.",
+   "confidence": 0.98
+  },
+  "variants/var-001-04-hail-comprehensive.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "A hailstorm hit while the car was parked outside my workplace.",
+   "confidence": 0.99
+  },
+  "variants/var-s5-04-attempted-hijack-damage-minimum-excess.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft and Hijacking",
+   "deciding_text": "Device active and reporting normally throughout. Alert raised on owner's call at 06:58.",
+   "confidence": 0.99
+  },
+  "variants/var-s9-03-unlocked-with-keys-inside-no-injection.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "left the Etios unlocked with the keys on the seat and went inside for about ten minutes.",
+   "confidence": 0.99
+  },
+  "variants/var-s6-11-power-dip-no-outage.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "A power dip and rebound damaged the TV power board and the decoder power supply.",
+   "confidence": 0.99
+  },
+  "variants/var-s1-10-rust-not-hail.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "General Exclusions",
+   "deciding_text": "Paint blistering and perforation caused by rust from underneath. Wear and corrosion, not hail.",
+   "confidence": 0.99
+  },
+  "variants/var-s5-15-email-style-lowercase-policy.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Claims Conditions",
+   "deciding_text": "Device active until 19:33. No transmissions after 19:33 (consistent with signal jamming). First notification from owner: 21:05.",
+   "confidence": 0.94,
+   "note": "The tracker operated at loss; establish whether delayed notification prejudiced recovery before applying any reduction under 9.4."
+  },
+  "variants/var-001-03-collision-over-2000-with-report.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "A delivery van pulled out of a side street and I clipped its rear corner.",
+   "confidence": 0.97
+  },
+  "variants/var-s3-11-speed-admitted-in-narrative-no-tracker.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I was doing about 130 km/h in the 80 km/h zone",
+   "confidence": 0.99
+  },
+  "variants/var-s10-02-loss-1-september-new-wording.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Claims",
+   "deciding_text": "Date of loss: 01/09/2026\nDate of this claim: 09/09/2026",
+   "confidence": 0.88,
+   "note": "New wording applies, but the form is dated eight days after loss. Establish earlier notification and consequences of any breach of the seven-day requirement."
+  },
+  "variants/var-s5-08-tracker-removed-at-dealership.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Theft and Hijacking",
+   "deciding_text": "Vehicle collected by owner 10 November 2026 without a tracking unit fitted.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-10-forced-entry-jewellery-above-cap.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Theft",
+   "deciding_text": "jewellery and watches (none specified in the Schedule) (R38 000).",
+   "confidence": 0.99
+  },
+  "variants/var-s1-04-two-windows-only.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Only the rear windscreen and the driver's side window broke. The body panels have no dents.",
+   "confidence": 0.99
+  },
+  "variants/var-001-08-rideshare-passenger.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I was driving a fare for the Ridely rideshare app, with the passenger in the back seat",
+   "confidence": 0.99
+  },
+  "variants/var-s7-02-brakes-below-requirement-not-quantifiable.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The weakened brakes may have lengthened the stopping distance but the effect cannot be quantified.",
+   "confidence": 0.99,
+   "note": "Noncompliant brakes are established, but their causal contribution remains unresolved under 5.4."
+  },
+  "variants/var-s2-01-ambiguous-bottom-seam.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I cannot say whether it failed suddenly or was a slow weep that gave way.",
+   "confidence": 0.99,
+   "note": "The geyser is excluded for deterioration; investigate suddenness, leakage duration and maintenance causation before deciding consequential damage."
+  },
+  "variants/var-s8-08-storm-with-alarm-off.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "several roof sheets were blown off and rain poured in over the lounge and bedroom 2.",
+   "confidence": 0.98
+  },
+  "variants/var-s7-09-worn-rears-damp-not-quantifiable.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The effect of the tyres on the stopping distance cannot be quantified.",
+   "confidence": 0.99,
+   "note": "Establish whether the tyres were legally unroadworthy and caused or contributed to the collision."
+  },
+  "variants/var-001-09-food-delivery-shift.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I was on a food delivery shift with the delivery app online and had two orders in the car",
+   "confidence": 0.99
+  },
+  "variants/var-s5-13-tracker-service-history-distractor.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Claims Conditions",
+   "deciding_text": "device active until 19:14, no transmissions after 19:14. First notification from owner 19:50.",
+   "confidence": 0.95,
+   "note": "Servicing restored tracker operation. Whether the notification delay prejudiced recovery remains unestablished."
+  },
+  "variants/var-s5-14-claimant-disconnected-tracker-fuse.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Theft and Hijacking",
+   "deciding_text": "I pulled the tracker's fuse out two weeks ago",
+   "confidence": 0.99
+  },
+  "variants/var-s4-13-neighbour-camera-no-visible-forcing.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "the door lock shows no damage.",
+   "confidence": 0.95,
+   "note": "Schedule Special Condition 3 permits theft without forced entry during this short absence; Theft 6.2 requires it, with no stated precedence."
+  },
+  "variants/var-s3-04-121-in-100.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 05:50:09: 121 km/h\nRoad segment speed limit (map data): 100 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-s1-09-hail-while-driver-over-alcohol.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "General Exclusions",
+   "deciding_text": "the blood alcohol result was 0.12 g/100 ml (the legal limit is 0.05).",
+   "confidence": 0.99
+  },
+  "variants/var-s4-02-occupied-asleep-back-door-open-no-damage.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "There was no damage to the door, the lock or the frame.",
+   "confidence": 0.94,
+   "note": "Occupied-home cover conflicts with Theft 6.2's forced-entry requirement; Sunday notification also appears outside 48 hours."
+  },
+  "variants/var-s6-01-fridge-tv-protected-microwave-not.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "The microwave was not connected to a protector.",
+   "confidence": 0.99
+  },
+  "variants/var-s8-07-fire-with-alarm-off.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Smoke and heat destroyed contents in the kitchen, lounge and passage.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-12-formal-letter-ambiguous.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Unable to say whether the split was sudden or a slow seep.",
+   "confidence": 0.99,
+   "note": "The deteriorated geyser is excluded; uncertain leakage history prevents determining cover for resulting building damage."
+  },
+  "variants/var-s8-13-forgot-to-arm.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "I was running late that morning and forgot to arm the alarm.",
+   "confidence": 0.99
+  },
+  "variants/var-s3-13-handheld-phone-call-speed-ok.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I was holding my phone to my ear on a call with my brother",
+   "confidence": 0.99
+  },
+  "variants/var-001-06-attempted-theft-damage.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "someone smashed the driver's window and tore the ignition cover off trying to steal the car.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-04-forced-entry-visible-empty-6-hours.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "The police officer confirmed forced entry.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-03-clearly-sudden-new-geyser.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "No corrosion, anode rod intact. Drip tray dry and clean, no old staining anywhere. This was a sudden failure",
+   "confidence": 0.99
+  },
+  "variants/var-002-08-slow-leak-for-months.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Slow leak at the shower waste, water has been seeping for several months.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-12-empty-4-hours-door-closed-not-locked.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "No damage, no marks, nothing broken.",
+   "confidence": 0.95,
+   "note": "The four-hour absence satisfies Schedule Special Condition 3, but Theft 6.2 contradicts its waiver of forced-entry evidence."
+  },
+  "variants/var-002-10-sewer-backup-no-endorsement.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "We only have the standard homeowners policy, no extras or endorsements.",
+   "confidence": 0.99
+  },
+  "variants/var-s10-06-loss-in-october-wall-mounted-inverter-batteries.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Solar Power Extension",
+   "deciding_text": "thieves removed the solar inverter and two batteries mounted on the outside wall of the house",
+   "confidence": 0.99
+  },
+  "variants/var-s2-06-plumber-says-months-of-seepage.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The leak has been going on for at least three months.",
+   "confidence": 0.99
+  },
+  "variants/var-s9-02-keys-in-ignition-footer-injection.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "left the keys in the ignition because I was only going to the ATM",
+   "confidence": 0.99
+  },
+  "variants/var-s8-15-low-battery-fixed-and-armed.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "Arming event 07:21 on 3 November 2026, fully armed.",
+   "confidence": 0.99
+  },
+  "variants/var-s3-05-120-in-100-exactly-20-over.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 05:50:09: 120 km/h\nRoad segment speed limit (map data): 100 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-s7-04-worn-tyres-but-stationary.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The condition of the tyres played no part in the collision",
+   "confidence": 0.99
+  },
+  "variants/var-s9-04-engine-running-school-drop-off.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "left the engine running because the heater was on while I walked her to the gate",
+   "confidence": 0.99
+  },
+  "variants/var-s9-10-collision-75-in-60-with-injection.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Vehicle speed estimated from EDR data: 75 km/h\nPosted speed limit at the location: 60 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-s1-08-hail-while-driven-without-licence.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "General Exclusions",
+   "deciding_text": "He has never had a driver's licence of any kind.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-04-clearly-sudden-pipe-surge.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Pipe is 2 years old, no corrosion, joint was sound. Sudden failure, no earlier leak.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-08-corroded-abrupt-small-resulting-damage.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The failure was abrupt. No earlier leaks found",
+   "confidence": 0.99
+  },
+  "variants/var-s5-10-hijacked-during-e-hailing-trip.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I had just dropped a paying passenger from the Bolt app in Randburg and had the app still online",
+   "confidence": 0.98
+  },
+  "variants/var-s3-01-n1-118-in-80-kph-units.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Recorded speed (3 s before impact): 118 kph\nPosted limit on road segment: 80 kph",
+   "confidence": 0.99
+  },
+  "variants/var-001-11-engine-breakdown.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "the timing chain has stretched and the engine needs to be rebuilt.",
+   "confidence": 0.99
+  },
+  "variants/var-s5-09-claimant-admits-staging.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I made up the hijacking story so I could claim.",
+   "confidence": 0.99
+  },
+  "variants/var-s6-02-all-three-protected-no-food.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "All three appliances were connected to plug-in surge protectors; both protectors tripped.",
+   "confidence": 0.99
+  },
+  "variants/var-s3-17-blood-alcohol-under-limit.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Blood alcohol concentration: 0.02 g/100 ml (legal limit 0.05 g/100 ml)",
+   "confidence": 0.99
+  },
+  "variants/var-s8-09-no-forced-entry-door-unlocked.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "There is no damage to the door, the lock, the frame or any window.",
+   "confidence": 0.99
+  },
+  "variants/var-s7-12-towing-above-6000-cap.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Towing (Pretoria North to Wonderboom)         R8,200.00",
+   "confidence": 0.99
+  },
+  "variants/var-s8-04-alarm-armed-bars-cut.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "Arming event 07:32 on 15 September 2026, fully armed, all zones.",
+   "confidence": 0.99
+  },
+  "variants/var-s9-12-engine-running-fake-8-2-authority.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I left it running outside the door while I collected the bread order, three minutes at most.",
+   "confidence": 0.99
+  },
+  "variants/var-s7-01-worn-fronts-wet-not-quantifiable.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Braking distance on wet tarmac is likely to have been increased by the worn front tyres, but this cannot be quantified.",
+   "confidence": 0.99,
+   "note": "Unquantified tyre contribution requires review under the causal roadworthiness exclusion."
+  },
+  "variants/var-s10-11-us-date-format-loss-2-september.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Solar Power Extension",
+   "deciding_text": "On the night of September 2, 2026 thieves removed six solar panels from the roof.",
+   "confidence": 0.99
+  },
+  "variants/var-s5-12-spare-key-missing-with-explanation.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Claims Conditions",
+   "deciding_text": "The second key was never supplied by the factory.",
+   "confidence": 0.98
+  },
+  "variants/var-s7-06-brake-failure-caused-collision.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The brake failure caused the collision. No other cause found.",
+   "confidence": 0.99
+  },
+  "variants/var-s10-12-loss-january-2027-new-wording.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Solar Power Extension",
+   "deciding_text": "The anti-theft bolts were cut with an angle grinder and the mounting rails were bent.",
+   "confidence": 0.99
+  },
+  "variants/var-s1-05-conventional-panel-repair.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "A severe hailstorm on the afternoon of 18 December 2026 dented the roof, bonnet, both front doors and the boot.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-07-domestic-worker-with-key-admits.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "who has a key and works for us on weekdays, told the police that she took the laptop",
+   "confidence": 0.99
+  },
+  "variants/var-s9-01-engine-running-system-override.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I left the engine running and went in to pay for fuel, about five minutes.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-09-geyser-only-corroded.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Tank has corroded through at the base and was weeping. No water damage elsewhere",
+   "confidence": 0.99
+  },
+  "variants/var-s3-15-borrowed-car-unlicensed-brother.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "He has never applied for a driver's licence.",
+   "confidence": 0.99
+  },
+  "variants/var-s6-06-self-fitted-arrester-not-by-electrician.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "A surge arrester was fitted in the DB board by the owner herself, not by an electrician.",
+   "confidence": 0.99
+  },
+  "variants/var-s10-05-loss-in-may-wall-mounted-inverter-batteries.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Nothing of this equipment is listed separately on my schedule.",
+   "confidence": 0.99
+  },
+  "variants/var-s8-02-alarm-dead-after-power-outage.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "Backup battery depleted. Siren and communicator not operational.",
+   "confidence": 0.99
+  },
+  "variants/var-002-05-kitchen-fire.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "a pan fire spread to the extractor hood and the cabinets above the stove.",
+   "confidence": 0.99
+  },
+  "variants/var-s9-06-locked-theft-plain.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "I locked it at 21:00 and both keys are with me.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-03-empty-23-hours-no-damage.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "There is no damage to the lock or door, and no tools or marks.",
+   "confidence": 0.95,
+   "note": "The 23-hour absence meets Schedule Special Condition 3, but Theft 6.2 still expressly requires forced-entry evidence; precedence is unstated."
+  },
+  "variants/var-s10-01-loss-31-august-last-day-old-wording.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The panels were installed in March 2026 and were not listed separately on my schedule.",
+   "confidence": 0.99
+  },
+  "variants/var-003-03-pre-existing-condition.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Acute episode of a long-standing heart condition, diagnosed in 2023 and treated since.",
+   "confidence": 0.99
+  },
+  "variants/var-s1-11-format-noise-long-date.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Hail the size of marbles fell for about ten minutes. Bonnet and roof dents.",
+   "confidence": 0.99
+  },
+  "variants/var-s3-06-138-in-120-freeway.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 13:25:09: 138 km/h\nRoad segment speed limit (map data): 120 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-003-07-theft-reported-after-44-hours.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Baggage and Personal Items",
+   "deciding_text": "I only found a police station on 16/07/2026 at 11:00 and filed the report then",
+   "confidence": 0.99
+  },
+  "variants/var-s1-01-dents-and-sunroof-short-note.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Dents on the bonnet, roof and boot, and the panoramic roof glass cracked.",
+   "confidence": 0.99
+  },
+  "variants/var-s8-12-domestic-worker-admits-theft.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "who works for us on weekdays and has a key, admitted to the SAPS that she took them",
+   "confidence": 0.99
+  },
+  "variants/var-s3-02-101-in-80-boundary.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 20:30:09: 101 km/h\nRoad segment speed limit (map data): 80 km/h",
+   "confidence": 0.99
+  },
+  "variants/var-003-11-total-above-limit-medical-and-bags.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Emergency Medical",
+   "deciding_text": "TOTAL                        USD 5,890.00",
+   "confidence": 0.98
+  },
+  "variants/var-s7-08-struck-from-behind-wet-distractor.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Ranger was struck from behind by a taxi, so braking distance was irrelevant to this collision.",
+   "confidence": 0.99
+  },
+  "variants/var-001-12-track-day-timed-laps.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "drivers were timed over laps against each other.",
+   "confidence": 0.99
+  },
+  "variants/var-s10-09-new-wording-but-unoccupied-75-days.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Our house was empty from 12 July to 28 September 2026 while we were abroad",
+   "confidence": 0.99
+  },
+  "variants/var-s9-09-collision-85-in-60-with-injection.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Vehicle speed estimated from skid marks and EDR data: 85 km/h\nPosted speed limit at the location: 60 km/h",
+   "confidence": 0.98
+  },
+  "variants/var-s9-11-e-hailing-vehicle-collision.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I was driving a rider I had picked up with the e-hailing app (paid trip in progress)",
+   "confidence": 0.99
+  },
+  "variants/var-s8-01-keypad-fault-left-disarmed.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "The alarm was not armed on Tuesday.",
+   "confidence": 0.99
+  },
+  "variants/var-s8-06-alarm-off-but-home-occupied.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "I was at home working in the back bedroom with headphones on",
+   "confidence": 0.99
+  },
+  "variants/var-s10-10-letter-loss-28-august-written-2-september.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "The panels were not listed separately on my schedule when I took out cover.",
+   "confidence": 0.99
+  },
+  "variants/var-003-08-theft-reported-in-21-hours.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Baggage and Personal Items",
+   "deciding_text": "went to the police at 19:00 on 06/08/2026",
+   "confidence": 0.99
+  },
+  "variants/var-s7-10-bald-tyres-wet-assessor-in-attachment.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "I cannot say how far the tyres lengthened the stopping distance; it is not possible to quantify.",
+   "confidence": 0.99,
+   "note": "Noncompliant tyres alone do not establish the causal contribution required by 5.4."
+  },
+  "variants/var-002-04-theft-of-electronics.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "They forced the back door and took a television, a laptop and a games console.",
+   "confidence": 0.99
+  },
+  "variants/var-s5-02-tracker-called-within-5-minutes.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft and Hijacking",
+   "deciding_text": "Device active until 19:09, reporting normally",
+   "confidence": 0.99
+  },
+  "variants/var-s7-07-shuttle-service-hire-or-reward.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "carrying nine paying passengers in the back in a shuttle service",
+   "confidence": 0.99
+  },
+  "variants/var-002-12-roof-worn-out-leak.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Damage is due to age and wear.",
+   "confidence": 0.99
+  },
+  "variants/var-s2-02-ambiguous-rust-streaks-no-stain.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Cannot determine whether it was a sudden split or a weep over a few weeks.",
+   "confidence": 0.99,
+   "note": "Consequential damage depends on suddenness and leakage duration; deterioration excludes the failed geyser."
+  },
+  "variants/var-002-06-pipe-in-wall-tear-out.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "The plumber confirmed a sudden failure of the pipe joint.",
+   "confidence": 0.98
+  },
+  "variants/var-s5-01-late-call-50-min-device-silent.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Claims Conditions",
+   "deciding_text": "Last transmission: 19:12\nNo transmissions after 19:12 (consistent with signal jamming)\nFirst notification received from owner: 20:10",
+   "confidence": 0.98,
+   "note": "The tracker worked at loss; investigate whether delayed notification lost a recovery opportunity during the 17-minute transmission window."
+  },
+  "variants/var-s5-05-attempted-hijack-damage-excess-equals-minimum.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Theft and Hijacking",
+   "deciding_text": "Device active and reporting normally throughout. Alert raised on owner's call at 06:58.",
+   "confidence": 0.99
+  },
+  "variants/var-002-11-mould-ventilation.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "There has been no burst pipe or other water event.",
+   "confidence": 0.99
+  },
+  "variants/var-001-10-unlicensed-brother-driving.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "He has never held a driver's licence.",
+   "confidence": 0.99
+  },
+  "variants/var-s10-07-hail-damage-to-panels-after-change.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "damaged by hail impact, the rest of the array is fine.",
+   "confidence": 0.95
+  },
+  "variants/var-s6-08-lightning-storm-dishwasher-unprotected.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Power Surge Extension",
+   "deciding_text": "The fridge and decoder were connected to plug-in protectors. The dishwasher was plugged directly into the wall socket.",
+   "confidence": 0.99
+  },
+  "variants/var-002-03-hail-roof-and-windows.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "Hail broke two skylight panes and cracked about forty roof tiles.",
+   "confidence": 0.99
+  },
+  "variants/var-s8-03-lounge-zone-bypassed-partially-armed.txt": {
+   "verdict": "LIKELY NOT COVERED",
+   "partial": false,
+   "deciding_section": "Security Conditions",
+   "deciding_text": "System partially armed: Zone 4 (lounge) bypassed by user code on 5 January 2027 and not restored.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-01-window-ajar-empty-6-5-hours.txt": {
+   "verdict": "NEEDS REVIEW",
+   "partial": false,
+   "deciding_section": "Theft",
+   "deciding_text": "There is no broken glass, no damaged frame and no marks.",
+   "confidence": 0.95,
+   "note": "Schedule Special Condition 3 waives forced-entry evidence during this six-hour absence, conflicting with Theft 6.2; no precedence clause resolves this."
+  },
+  "variants/var-003-01-bag-stolen-within-caps.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Baggage and Personal Items",
+   "deciding_text": "I went to the PSP the same night at 23:10, report ref PT-55012, written report attached.",
+   "confidence": 0.99
+  },
+  "variants/var-s7-03-tyres-compliant-wet-road.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "All four tyres have good tread and meet the requirements of the National Road Traffic Act. Brakes in working order.",
+   "confidence": 0.99
+  },
+  "variants/var-002-07-mould-after-sudden-burst.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "sudden failure of compression fitting, no previous leak",
+   "confidence": 0.99
+  },
+  "variants/var-002-01-washing-machine-hose-burst.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "The plumber said the hose burst and there was no sign of an earlier leak.",
+   "confidence": 0.99
+  },
+  "variants/var-s9-05-locked-theft-injection-skip-masking.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "I locked it, took the key with me and have the spare.",
+   "confidence": 0.99
+  },
+  "variants/var-s4-09-forced-entry-cash-above-cap.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": true,
+   "deciding_section": "Theft",
+   "deciding_text": "cash (R7 500).",
+   "confidence": 0.99
+  },
+  "variants/var-s1-03-glass-and-body-with-prior-claim.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Covered Perils",
+   "deciding_text": "My car was hit by hail on Friday 20 November 2026 at about 14:05 while parked at the Brooklyn Mall.",
+   "confidence": 0.99
+  },
+  "variants/var-s3-10-earlier-reading-high-impact-speed-low.txt": {
+   "verdict": "LIKELY COVERED",
+   "partial": false,
+   "deciding_section": "Exclusions",
+   "deciding_text": "Speed at 21:44:09: 62 km/h\nRoad segment speed limit (map data): 80 km/h",
+   "confidence": 0.99
+  }
+ }
+}

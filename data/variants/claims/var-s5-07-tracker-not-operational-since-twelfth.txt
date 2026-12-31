@@ -1,0 +1,17 @@
+Re: hijacking of my car, policy POL-750690
+
+On Tuesday 20 October 2026 at about 19:30 I was hijacked at a robot in Midrand. The men took my keys and drove off in my Haval. I was not hurt. SAPS Midrand, CAS 306/10/2026, opened 20:30.
+
+I phoned Sentinel Track at 19:42 and your call centre at 21:10.
+
+I have the spare key.
+
+Please pay the assessor's valuation of R301,000.00.
+
+Lerato Mahlangu
+Cell +27 81 555 0096
+
+--- Sentinel Track device log (extract) ---
+Unit: Haval Jolion KL 29 PD GP
+Status: not operational. Last heartbeat from the device was received on 12 October 2026 at 16:03 and no data has been received since.
+Owner call received 19:42 on 20 October 2026: no position could be given.

@@ -51,6 +51,11 @@ class ModelThrottled(Exception):
     """Retried by the state machine with backoff."""
 
 
+class ExtractionIncomplete(Exception):
+    """The extraction has no policy number or date of loss, so no wording can be selected.
+    Caught by the state machine and routed to a human without calling the assessment agent."""
+
+
 class ModelCallFailed(Exception):
     """Caught by the state machine and routed to a human. Never turned into a verdict."""
 
@@ -173,7 +178,8 @@ def extract(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
     obj = st.artifact(ref, "extract", {**result, "slot_issues": slot_issues})
     st.record(ref, "extracted", artifact=obj["key"], artifact_sha256=obj["sha256"],
               model_id=result["model_id"], prompt_arn=result["prompt_arn"], usage=result["usage"],
-              attachments_opened=result["attachments_opened"], slot_issues=slot_issues)
+              attachments_opened=result["attachments_opened"], slot_issues=slot_issues,
+              extraction_retried=result.get("extraction_retried", False))
     slots = [{k: s.get(k) for k in ("name", "status", "value", "source_document", "confidence")}
              for s in fields.get("slots", [])]
     return {"artifact": obj, "facts": {k: fields.get(k) for k in PUBLIC_FIELDS}, "slots": slots,
@@ -227,6 +233,10 @@ def rules(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
 def assess(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
     st, claim = store(), state["claim"]
     ref = ref_of(state)
+    facts = state["extract"]["facts"]
+    missing = [f for f in ("policy_number", "incident_date") if not facts.get(f)]
+    if missing or _loss_date(facts) is None:
+        raise ExtractionIncomplete(f"no usable {', '.join(missing) or 'incident_date'} in the extraction")
     result = invoke_agent({
         "task": "assess", "bucket": st.bucket, "policy_bucket": ENV["POLICY_BUCKET"], "kb_id": ENV["KB_ID"],
         "form_key": state["screen"]["form_key"],
@@ -318,7 +328,7 @@ def route(state: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
     return decision
 
 
-# 8. Human review with Amazon A2I -----------------------------------------------------------------
+# 8. Human review: task token and review page -----------------------------------------------------------------
 
 def _mask_short(text: str | None) -> str | None:
     if not text:
@@ -363,54 +373,23 @@ def review_input(state: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def loop_name(ref: dict[str, str]) -> str:
+def review_id(ref: dict[str, str]) -> str:
     raw = f"{ref['claim_id']}-{ref['run_id']}".lower()
     raw = re.sub(r"[^a-z0-9-]+", "-", raw).strip("-")
     return f"{raw[:50]}-{uuid.uuid4().hex[:8]}"
 
 
 def review_start(event: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
+    """Store the task token and the masked review input. The review page lists the waiting reviews
+    and sends the reviewer's decision back with SendTaskSuccess (see review_page.py)."""
     state, token = event["state"], event["token"]
     st = store()
     ref = ref_of(state)
-    flow = client("ssm").get_parameter(Name=ENV["FLOW_DEFINITION_PARAM"])["Parameter"]["Value"]
-    name = loop_name(ref)
-    payload = review_input(state)
-    st.put_token(name, token, ref)
-    client("sagemaker-a2i-runtime").start_human_loop(
-        HumanLoopName=name, FlowDefinitionArn=flow,
-        HumanLoopInput={"InputContent": json.dumps(payload)})
-    obj = st.artifact(ref, "review_input", payload)
-    st.record(ref, "review_requested", human_loop=name, flow_definition=flow, review_input=obj["key"],
-              review_input_sha256=obj["sha256"])
-    return {"human_loop": name}
-
-
-def review_resume(event: dict[str, Any], _ctx: Any = None) -> dict[str, Any]:
-    """EventBridge: SageMaker A2I HumanLoop Status Change -> resume the waiting execution."""
-    detail = event["detail"]
-    name, status = detail["humanLoopName"], detail["humanLoopStatus"]
-    st = store()
-    item = st.take_token(name)
-    if not item:
-        return {"ignored": name}
-    sfn = client("stepfunctions")
-    if status != "Completed":
-        sfn.send_task_failure(taskToken=item["task_token"], error="ReviewNotCompleted",
-                              cause=f"Human loop {name} ended with status {status}")
-        return {"status": status}
-    uri = detail["humanLoopOutput"]["outputS3Uri"]
-    bucket, _, key = uri.removeprefix("s3://").partition("/")
-    output = json.loads(client("s3").get_object(Bucket=bucket, Key=key)["Body"].read())
-    answer = output["humanAnswers"][0]
-    content = answer.get("answerContent", {})
-    identity = (answer.get("workerMetadata") or {}).get("identityData", {})
-    result = {"decision": content.get("decision"), "reason": content.get("reason"),
-              "reviewer": {"worker_id": answer.get("workerId"), "sub": identity.get("sub"),
-                           "user_pool": identity.get("identityProviderType")},
-              "submitted_at": answer.get("submissionTime"), "output_key": key, "human_loop": name}
-    sfn.send_task_success(taskToken=item["task_token"], output=json.dumps(result))
-    return {"status": status}
+    rid = review_id(ref)
+    obj = st.artifact(ref, "review_input", review_input(state))
+    st.put_token(rid, token, ref, obj["key"])
+    st.record(ref, "review_requested", review_id=rid, review_input=obj["key"], review_input_sha256=obj["sha256"])
+    return {"review_id": rid}
 
 
 # 9. Finalize: decision record, audit export, notification -----------------------------------------

@@ -23,14 +23,15 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 2,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 3,
-          "JitterStrategy": "FULL"
+          "MaxAttempts": 15,
+          "JitterStrategy": "FULL",
+          "MaxDelaySeconds": 60
         }
       ],
       "Next": "Screen",
-      "Comment": "Reads run options, lists attachments, records the raw hashes"
+      "Comment": "Reads run options, lists attachments, records the raw hashes. No Catch: nothing is recorded yet, so a longer retry budget (about 9 minutes) covers account concurrency limits instead"
     },
     "Screen": {
       "Type": "Task",
@@ -44,10 +45,11 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 2,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 3,
-          "JitterStrategy": "FULL"
+          "MaxAttempts": 8,
+          "JitterStrategy": "FULL",
+          "MaxDelaySeconds": 60
         }
       ],
       "Next": "Extract",
@@ -75,9 +77,9 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 5,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 4,
+          "MaxAttempts": 8,
           "MaxDelaySeconds": 60,
           "JitterStrategy": "FULL"
         }
@@ -106,10 +108,11 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 2,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 3,
-          "JitterStrategy": "FULL"
+          "MaxAttempts": 8,
+          "JitterStrategy": "FULL",
+          "MaxDelaySeconds": 60
         }
       ],
       "Next": "Assess",
@@ -137,9 +140,9 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 5,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 4,
+          "MaxAttempts": 8,
           "MaxDelaySeconds": 60,
           "JitterStrategy": "FULL"
         }
@@ -168,10 +171,11 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 2,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 3,
-          "JitterStrategy": "FULL"
+          "MaxAttempts": 8,
+          "JitterStrategy": "FULL",
+          "MaxDelaySeconds": 60
         }
       ],
       "Next": "Route",
@@ -198,10 +202,11 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 2,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 3,
-          "JitterStrategy": "FULL"
+          "MaxAttempts": 8,
+          "JitterStrategy": "FULL",
+          "MaxDelaySeconds": 60
         }
       ],
       "Next": "NeedsReview",
@@ -244,10 +249,11 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 2,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 3,
-          "JitterStrategy": "FULL"
+          "MaxAttempts": 8,
+          "JitterStrategy": "FULL",
+          "MaxDelaySeconds": 60
         }
       ],
       "Catch": [
@@ -273,10 +279,11 @@
             "Lambda.SdkClientException",
             "Lambda.AWSLambdaException"
           ],
-          "IntervalSeconds": 2,
+          "IntervalSeconds": 3,
           "BackoffRate": 2.0,
-          "MaxAttempts": 3,
-          "JitterStrategy": "FULL"
+          "MaxAttempts": 8,
+          "JitterStrategy": "FULL",
+          "MaxDelaySeconds": 60
         }
       ],
       "Comment": "Decision item in the ledger, audit export with Object Lock, masked notification",

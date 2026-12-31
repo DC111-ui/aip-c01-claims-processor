@@ -1,0 +1,27 @@
+MOTOR CLAIM FORM
+
+Name: Thabo Molefe
+Policy number: POL-730441
+Vehicle: 2020 VW Polo Vivo, DX 77 LM GP
+Date of accident: 2 December 2026
+Time: about 16:05
+Place: Church Street, Pretoria
+
+Describe what happened:
+My brother Sizwe borrowed the car to go to the shops and hit a lamp post when turning. He has never applied for a driver's licence. The car was towed to the repairer.
+SAPS case: CAS 12/12/2026 Pretoria Central
+
+Attached: repairer's quote, photos, SAPS case number letter, tracker incident report.
+
+Amounts:
+  Panel, structural and suspension repairs    R27,400.00
+  Airbags and seat belt pretensioners         R4,100.00
+  Towing                                      R2,800.00
+  TOTAL CLAIMED                               R34,300.00
+
+Cell: 084 555 0035      Email: thabo.molefe@example.com
+
+--- Tracker incident report (extract, attached by claimant) ---
+Event: impact detected 16:05:12
+Speed at 16:05:09: 38 km/h
+Road segment speed limit (map data): 60 km/h

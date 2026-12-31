@@ -1,0 +1,12 @@
+Claim: surge damage to laptop, POL-760827
+
+On 07/09/2026 the power came back with a spike. My laptop was charging through a plug-in surge protector, and it will not switch on. The technician repaired the board and then recovered the data from the hard drive.
+
+Electrician's report (Technician, 09/09/2026): "Surge damaged the laptop motherboard and power circuit. Laptop was connected to a plug-in surge protector which tripped. Data recovery from the drive was also needed."
+
+Claim:
+ Laptop motherboard repair               R4 200,00
+ Data recovery from hard drive           R3 500,00
+ Total                                   R7 700,00
+
+Zanele Ndlovu, cell 083 555 0178

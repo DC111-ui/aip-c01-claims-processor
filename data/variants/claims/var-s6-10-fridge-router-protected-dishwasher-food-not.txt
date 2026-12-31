@@ -1,0 +1,14 @@
+Claim: surge, POL-760827, 21/12/2026
+
+On 21/12/2026 about 18:00 the municipality cut our power for 90 minutes; when it was restored the fridge compressor, the router and the dishwasher control board failed. I could not keep the freezer food. The fridge and router are plugged into plug-in protectors that tripped; the dishwasher is plugged into the wall.
+
+Electrician's report (Mr Sibiya, 23/12/2026): "Surge on restoration damaged all three. Fridge and router connected to plug-in protectors (tripped). Dishwasher plugged directly into the wall."
+
+Claim:
+ Fridge-freezer compressor relay         R5 200,00
+ Router replacement                      R1 600,00
+ Dishwasher control board                R3 800,00
+ Food spoilage                           R1 200,00
+ Total                                   R11 800,00
+
+Zanele Ndlovu, cell 084 555 0179

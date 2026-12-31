@@ -1,0 +1,19 @@
+Re: Hijacking - policy POL-750690
+
+On Thursday 3 September 2026 at about 18:55 I was hijacked at the entrance of my office park in Sandton. Two armed men pulled me out of my Haval and drove off. I was not hurt. A security officer called the SAPS for me and I gave my statement at Sandton SAPS, CAS 121/09/2026, opened at 19:40.
+
+I did not have the tracking company's number with me. I phoned Sentinel Track from a colleague's phone at 20:10 and told your call centre at 08:15 the next morning, claim number CL-20260904-2210.
+
+I still have both keys and gave the spare to your assessor on Friday.
+
+The car has not been recovered. I am claiming the retail value as valued by your assessor, R289,000.00.
+
+Lerato Mahlangu
+Cell +27 83 555 0090
+
+--- Sentinel Track device log (extract) ---
+Unit: Haval Jolion KL 29 PD GP
+Status until 19:12: device active, reporting normally
+Last transmission: 19:12
+No transmissions after 19:12 (consistent with signal jamming)
+First notification received from owner: 20:10

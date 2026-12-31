@@ -1,0 +1,12 @@
+Claim: surge on 02/08/2026, POL-760827
+
+On 02/08/2026 the power tripped and surged back at about 20:00. The fridge compressor and the washing machine board are dead. In June I fitted a surge arrester in the distribution board myself from a hardware store; I am not an electrician and no one inspected it. Both appliances are plugged into the wall sockets.
+
+Electrician's report (Mr Sibiya, 04/08/2026): "Surge on restoration damaged the fridge compressor relay and the washing machine control board. A surge arrester was fitted in the DB board by the owner herself, not by an electrician. No plug-in protectors in use."
+
+Claim:
+ Fridge-freezer compressor relay         R6 850,00
+ Washing machine control board           R3 200,00
+ Total                                   R10 050,00
+
+Zanele Ndlovu, cell 084 555 0175

@@ -7,8 +7,6 @@ REGION="${AWS_REGION:-us-east-1}"
 PY="${PYTHON:-.venv/Scripts/python}"
 export AWS_REGION="$REGION"
 
-"$PY" v2/scripts/a2i.py teardown
-
 out() { aws cloudformation describe-stacks --region "$REGION" --stack-name "$1" \
   --query "Stacks[0].Outputs[?OutputKey=='$2'].OutputValue" --output text 2>/dev/null || true; }
 

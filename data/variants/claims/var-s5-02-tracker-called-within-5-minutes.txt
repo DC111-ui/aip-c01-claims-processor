@@ -1,0 +1,18 @@
+Hijacking claim, POL-750690
+
+At about 19:05 on Wednesday 12 August 2026 my car was taken from me at gunpoint at a red light in Rosebank. I was not injured. A passer-by let me use his phone.
+
+I called Sentinel Track at 19:11, the SAPS (Rosebank, CAS 233/08/2026) at 19:20 and your call centre at 19:50.
+
+I have both keys. The spare is with your assessor.
+
+The Haval has not been found. The assessor's valuation is R312,000.00 and that is my claim.
+
+Lerato Mahlangu
+Cell +27 84 555 0091
+
+--- Sentinel Track device log (extract) ---
+Unit: Haval Jolion KL 29 PD GP
+Device active until 19:09, reporting normally
+Alert raised on owner's call at 19:11
+Last position 19:09: Oxford Road, Rosebank

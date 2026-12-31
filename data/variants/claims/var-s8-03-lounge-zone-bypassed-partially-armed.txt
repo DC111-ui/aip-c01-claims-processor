@@ -1,0 +1,14 @@
+Burglary claim - POL-780136
+
+On Tuesday 12 January 2027 between 07:40 and 17:00 burglars cut the bars of the guest bathroom window and got in. SAPS Durbanville CAS 5/01/2027.
+
+I armed the alarm that morning but I had bypassed the lounge zone because the sensor had been giving false alarms. The burglars did not go into the lounge zone, they went through the bathroom, so the alarm should not matter, but I want to be honest about it.
+
+Stolen: television R15 900; laptop R12 800; camera R6 400; jewellery R5 200.
+Total R40 300.
+
+Fatima Hendricks
+Cell 081 555 0192   fatima.hendricks@example.com
+
+--- Armed response company report ---
+Arming event 07:38 on 12 January 2027. System partially armed: Zone 4 (lounge) bypassed by user code on 5 January 2027 and not restored. Zone 2 (bathroom) alarm activated 11:48.

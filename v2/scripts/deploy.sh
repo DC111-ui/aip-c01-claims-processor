@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy the v2 lab: code zips, the artifacts bucket, the main stack, policies, then A2I.
+# Deploy the v2 lab: code zips, the artifacts bucket, the main stack (with the review page), then policies.
 #   AWS_PROFILE=westerwick-sandbox bash v2/scripts/deploy.sh reviewer@example.com
 # Run from the repo root in Git Bash with MSYS_NO_PATHCONV=1.
 set -euo pipefail
@@ -22,9 +22,11 @@ aws s3 cp "$LAMBDA_ZIP" "s3://$ART/$(basename "$LAMBDA_ZIP")" --region "$REGION"
 aws s3 cp "$AGENT_ZIP" "s3://$ART/$(basename "$AGENT_ZIP")" --region "$REGION"
 
 aws cloudformation deploy --region "$REGION" --stack-name "$STACK" \
-  --template-file v2/infra/stack.json --capabilities CAPABILITY_IAM --tags Project=claims-poc \
+  --template-file v2/infra/stack.json --s3-bucket "$ART" --s3-prefix templates --capabilities CAPABILITY_IAM --tags Project=claims-poc \
   --parameter-overrides ArtifactBucket="$ART" LambdaCodeKey="$(basename "$LAMBDA_ZIP")" \
-    AgentCodeKey="$(basename "$AGENT_ZIP")" ${EXTRA_PARAMS:-}
+    AgentCodeKey="$(basename "$AGENT_ZIP")" ReviewerEmail="$EMAIL" ${EXTRA_PARAMS:-}
 
 "$PY" v2/scripts/run.py policies
-"$PY" v2/scripts/a2i.py setup --email "$EMAIL"
+echo "Review page: $(aws cloudformation describe-stacks --region "$REGION" --stack-name "$STACK" \
+  --query "Stacks[0].Outputs[?OutputKey=='ReviewPageUrl'].OutputValue" --output text)"
+echo "Cognito emails the reviewer a temporary password."

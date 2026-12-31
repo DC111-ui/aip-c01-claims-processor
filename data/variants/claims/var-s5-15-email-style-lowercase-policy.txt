@@ -1,0 +1,13 @@
+From: lerato.mahlangu@example.com
+Subject: hijack claim pol-750690
+
+Hi, my car was hijacked on the 14th of January 2027 at about half past seven in the evening at the Waterfall Estate gate. The guard saw it and phoned SAPS Midrand (case CAS 20/01/2027). I called Sentinel Track at 21:05 (about 95 minutes later) because I could not remember who the tracking company was and my phone was taken. Your call centre knows at 08:00 on the 15th.
+
+I have the spare key. The valuation your assessor gave me is R301 250, so my claim is R301,250.00.
+
+Lerato Mahlangu
+Acc: Example Bank 0099887766, branch 000000 (for the payout)
+081 555 0104
+
+--- Sentinel Track device log (extract) ---
+Device active until 19:33. No transmissions after 19:33 (consistent with signal jamming). First notification from owner: 21:05.

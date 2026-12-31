@@ -42,8 +42,8 @@ MODEL_PRICES = {
     "us.amazon.nova-micro-v1:0": (0.035, 0.14),
 }
 GUARDRAIL_PER_1K_UNITS = {"sensitive_information": 0.10, "content_filter": 0.15, "contextual_grounding": 0.10}
-A2I_PER_OBJECT = 0.08
-PRICES_CHECKED = "not yet checked"
+PRICES_CHECKED = ("Guardrails from the AWS Price List API, us-east-1, 31 Dec 2026; model prices as in v1.1; "
+                  "AgentCore Runtime compute, Lambda (including the review page), Cognito, Step Functions, S3, DynamoDB and KB retrieval not included")
 
 
 def truth() -> dict[str, Any]:
@@ -110,7 +110,8 @@ def cmd_run(session: boto3.Session, out: dict[str, str], args: argparse.Namespac
 
 def ledger_items(session: boto3.Session, out: dict[str, str], run_id: str) -> list[dict[str, Any]]:
     table = session.resource("dynamodb").Table(out["LedgerTable"])
-    items, kwargs = [], {"FilterExpression": Attr("run_id").eq(run_id)}
+    # Ledger steps only; review task tokens (pk review#...) share the table.
+    items, kwargs = [], {"FilterExpression": Attr("run_id").eq(run_id) & Attr("state").exists()}
     while True:
         page = table.scan(**kwargs)
         items += page.get("Items", [])
@@ -173,7 +174,7 @@ def cmd_report(session: boto3.Session, out: dict[str, str], args: argparse.Names
         guardrail_cost = (units[0] * (GUARDRAIL_PER_1K_UNITS["sensitive_information"] + GUARDRAIL_PER_1K_UNITS["content_filter"])
                           + units[1] * GUARDRAIL_PER_1K_UNITS["contextual_grounding"]) / 1000
         cost = model_cost(s.get("extracted", {}).get("usage")) + model_cost(s.get("assessed", {}).get("usage")) \
-            + guardrail_cost + (A2I_PER_OBJECT if s.get("review_requested") else 0.0)
+            + guardrail_cost
         rows.append({
             "claim_id": cid, "hard": t.get("hard", False), "expected_verdict": t["expected_verdict"],
             "verdict": verdict, "verdict_ok": verdict == t["expected_verdict"],
@@ -249,7 +250,7 @@ def main() -> None:
     r.add_argument("--mode", choices=("live", "gate"), default="live")
     r.add_argument("--only", nargs="*")
     r.add_argument("--prompt", nargs="*", help="override a prompt version: extraction|supervisor|specialist=<ARN>")
-    r.add_argument("--spacing", type=float, default=2.0, help="seconds between uploads (throttling headroom)")
+    r.add_argument("--spacing", type=float, default=6.0, help="seconds between uploads (throttling headroom)")
     w = sub.add_parser("wait")
     w.add_argument("--run-id", required=True)
     w.add_argument("--only", nargs="*")

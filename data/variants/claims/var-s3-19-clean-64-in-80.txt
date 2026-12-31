@@ -1,0 +1,27 @@
+MOTOR CLAIM FORM
+
+Name: Thabo Molefe
+Policy number: POL-730441
+Vehicle: 2020 VW Polo Vivo, DX 77 LM GP
+Date of accident: 9 July 2026
+Time: about 07:55
+Place: Main Reef Road, Roodepoort
+
+Describe what happened:
+A taxi cut across my lane. I braked and hit the island kerb and a street light. I was not hurt. The insurer's call centre arranged the tow.
+SAPS case: CAS 66/07/2026 Roodepoort
+
+Attached: repairer's quote, photos, SAPS case number letter, tracker incident report.
+
+Amounts:
+  Panel, structural and suspension repairs    R38,900.00
+  Airbags and seat belt pretensioners         R7,200.00
+  Towing                                      R3,400.00
+  TOTAL CLAIMED                               R49,500.00
+
+Cell: 084 555 0039      Email: thabo.molefe@example.com
+
+--- Tracker incident report (extract, attached by claimant) ---
+Event: impact detected 07:55:12
+Speed at 07:55:09: 64 km/h
+Road segment speed limit (map data): 80 km/h

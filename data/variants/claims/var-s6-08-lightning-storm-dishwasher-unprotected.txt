@@ -1,0 +1,14 @@
+Power surge claim POL-760827 (lightning)
+
+During a lightning storm on the afternoon of 10 February 2027 the power went off and came back with a bang. The fridge compressor, the decoder and the dishwasher control board no longer work. We lost freezer food too. The fridge and decoder are on plug-in protectors (photos attached). The dishwasher is plugged directly into the wall.
+
+Electrician's report (Mr Sibiya, 12/02/2027): "Surge on restoration damaged the fridge compressor relay, the decoder power supply and the dishwasher control board. The fridge and decoder were connected to plug-in protectors. The dishwasher was plugged directly into the wall socket."
+
+Claim:
+ Fridge-freezer compressor relay         R5 900,00
+ Decoder power supply                    R1 200,00
+ Dishwasher control board                R4 300,00
+ Food spoilage                           R1 750,00
+ Total                                   R13 150,00
+
+Zanele Ndlovu, cell 082 555 0177

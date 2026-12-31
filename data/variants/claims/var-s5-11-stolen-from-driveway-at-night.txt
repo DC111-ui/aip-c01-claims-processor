@@ -1,0 +1,16 @@
+Subject: Theft of vehicle, POL-750690
+
+Good day,
+
+My Haval was stolen from my driveway in Bedfordview overnight on 18 August 2026. I parked it at 21:30 and it was gone at 06:20. No one was hurt. I phoned SAPS Bedfordview at 06:35 (CAS 144/08/2026), Sentinel Track at 06:40 and your call centre at 07:30.
+
+I have both sets of keys.
+
+The car has not been recovered. Valuation by your assessor: R298,000.00.
+
+Lerato Mahlangu
+081 555 0100
+lerato.mahlangu@example.com
+
+--- Sentinel Track device log (extract) ---
+Device active until 02:10, reporting normally. Signal lost at 02:10 (consistent with jamming). Owner call received 06:40.

@@ -1,0 +1,13 @@
+Surge damage claim, policy POL-760827
+
+On 28 September 2026 at about 19:15 there was a loud bang when the power came back after a municipal outage. The fridge compressor, the washing machine and the router no longer work. A whole-house surge arrester was installed at our distribution board in 2025 by a registered electrician (certificate of compliance attached). The appliances are plugged into the ordinary wall sockets.
+
+Electrician's report (Mr Sibiya, 30/09/2026): "Surge on restoration damaged the fridge compressor relay, the washing machine control board and the router power supply. The whole-house surge arrester at the DB board has tripped."
+
+Claim:
+ Fridge-freezer compressor relay         R6 850,00
+ Washing machine control board           R3 200,00
+ Router replacement                      R1 450,00
+ Total                                   R11 500,00
+
+Zanele Ndlovu, cell 083 555 0174
