@@ -71,11 +71,33 @@ class PageText:
         return "\n\n".join(f"[PDF page {p}]\n{self.pages[p - 1]}" for p in range(first, last + 1))
 
 
+# OUTsurance draws ticks, crosses and bullets with Wingdings, so the text layer holds letters and
+# digits that are not words: "8" is a cross, "9" a tick, "z" and "y" bullets. Left in, "furniture 8
+# There is no cover" would stop a correct quote from matching. Other symbol fonts carry no letters.
+_WINGDINGS = {"8": " [NOT COVERED] ", "9": " [COVERED] "}
+
+
+def _page_text(page: Any) -> str:
+    blocks = []
+    for block in page.get_text("dict")["blocks"]:
+        lines = []
+        for line in block.get("lines", []):
+            spans = []
+            for span in line["spans"]:
+                if span["font"].casefold().startswith("wingdings"):
+                    spans.append("".join(_WINGDINGS.get(ch, " ") for ch in span["text"]))
+                else:
+                    spans.append(span["text"])
+            lines.append("".join(spans))
+        blocks.append("\n".join(lines))
+    return "\n\n".join(b for b in blocks if b.strip())
+
+
 def build_page_text(code: str, pdf_path: str) -> PageText:
     import pymupdf  # only needed where the text is built, not in the Lambdas
 
     with pymupdf.open(pdf_path) as doc:
-        return PageText(code=code, pages=tuple(page.get_text() for page in doc))
+        return PageText(code=code, pages=tuple(_page_text(page) for page in doc))
 
 
 def text_key(code: str) -> str:

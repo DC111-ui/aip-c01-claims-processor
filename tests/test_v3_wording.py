@@ -133,6 +133,17 @@ class RealPdfs(unittest.TestCase):
         self.assertGreater(checked, 200)
         self.assertEqual(wrong, [])
 
+    def test_outsurance_wingdings_cross_does_not_break_a_quote(self):
+        # Smoke run 1: the agent quoted across a Wingdings cross that the text layer holds as "8".
+        quote = ("Accidental breakage of television sets, mirrors or glass forming part of any furniture. "
+                 "There is no cover for accidental breakage to any other items.")
+        self.assertIn(38, self.texts["OUT-P"].find(quote))
+        self.assertIn("[NOT COVERED]", self.texts["OUT-P"].pages[37])
+
+    def test_a_heading_stitched_to_a_later_bullet_is_not_a_quote(self):
+        self.assertEqual(self.texts["OUT-P"].find(
+            "Wear-and-tear and breakdown: mechanical-, electrical- or electronic breakdown, defect or failure"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
