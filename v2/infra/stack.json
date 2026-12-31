@@ -50,6 +50,11 @@
       "Default": "0.2",
       "Description": "Share of auto-decided claims also sent for quality review"
     },
+    "ParsingModel": {
+      "Type": "String",
+      "Default": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "Description": "Inference profile that parses the real policy PDFs"
+    },
     "ReviewerEmail": {
       "Type": "String",
       "Description": "The reviewer's email address. Cognito sends the sign-in invitation here."
@@ -843,8 +848,30 @@
                 {
                   "Effect": "Allow",
                   "Action": "s3:GetObject",
+                  "Resource": [
+                    {
+                      "Fn::Sub": "${PolicyBucket.Arn}/kb/*"
+                    },
+                    {
+                      "Fn::Sub": "${PolicyBucket.Arn}/real/*"
+                    }
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "bedrock:InvokeModel",
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ParsingModel}"
+                    },
+                    "arn:aws:bedrock:*::foundation-model/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "bedrock:GetInferenceProfile",
                   "Resource": {
-                    "Fn::Sub": "${PolicyBucket.Arn}/kb/*"
+                    "Fn::Sub": "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ParsingModel}"
                   }
                 },
                 {
@@ -957,6 +984,58 @@
         "VectorIngestionConfiguration": {
           "ChunkingConfiguration": {
             "ChunkingStrategy": "NONE"
+          }
+        }
+      }
+    },
+    "RealWordingsDataSource": {
+      "Type": "AWS::Bedrock::DataSource",
+      "Properties": {
+        "Name": "real-wordings",
+        "KnowledgeBaseId": {
+          "Ref": "KnowledgeBase"
+        },
+        "DataDeletionPolicy": "DELETE",
+        "Description": "Published SA motor and household policy wordings (PDF), parsed by a foundation model",
+        "DataSourceConfiguration": {
+          "Type": "S3",
+          "S3Configuration": {
+            "BucketArn": {
+              "Fn::GetAtt": [
+                "PolicyBucket",
+                "Arn"
+              ]
+            },
+            "InclusionPrefixes": [
+              "real/"
+            ]
+          }
+        },
+        "VectorIngestionConfiguration": {
+          "ParsingConfiguration": {
+            "ParsingStrategy": "BEDROCK_FOUNDATION_MODEL",
+            "BedrockFoundationModelConfiguration": {
+              "ModelArn": {
+                "Fn::Sub": "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ParsingModel}"
+              },
+              "ParsingPrompt": {
+                "ParsingPromptText": "Transcribe this page of a South African short-term insurance policy wording into Markdown. The text is used to decide insurance claims and to check quotes against the original, so the words must be exact.\n\nRules:\n1. Copy every word of the policy text exactly as printed. Do not summarise, paraphrase, correct spelling or reorder sentences.\n2. Keep clause and section numbers exactly as printed (for example 3.4.3 or 8.3.2) at the start of their line.\n3. Mark headings with Markdown heading levels that follow the page's visual hierarchy (# for the largest heading, ## for the next, and so on). Keep the heading text exactly as printed.\n4. Where the page has two or more columns, transcribe each column top to bottom, left column first. Never join lines across columns.\n5. Where a symbol shows whether something is covered, write it as text: a tick or check mark as [COVERED], a cross as [NOT COVERED]. Write any other icon that carries meaning as a short description in square brackets.\n6. Render tables as Markdown tables, keeping every row and column.\n7. Leave out running page headers, footers, page numbers and decorative images. If the page has no policy text, output nothing."
+              }
+            }
+          },
+          "ChunkingConfiguration": {
+            "ChunkingStrategy": "HIERARCHICAL",
+            "HierarchicalChunkingConfiguration": {
+              "LevelConfigurations": [
+                {
+                  "MaxTokens": 1500
+                },
+                {
+                  "MaxTokens": 300
+                }
+              ],
+              "OverlapTokens": 60
+            }
           }
         }
       }
@@ -3633,6 +3712,14 @@
       "Value": {
         "Fn::GetAtt": [
           "PolicyDataSource",
+          "DataSourceId"
+        ]
+      }
+    },
+    "RealDataSourceId": {
+      "Value": {
+        "Fn::GetAtt": [
+          "RealWordingsDataSource",
           "DataSourceId"
         ]
       }

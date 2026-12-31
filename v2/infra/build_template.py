@@ -313,7 +313,13 @@ def build() -> dict:
                 "Condition": {"StringEquals": {"aws:SourceAccount": ref("AWS::AccountId")}}}]},
             "Policies": [{"PolicyName": "kb", "PolicyDocument": {"Version": "2012-10-17", "Statement": [
                 stmt("bedrock:InvokeModel", sub("arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.titan-embed-text-v2:0")),
-                stmt("s3:GetObject", sub("${PolicyBucket.Arn}/kb/*")),
+                stmt("s3:GetObject", [sub("${PolicyBucket.Arn}/kb/*"), sub("${PolicyBucket.Arn}/real/*")]),
+                # Foundation-model parser for the real PDFs (cross-region profile and its member models).
+                stmt("bedrock:InvokeModel", [
+                    sub("arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ParsingModel}"),
+                    "arn:aws:bedrock:*::foundation-model/*"]),
+                stmt("bedrock:GetInferenceProfile",
+                     sub("arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ParsingModel}")),
                 stmt("s3:ListBucket", gatt("PolicyBucket", "Arn")),
                 stmt(["s3vectors:PutVectors", "s3vectors:GetVectors", "s3vectors:DeleteVectors",
                       "s3vectors:QueryVectors", "s3vectors:GetIndex"], gatt("VectorIndex", "IndexArn"))]}}],
@@ -335,6 +341,19 @@ def build() -> dict:
                 "BucketArn": gatt("PolicyBucket", "Arn"), "InclusionPrefixes": ["kb/"]}},
             # One document per policy section, so no chunking: a clause is never split.
             "VectorIngestionConfiguration": {"ChunkingConfiguration": {"ChunkingStrategy": "NONE"}}}},
+        "RealWordingsDataSource": {"Type": "AWS::Bedrock::DataSource", "Properties": {
+            "Name": "real-wordings", "KnowledgeBaseId": ref("KnowledgeBase"), "DataDeletionPolicy": "DELETE",
+            "Description": "Published SA motor and household policy wordings (PDF), parsed by a foundation model",
+            "DataSourceConfiguration": {"Type": "S3", "S3Configuration": {
+                "BucketArn": gatt("PolicyBucket", "Arn"), "InclusionPrefixes": ["real/"]}},
+            "VectorIngestionConfiguration": {
+                "ParsingConfiguration": {"ParsingStrategy": "BEDROCK_FOUNDATION_MODEL",
+                    "BedrockFoundationModelConfiguration": {
+                        "ModelArn": sub("arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ParsingModel}"),
+                        "ParsingPrompt": {"ParsingPromptText": (V2 / "prompts" / "parsing.txt").read_text(encoding="utf-8").strip()}}},
+                # Parent chunks keep a clause with its section; child chunks are what gets matched.
+                "ChunkingConfiguration": {"ChunkingStrategy": "HIERARCHICAL", "HierarchicalChunkingConfiguration": {
+                    "LevelConfigurations": [{"MaxTokens": 1500}, {"MaxTokens": 300}], "OverlapTokens": 60}}}}},
 
         # AgentCore Runtime -----------------------------------------------------------------
         "AgentRole": {"Type": "AWS::IAM::Role", "Properties": {
@@ -485,6 +504,8 @@ def build() -> dict:
             "PayoutThresholds": {"Type": "String", "Default": '{"ZAR": 150000, "USD": 10000}'},
             "SampleRate": {"Type": "String", "Default": "0.2",
                            "Description": "Share of auto-decided claims also sent for quality review"},
+            "ParsingModel": {"Type": "String", "Default": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+                             "Description": "Inference profile that parses the real policy PDFs"},
             "ReviewerEmail": {"Type": "String", "Description": "The reviewer's email address. Cognito sends the sign-in invitation here."},
         },
         "Resources": resources,
@@ -497,6 +518,7 @@ def build() -> dict:
             "StateMachineArn": {"Value": ref("StateMachine")},
             "KnowledgeBaseId": {"Value": ref("KnowledgeBase")},
             "DataSourceId": {"Value": gatt("PolicyDataSource", "DataSourceId")},
+            "RealDataSourceId": {"Value": gatt("RealWordingsDataSource", "DataSourceId")},
             "AgentRuntimeArn": {"Value": gatt("AgentRuntime", "AgentRuntimeArn")},
             "ReviewPageUrl": {"Value": gatt("ReviewPageUrl", "FunctionUrl")},
             "DataKeyArn": {"Value": gatt("DataKey", "Arn")},

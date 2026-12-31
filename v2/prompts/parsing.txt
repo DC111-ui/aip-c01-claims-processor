@@ -1,0 +1,10 @@
+Transcribe this page of a South African short-term insurance policy wording into Markdown. The text is used to decide insurance claims and to check quotes against the original, so the words must be exact.
+
+Rules:
+1. Copy every word of the policy text exactly as printed. Do not summarise, paraphrase, correct spelling or reorder sentences.
+2. Keep clause and section numbers exactly as printed (for example 3.4.3 or 8.3.2) at the start of their line.
+3. Mark headings with Markdown heading levels that follow the page's visual hierarchy (# for the largest heading, ## for the next, and so on). Keep the heading text exactly as printed.
+4. Where the page has two or more columns, transcribe each column top to bottom, left column first. Never join lines across columns.
+5. Where a symbol shows whether something is covered, write it as text: a tick or check mark as [COVERED], a cross as [NOT COVERED]. Write any other icon that carries meaning as a short description in square brackets.
+6. Render tables as Markdown tables, keeping every row and column.
+7. Leave out running page headers, footers, page numbers and decorative images. If the page has no policy text, output nothing.
