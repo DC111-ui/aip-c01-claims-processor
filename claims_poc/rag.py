@@ -56,9 +56,18 @@ _HEADER_FIELDS = {
     "policy_type": r"Policy Type:\s*(\w+)",
     "holder": r"Policyholder:\s*(.+)",
     "period": r"Coverage Period:\s*(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})",
-    "limit": r"Coverage Limit:\s*\$?([\d,]+(?:\.\d+)?)",
-    "deductible": r"Deductible:\s*\$?([\d,]+(?:\.\d+)?)",
+    # Amounts may be in dollars or rand: "$5,000", "R850,000", "ZAR 3,500". SA wordings say "Excess".
+    "limit": r"Coverage Limit:\s*(?:R|ZAR|\$)?\s*([\d,]+(?:\.\d+)?)",
+    "deductible": r"(?:Deductible|Excess):\s*(?:R|ZAR|\$)?\s*([\d,]+(?:\.\d+)?)",
 }
+
+_SCHEDULE_LINE = re.compile(r"^(?:Policy Number|Policy Type|Coverage Period|Coverage Limit|Deductible|Excess):.*$",
+                            re.MULTILINE)
+
+
+def schedule_text(markdown: str) -> str:
+    """The policy header lines (number, type, period, limit, excess), quoted as one citable section."""
+    return "\n".join(m.group(0).strip() for m in _SCHEDULE_LINE.finditer(markdown))
 
 
 def parse_policy(markdown: str) -> tuple[PolicyRecord, list[tuple[str, str]]]:
@@ -99,12 +108,14 @@ class PolicyRetriever:
         self._prefix = prefix
         self._policies: dict[str, PolicyRecord] = {}
         self._chunks: list[Chunk] = []
+        self._schedules: dict[str, str] = {}
         self.embedding_tokens = 0
 
     def load(self) -> None:
         """Read every policy in the bucket prefix and embed its sections (run once per session)."""
         self._policies.clear()
         self._chunks.clear()
+        self._schedules.clear()
         paginator = self._s3.get_paginator("list_objects_v2")
         for page in paginator.paginate(Bucket=self._bucket, Prefix=self._prefix):
             for obj in page.get("Contents", []):
@@ -113,6 +124,7 @@ class PolicyRetriever:
                 body = self._s3.get_object(Bucket=self._bucket, Key=obj["Key"])["Body"].read().decode("utf-8")
                 record, sections = parse_policy(body)
                 self._policies[record.policy_number] = record
+                self._schedules[record.policy_number] = schedule_text(body)
                 for heading, text in sections:
                     embedding = self._embed(f"{heading}\n{text}")
                     self._chunks.append(Chunk(record.policy_number, heading, text, embedding))
@@ -123,6 +135,14 @@ class PolicyRetriever:
         if not policy_number:
             return None
         return self._policies.get(policy_number.strip().upper())
+
+    def get_schedule(self, policy_number: str | None) -> str:
+        return self._schedules.get((policy_number or "").strip().upper(), "")
+
+    def sections_for(self, policy_number: str | None) -> dict[str, str]:
+        """Every section of one policy, heading -> text, used to check citations."""
+        number = (policy_number or "").strip().upper()
+        return {c.heading: c.text for c in self._chunks if c.policy_number == number}
 
     def retrieve(self, query: str, policy_number: str | None = None, k: int = 3) -> list[RetrievedChunk]:
         candidates = self._chunks

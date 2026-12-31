@@ -74,7 +74,30 @@ SUMMARIZE_CLAIM = PromptTemplate(
     ),
 )
 
-DEFAULT_TEMPLATES = (EXTRACT_CLAIM, SUMMARIZE_CLAIM)
+# v1.3: the briefing comes back through a forced record_briefing tool, and every citation carries a
+# verbatim quote, so code can check that each cited clause was retrieved and says what is claimed.
+BRIEF_CLAIM = PromptTemplate(
+    name="brief_claim",
+    version="1.3",
+    system=(
+        "You are a claims analyst writing a short briefing for a claims handler. Use only the "
+        "extracted fields, policy schedule, policy excerpts and validation notes provided. "
+        "Every policy term you rely on must be cited with the section heading and a short quote "
+        "copied word for word from that section. If no provided clause supports a statement, do "
+        "not make it. Do not invent coverage terms."
+    ),
+    user=(
+        "Extracted claim fields (JSON):\n$fields\n\n"
+        "Policy schedule:\n$policy_schedule\n\n"
+        "Relevant policy excerpts:\n$policy_excerpts\n\n"
+        "Automated validation notes:\n$validation_notes\n\n"
+        "Call the record_briefing tool. Choose LIKELY NOT COVERED only when a quoted clause excludes "
+        "the loss, and NEEDS REVIEW when the clauses conflict, the cause is disputed or facts are "
+        "missing. Keep incident, assessment and next action under 120 words together."
+    ),
+)
+
+DEFAULT_TEMPLATES = (EXTRACT_CLAIM, SUMMARIZE_CLAIM, BRIEF_CLAIM)
 
 
 class PromptTemplateManager:

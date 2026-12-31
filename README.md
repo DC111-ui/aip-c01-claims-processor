@@ -107,9 +107,60 @@ on-demand us-east-1 list prices and leaves out the few cents of embedding and gu
    address, but it also masked the city name "Lisbon". For a claims team that may be acceptable.
    For other audiences, a custom regex filter or a narrower entity list would be better.
 
+**Review of v1.0.** Julie Elkins reviewed the code and found five problems. The biggest: the only
+hard claim in the set was also the only one a rule flagged, so routing on rule flags could not
+fail. The test confounded the flag with the difficulty. Her other points were the cost, which was
+quoted at one escalation rate; a scoring bug (`flags_ok` used a subset check, so extra flags
+passed); no statement of what the design does not cover; and no check that the clauses a model
+cites were retrieved. Nova Micro's invented medical exclusion is the example. v1.1 below
+addresses all five.
+
 **Caveat:** three documents are enough to show the patterns, not to prove them. A production
 evaluation would use hundreds of labelled claims, LLM-as-a-judge scoring of summary quality
 (for example Amazon Bedrock Evaluations), and confidence intervals.
+
+## v1.1 changes
+
+| Review point | Change | Where |
+|---|---|---|
+| Flag scoring bug | Exact matching per claim, with flag precision and recall micro-averaged and reported separately. The rules are deterministic, so these numbers mostly measure extraction. | `evaluate.py` `score_result`, `summarise` |
+| Cost at one rate | Cost is reported as a range from 0% to 100% escalation. Both ends are measured on every claim: the small model alone, and the cascade with every claim forced up (`--escalate-all`). | `evaluate.py` `cost_band`, `compare --escalate-all` |
+| Citations not checked | The briefing comes back through a forced `record_briefing` tool, and each citation carries a verbatim quote. Code checks that the section exists in the policy, was retrieved, and contains the quote. A failed check on the small model escalates the claim. A LIKELY NOT COVERED verdict with no verified quote is downgraded to NEEDS REVIEW. No judge model is involved. | `citations.py`, `processor.py`, prompt `brief_claim` v1.3 |
+| Hard claims missing | Claims that pass every rule check but still need judgment, scored as their own stratum ("hard-claim verdicts"). | `data/`, `ground_truth.json` (`hard: true`) |
+| Scope not stated | The section below. | README |
+
+The policy schedule (number, type, period, limit and excess) is always given to the briefing
+model as its own citable section, so an over-limit statement can be verified too. Policies may be
+written in rand, and SA wordings label the deductible "Excess"; the parser accepts both. Results
+go to `results/v1.1/`, and the v1.0 results stay in `results/` for comparison.
+
+## What this design doesn't cover
+
+- **Text documents only.** The processor decodes the S3 object as UTF-8 text. Scanned PDFs,
+  photos of damage, handwritten forms, tables and attached invoices are not read. Production would
+  put a document front end first (Amazon Bedrock Data Automation or Amazon Textract), and Nova
+  Micro, which is text-only, could not take images directly.
+- **The cascade repairs reasoning, not extraction.** Escalation hands the briefing to the larger
+  model, but that model sees the extracted fields and retrieved clauses, not the claim document.
+  If extraction drops a decisive fact, escalation cannot recover it. The v1.0 results show this:
+  the extracted description for the home claim lost "no sign of an earlier leak", and the
+  escalated briefing for the auto claim said no police report number was given when the document
+  had one.
+- **No schema slots for many decisive facts.** Police case numbers, who instructed the claimant,
+  when damage was first noticed and line items are not extracted, so they cannot be checked.
+- **One claim per document, in English.** Several claims in one document and non-English claims
+  are not handled.
+- **Prompt injection through extracted text.** Claim text is fenced as data, but text the model
+  writes into the description is passed on to the briefing prompt. A planted instruction could
+  ride through that path.
+- **Citations are checked; reasoning is not.** The check proves a quoted clause is real and was
+  retrieved. It cannot prove that the clause supports the verdict. That needs a human or a judge
+  model, and the claims that most need judgment should go to a human.
+- **Small evaluation.** A handful of synthetic claims, one run each at temperature 0.2. The
+  numbers show patterns, not rates. A real evaluation needs hundreds of labelled claims, repeated
+  runs and confidence intervals.
+- **Not a claims system.** There is no workflow, audit trail, assessor hand-off, PPR complaint
+  timeline or POPIA records handling. It is the decision-support step only.
 
 ## Run it
 
@@ -122,7 +173,7 @@ python -m unittest discover -s tests -t .      # offline unit tests
 
 ./scripts/deploy.sh                            # S3 bucket + guardrail stack, uploads sample data
 python -m claims_poc process claims/claim-003-travel.txt --model nova-micro --escalate-to haiku-4.5
-python -m claims_poc compare                   # all models + cascades -> results/
+python -m claims_poc compare --escalate-all --max-usd 0.50   # all models, cascades, cost range -> results/v1.1/
 
 ./scripts/teardown.sh                          # empties the bucket and deletes the stack
 ```

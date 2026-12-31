@@ -2,7 +2,7 @@
 
     python -m claims_poc upload                       # upload sample claims + policies to S3
     python -m claims_poc process claims/claim-001-auto.txt --model haiku-4.5
-    python -m claims_poc compare                      # every claim x every model -> results/
+    python -m claims_poc compare --escalate-all       # every claim x every model -> results/v1.1/
 
 AWS credentials come from the standard chain (set AWS_PROFILE / AWS_REGION).
 Bucket and guardrail are read from the CloudFormation stack outputs.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import boto3
 
-from .evaluate import score_result, write_report
+from .evaluate import cost_band, score_result, write_report
 from .invoker import MODELS, ModelInvoker
 from .processor import ClaimProcessor
 from .rag import PolicyRetriever
@@ -65,22 +65,39 @@ def cmd_process(session: boto3.Session, args: argparse.Namespace) -> None:
     print(json.dumps(result.to_dict(), indent=2))
 
 
+class BudgetExceeded(RuntimeError):
+    pass
+
+
 def cmd_compare(session: boto3.Session, args: argparse.Namespace) -> None:
     truth = json.loads((DATA / "ground_truth.json").read_text(encoding="utf-8"))
     processor = build_processor(session, args.stack)
-    runs = [(m, None) for m in args.models] + [(m, args.escalate_to) for m in args.cascade]
-    rows = []
-    for model, escalate_to in runs:
-        for key, expected in truth.items():
-            label = f"{model} -> {escalate_to}" if escalate_to else model
-            print(f"{label:<24} {key} ...", end=" ", flush=True)
-            result = processor.process(key, model, escalate_to).to_dict()
-            result["score"] = score_result(result, expected)
-            rows.append(result)
-            print(f"accuracy={result['score']['field_accuracy']:.0%} verdict={result['verdict']} "
-                  f"latency={result['latency_ms']}ms cost=${result['cost_usd']:.5f}")
-    report = write_report(rows, ROOT / "results")
-    print(f"\nReport written to {report.relative_to(ROOT)}")
+    runs = [(m, None, False) for m in args.models] + [(m, args.escalate_to, False) for m in args.cascade]
+    if args.escalate_all:
+        runs += [(m, args.escalate_to, True) for m in args.cascade]
+    rows: list[dict] = []
+    spent = 0.0
+    try:
+        for model, escalate_to, forced in runs:
+            for key, expected in truth.items():
+                label = f"{model} -> {escalate_to}" if escalate_to else model
+                label += " (all)" if forced else ""
+                print(f"{label:<32} {key} ...", end=" ", flush=True)
+                result = processor.process(key, model, escalate_to, force_escalate=forced).to_dict()
+                result["model"] = label
+                result["score"] = score_result(result, expected)
+                rows.append(result)
+                spent += result["cost_usd"]
+                print(f"accuracy={result['score']['field_accuracy']:.0%} verdict={result['verdict']} "
+                      f"latency={result['latency_ms']}ms cost=${result['cost_usd']:.5f}")
+                if spent > args.max_usd:
+                    raise BudgetExceeded(f"model spend ${spent:.4f} passed the --max-usd cap of ${args.max_usd:.2f}")
+    except BudgetExceeded as exc:
+        print(f"\nStopped: {exc}. Writing the partial report.")
+    bands = [cost_band(rows, m, args.escalate_to) for m in args.cascade]
+    report = write_report(rows, ROOT / args.out, bands)
+    print(f"\nModel spend ${spent:.4f} (embeddings and guardrail not included). "
+          f"Report written to {report.relative_to(ROOT)}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -91,12 +108,17 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("process")
     p.add_argument("key", help="S3 key of the claim document, e.g. claims/claim-001-auto.txt")
     p.add_argument("--model", default="haiku-4.5", choices=sorted(MODELS))
-    p.add_argument("--escalate-to", choices=sorted(MODELS), help="stronger model for claims the rules flag")
+    p.add_argument("--escalate-to", choices=sorted(MODELS),
+                   help="stronger model for claims the rules flag or whose citations fail the check")
     c = sub.add_parser("compare")
     c.add_argument("--models", nargs="+", default=list(MODELS), choices=sorted(MODELS))
     c.add_argument("--cascade", nargs="*", default=["nova-micro", "nova-lite"], choices=sorted(MODELS),
                    help="cheap models to also run with escalation of flagged claims")
     c.add_argument("--escalate-to", default="haiku-4.5", choices=sorted(MODELS))
+    c.add_argument("--escalate-all", action="store_true",
+                   help="also run each cascade with every claim escalated, to measure the 100%% cost point")
+    c.add_argument("--max-usd", type=float, default=0.50, help="stop when model spend passes this cap")
+    c.add_argument("--out", default="results/v1.1", help="report folder, relative to the repo root")
     args = parser.parse_args(argv)
 
     session = boto3.Session(region_name=os.environ.get("AWS_REGION", "us-east-1"))
