@@ -5,6 +5,8 @@
     python v2/scripts/run.py wait --run-id run1        # poll the ledger until every claim is decided
     python v2/scripts/run.py report --run-id run1      # results/v2/<run_id>/report.md and .json
 
+    CLAIMS_DATASET=v3 python v2/scripts/run.py schedules   # v3: upload data/v3/schedules, then run/wait as above
+
 Options for run: --mode gate (no human loops), --only <claim ids>, --prompt name=<version ARN>.
 """
 
@@ -46,14 +48,34 @@ PRICES_CHECKED = ("Guardrails from the AWS Price List API, us-east-1, 31 Dec 202
                   "AgentCore Runtime compute, Lambda (including the review page), Cognito, Step Functions, S3, DynamoDB and KB retrieval not included")
 
 
+# CLAIMS_DATASET=v3 runs the claim set built on real wordings (data/v3); the default is the v2 set.
+DATASET = os.environ.get("CLAIMS_DATASET", "v2")
+
+
 def truth() -> dict[str, Any]:
+    if DATASET == "v3":
+        return json.loads((DATA / "v3" / "ground_truth.json").read_text(encoding="utf-8"))
     return {**json.loads((DATA / "ground_truth.json").read_text(encoding="utf-8")),
             **json.loads((DATA / "v2" / "ground_truth.json").read_text(encoding="utf-8"))}
 
 
 def claim_file(key: str) -> Path:
+    if DATASET == "v3":
+        return DATA / "v3" / key
     p = DATA / key
     return p if p.exists() else DATA / "v2" / key
+
+
+def cmd_schedules(session: boto3.Session, out: dict[str, str], _args: argparse.Namespace) -> None:
+    """Upload the v3 policy schedules; each names the real wording its claims are assessed against."""
+    from claims_v3.wording import parse_schedule, schedule_key
+    s3 = session.client("s3")
+    paths = sorted((DATA / "v3" / "schedules").glob("*.json"))
+    for path in paths:
+        sch = parse_schedule(json.loads(path.read_text(encoding="utf-8")))
+        s3.put_object(Bucket=out["PolicyBucket"], Key=schedule_key(sch.policy_number),
+                      Body=path.read_bytes(), ContentType="application/json")
+    print(f"uploaded {len(paths)} schedules")
 
 
 def outputs(session: boto3.Session) -> dict[str, str]:
@@ -241,10 +263,86 @@ def cmd_report(session: boto3.Session, out: dict[str, str], args: argparse.Names
     print("\n".join(lines))
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for k successes out of n."""
+    if n == 0:
+        return (math.nan, math.nan)
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def rate(rows: list[dict[str, Any]], key: str) -> str:
+    k, n = sum(bool(r[key]) for r in rows), len(rows)
+    lo, hi = wilson(k, n)
+    return f"{k}/{n} ({k / n:.0%}, 95% CI {lo:.0%} to {hi:.0%})" if n else "0/0"
+
+
+def cmd_report3(session: boto3.Session, out: dict[str, str], args: argparse.Namespace) -> None:
+    """v3 report over one or more run IDs (repeats of the same claim set)."""
+    t = truth()
+    rows = []
+    for run_id in args.run_id:
+        claims = by_claim(ledger_items(session, out, run_id))
+        for key, g in t.items():
+            cid = claim_id_for(key)
+            s = claims.get(cid, {})
+            checked, decided, routed = s.get("checked") or {}, s.get("decided") or {}, s.get("routed") or {}
+            verdict = checked.get("verdict") or (s.get("assessed") or {}).get("proposed_verdict")
+            auto = decided.get("decision") == "approved_automatically"
+            cites = checked.get("citations") or []
+            rows.append({
+                "run_id": run_id, "claim_id": cid, "split": g.get("split", "dev"), "wording": g.get("wording_code"),
+                "expected": g["expected_verdict"], "verdict": verdict, "completed": bool(routed),
+                "agree": verdict == g["expected_verdict"],
+                "wrong_auto": auto and g["expected_verdict"] != "LIKELY COVERED",
+                "auto": auto, "to_human": bool(routed.get("needs_review")),
+                "citations": len(cites), "citations_verified": sum(bool(c.get("found_on")) for c in cites),
+                "reasons": routed.get("reason_codes", []),
+            })
+    done = [r for r in rows if r["completed"]]
+    lines = [f"# v3 report: runs {', '.join(args.run_id)}", "",
+             f"- Claims run: {len(done)} of {len(rows)} (claims x runs)",
+             f"- Automated decisions that disagree with the answer key: {sum(r['wrong_auto'] for r in done)}",
+             f"- Agent verdict agrees with the answer key, all: {rate(done, 'agree')}"]
+    for split in ("dev", "heldout"):
+        part = [r for r in done if r["split"] == split]
+        lines.append(f"- Agreement, {split}: {rate(part, 'agree')}")
+    for verdict in ("LIKELY COVERED", "NEEDS REVIEW", "LIKELY NOT COVERED"):
+        part = [r for r in done if r["expected"] == verdict]
+        lines.append(f"- Agreement where the answer is {verdict}: {rate(part, 'agree')}")
+    total_c = sum(r["citations"] for r in done)
+    lines += [f"- Quotes found in the insurer's PDF: {sum(r['citations_verified'] for r in done)} of {total_c}",
+              f"- Sent to a person: {rate(done, 'to_human')}; decided automatically: {rate(done, 'auto')}"]
+    # Consistency across repeats: claims whose verdict differs between runs.
+    by_id: dict[str, set] = {}
+    for r in done:
+        by_id.setdefault(r["claim_id"], set()).add(r["verdict"])
+    if len(args.run_id) > 1:
+        unstable = sorted(c for c, v in by_id.items() if len(v) > 1)
+        lines.append(f"- Claims with a different verdict between runs: {len(unstable)} of {len(by_id)}"
+                     + (f" ({', '.join(unstable)})" if unstable else ""))
+    lines += ["", "| Claim | Split | Wording | Expected | " + " | ".join(args.run_id) + " |",
+              "|---|---|---|---|" + "---|" * len(args.run_id)]
+    for key, g in t.items():
+        cid = claim_id_for(key)
+        vs = [next((r["verdict"] or "-" for r in rows if r["claim_id"] == cid and r["run_id"] == run_id), "-")
+              for run_id in args.run_id]
+        lines.append(f"| {cid} | {g.get('split', 'dev')} | {g.get('wording_code')} | {g['expected_verdict']} | "
+                     + " | ".join(vs) + " |")
+    dest = ROOT / "results" / "v3" / "-".join(args.run_id)
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "report.json").write_text(json.dumps(rows, indent=2, default=str), encoding="utf-8")
+    (dest / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("policies")
+    sub.add_parser("schedules")
     r = sub.add_parser("run")
     r.add_argument("--run-id", required=True)
     r.add_argument("--mode", choices=("live", "gate"), default="live")
@@ -257,12 +355,14 @@ def main() -> None:
     w.add_argument("--interval", type=int, default=20)
     w.add_argument("--timeout", type=int, default=3600)
     w.add_argument("--until-review", action="store_true", help="stop once every claim is decided or with a reviewer")
+    r3 = sub.add_parser("report3")
+    r3.add_argument("--run-id", nargs="+", required=True)
     rep = sub.add_parser("report")
     rep.add_argument("--run-id", required=True)
     args = p.parse_args()
     session = boto3.Session(region_name=os.environ.get("AWS_REGION", "us-east-1"))
     out = outputs(session)
-    {"policies": cmd_policies, "run": cmd_run, "wait": cmd_wait, "report": cmd_report}[args.cmd](session, out, args)
+    {"policies": cmd_policies, "schedules": cmd_schedules, "run": cmd_run, "wait": cmd_wait, "report": cmd_report, "report3": cmd_report3}[args.cmd](session, out, args)
 
 
 if __name__ == "__main__":
